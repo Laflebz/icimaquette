@@ -1,0 +1,32 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* Thème classique — fleuriste : blanc rosé, vert jardin, rouge garance */
+:root{
+  --page:#FFFCFA; --clair:#FBEDEA; --carte:#FFFFFF; --ligne:rgba(21,54,42,.12);
+  --c:var(--accent); --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"Gloock","Didot",Georgia,serif; --f-texte:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:16px; --rayon-btn:999px; --rayon-photo:24px;
+}
+.apropos-pic{border-radius:999px 999px 24px 24px}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Bouquets"], ["apropos", "L’atelier"], ["galerie", "Galerie"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/hero.jpg",
+  heroBadge: "Arrivages le mardi et le vendredi",
+  atouts: [
+    { icone: "✿", titre: "Fleurs de saison", texte: "Deux arrivages par semaine, choisis pour tenir longtemps dans le vase." },
+    { icone: "✂", titre: "Composé devant vous", texte: "Un bouquet sur mesure, au budget que vous fixez, prêt en quelques minutes." },
+    { icone: "➜", titre: "Livraison autour de Thau", texte: "Mèze, Bouzigues, Loupian et Marseillan, le jour même." }
+  ],
+  apropos: { sur: "L’atelier", titre: "Un atelier floral au cœur de Mèze", photo: "img/atelier1.jpg",
+    texte: "Ici, chaque bouquet est composé à la main avec des fleurs de saison. Anniversaire, mariage, deuil ou simple envie de couleur : on prend le temps de vous conseiller, sans jamais forcer la main." },
+  produitsSur: "Nos créations", produitsTitre: "Bouquets et compositions",
+  produitsIntro: "Prix indicatifs : chaque bouquet suit la saison et vos envies.",
+  galerieTitre: "La boutique et l’atelier",
+  dock: "Commander"
+};
+</script>

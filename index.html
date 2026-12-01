@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maquettes Studio ICI</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="16 maquettes de sites vitrines pour commerces locaux : 4 métiers, 4 styles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Portfolio des maquettes : noir encre, papier, orange épingle (couleurs Studio ICI) */
+:root{
+  --ink:#0B0B0A; --ink-2:#151412; --line:#2A2825; --paper:#EEEAE0; --mute:#A39E92; --pin:#FF5A1F;
+  --f-d:"Inter Tight","Helvetica Neue",Arial,sans-serif; --f-m:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --gutL:max(clamp(16px,5vw,56px),env(safe-area-inset-left,0px)); --gutR:max(clamp(16px,5vw,56px),env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-d);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1320px;margin-inline:auto;padding-left:var(--gutL);padding-right:var(--gutR)}
+.mono{font-family:var(--f-m);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+
+header{padding-block:clamp(48px,8vw,110px) clamp(36px,5vw,60px);border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:clamp(36px,6vw,80px)}
+.top b{color:var(--paper);font-weight:500}
+h1{margin:0;font-weight:900;font-size:clamp(48px,9vw,132px);line-height:.9;letter-spacing:-.04em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--pin)}
+.intro{display:grid;gap:22px;margin-top:clamp(28px,4vw,48px)}
+.intro p{margin:0;max-width:56ch;font-size:clamp(17px,1.6vw,20px);color:color-mix(in srgb,var(--paper) 85%,transparent)}
+.legende{display:flex;flex-wrap:wrap;gap:8px}
+.legende span{border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-family:var(--f-m);font-size:12px}
+.legende span b{color:var(--pin);font-weight:500}
+@media (min-width:900px){.intro{grid-template-columns:1.2fr 1fr;align-items:end}}
+
+section.metier{padding-block:clamp(44px,6vw,80px);border-bottom:1px solid var(--line)}
+.m-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:24px}
+.m-head h2{margin:0;font-weight:800;font-size:clamp(30px,4vw,52px);letter-spacing:-.02em;line-height:1}
+.m-head h2 small{font-weight:500;font-size:.45em;color:var(--mute);letter-spacing:0;margin-left:.4em}
+.grille{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.carte{display:grid;gap:12px;text-decoration:none;color:inherit}
+.vue{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}
+.vue img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.carte:hover .vue img,.carte:focus-visible .vue img{transform:scale(1.04)}
+.vue::after{content:"Ouvrir ↗";position:absolute;right:10px;bottom:10px;background:var(--pin);color:var(--ink);font-family:var(--f-m);font-size:12px;font-weight:500;padding:.4em .8em;border-radius:999px;
+  opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.carte:hover .vue::after,.carte:focus-visible .vue::after{opacity:1;transform:none}
+.carte:focus-visible{outline:2px solid var(--pin);outline-offset:6px;border-radius:14px}
+.info{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.info h3{margin:0;font-size:19px;font-weight:600}
+.info .mono{white-space:nowrap}
+.carte p{margin:0;font-size:15px;color:var(--mute);max-width:44ch}
+@media (min-width:640px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.grille{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+footer{padding-block:40px 60px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+footer p{margin:0;max-width:70ch;font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top mono"><span><b>Studio ICI</b> · Votre commerce, enfin visible.</span><span>Maquettes de démonstration</span></div>
+    <h1>16 sites,<br>4 métiers, <em>4 styles.</em></h1>
+    <div class="intro">
+      <p>Des sites vitrines prêts à personnaliser pour les commerces de Sète, de l’étang de Thau et de Montpellier. Chaque métier existe en quatre univers, pour proposer au commerçant celui qui lui ressemble.</p>
+      <div class="legende" aria-label="Les quatre styles">
+        <span><b>01</b> Dynamique</span><span><b>02</b> Classique</span><span><b>03</b> Chapitres</span><span><b>04</b> Pop</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="liste"></main>
+
+<footer>
+  <div class="wrap">
+    <p>Commerces fictifs créés pour la démonstration : noms, adresses et numéros (tranche 04 65 71, réservée à la fiction) n’appartiennent à aucun vrai commerce. Les avis affichés sont des exemples. Photos : Unsplash.</p>
+    <p class="mono">Studio ICI · <span id="annee"></span></p>
+  </div>
+</footer>
+
+<script>
+var METIERS = [
+  { dossier: "fleuriste", nom: "Glycine & Garance", metier: "Fleuriste", ville: "Mèze" },
+  { dossier: "pizzeria", nom: "Bella Brasa", metier: "Pizzeria", ville: "Sète" },
+  { dossier: "beaute", nom: "Institut Nacre", metier: "Institut de beauté", ville: "Balaruc-les-Bains" },
+  { dossier: "boulangerie", nom: "Sel & Levain", metier: "Boulangerie", ville: "Montpellier" }
+];
+var STYLES = [
+  { fichier: "index", nom: "Dynamique", texte: "Grand nom animé, carrousel qui change de couleur, galerie courbe." },
+  { fichier: "classique", nom: "Classique", texte: "Sobre et très lisible, animations discrètes. Rassurant." },
+  { fichier: "chapitres", nom: "Chapitres", texte: "Éditorial premium : chapitres plein écran qui s’empilent." },
+  { fichier: "pop", nom: "Pop", texte: "Gourmand et joueur : autocollants, éventail de photos, vagues." }
+];
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+document.getElementById("liste").innerHTML = METIERS.map(function (m) {
+  return '<section class="metier"><div class="wrap"><div class="m-head"><h2>' + esc(m.metier) + "<small>" + esc(m.nom) + " · " + esc(m.ville) + '</small></h2><span class="mono">4 styles</span></div><div class="grille">' +
+    STYLES.map(function (s, i) {
+      return '<a class="carte" href="' + m.dossier + "/" + s.fichier + '.html"><div class="vue"><img src="apercus/' + m.dossier + "-" + s.fichier + '.jpg" alt="Aperçu du style ' + esc(s.nom) + " pour " + esc(m.nom) + '" loading="lazy"></div>' +
+        '<div class="info"><h3>' + esc(s.nom) + '</h3><span class="mono">0' + (i + 1) + "</span></div><p>" + esc(s.texte) + "</p></a>";
+    }).join("") + "</div></div></section>";
+}).join("");
+document.getElementById("annee").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

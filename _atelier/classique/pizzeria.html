@@ -1,0 +1,34 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap">
+<style>
+/* Thème classique — pizzeria : crème, rouge tomate, vert basilic */
+:root{
+  --page:#FFFBF5; --clair:#FBF0E2; --carte:#FFFFFF; --ligne:rgba(30,20,16,.12);
+  --c:var(--fond); --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"DM Serif Display",Georgia,serif; --f-texte:"DM Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:14px; --rayon-btn:10px; --rayon-photo:18px;
+}
+.topbar{background:var(--basilic)}
+.hero h1{font-style:italic}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "La carte"], ["apropos", "Le four"], ["galerie", "Photos"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/four.jpg",
+  heroBadge: "Four à bois · 450 °C",
+  atouts: [
+    { icone: "🔥", titre: "Cuite au feu de bois", texte: "90 secondes dans un four à 450 °C, pour une pâte légère et des bords bien gonflés." },
+    { icone: "⏱", titre: "Pâte maturée 48 h", texte: "Une pâte qui repose deux jours, plus digeste et plus savoureuse." },
+    { icone: "☎", titre: "Prête en 15 minutes", texte: "Commandez par téléphone, passez la chercher encore brûlante." }
+  ],
+  apropos: { sur: "La maison", titre: "Une pizzeria de quartier, à Sète", photo: "img/partage.jpg",
+    texte: "Des produits simples et bons : tomates du soleil, mozzarella fior di latte, basilic frais. À emporter ou sur place, dans une salle conviviale où l’on vient en famille comme entre amis." },
+  produitsSur: "La carte", produitsTitre: "Nos pizzas",
+  produitsIntro: "Toutes nos pizzas sont cuites au feu de bois, à emporter ou sur place.",
+  extrasTitre: "Desserts & boissons",
+  galerieTitre: "Le four et la salle",
+  dock: "Commander"
+};
+</script>

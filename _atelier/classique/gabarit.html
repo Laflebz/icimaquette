@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITRE}}</title>
+<meta name="robots" content="noindex">
+{{SITE}}
+{{THEME}}
+<style>
+/*BASE*/
+/* ===== Gabarit classique Studio ICI : lisible, posé, professionnel ===== */
+:root{--rayon:14px;--ombre:0 18px 40px -22px rgba(0,0,0,.28)}
+body{font-size:17px;line-height:1.65;background:var(--page)}
+:focus-visible{outline-color:var(--c)}
+h1,h2,h3{font-family:var(--f-titre);color:var(--titre,var(--encre));line-height:1.12}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.sec{padding-block:clamp(64px,8vw,110px)}
+.sec.alt{background:var(--clair)}
+.sec-head{display:grid;gap:12px;max-width:640px;margin-bottom:clamp(32px,4vw,52px)}
+.sec-head.center{margin-inline:auto;text-align:center;justify-items:center}
+.sec-head h2{font-size:clamp(32px,4vw,48px)}
+.sec-head h2::after{content:"";display:block;width:56px;height:3px;background:var(--c);margin-top:16px;border-radius:3px;transform-origin:left;transition:transform 1s var(--ease) .3s}
+.sec-head.center h2::after{margin-inline:auto;transform-origin:center}
+.anim .rv:not(.in) h2::after,.anim .sec-head.rv:not(.in) h2::after{transform:scaleX(0)}
+.sec-head p{font-size:18px;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 1.5em;border-radius:var(--rayon-btn,10px);background:var(--c);color:var(--sur-c,#fff);
+  font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--c);transition:background .3s,color .3s,transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px var(--c)}
+.btn.ghost{background:transparent;color:var(--encre);border-color:color-mix(in srgb,var(--encre) 35%,transparent)}
+.btn.ghost:hover{border-color:var(--encre);box-shadow:none}
+
+/* barre d'infos */
+.topbar{background:var(--encre);color:var(--page);font-size:14px}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;min-height:40px;padding-block:6px}
+.topbar a{text-decoration:none;font-weight:600}
+.topbar .adr{display:none}
+.tag-maquette{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.2em .7em;border:1px dashed currentColor;border-radius:999px;opacity:.85}
+@media (min-width:800px){.topbar .adr{display:inline}}
+
+/* en-tête */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--carte)}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--carte);transition:box-shadow .3s}
+.hd.scrolled{box-shadow:0 6px 24px -14px rgba(0,0,0,.35)}
+.hd-in{display:flex;align-items:center;gap:20px;min-height:72px;transition:min-height .3s}
+.hd.scrolled .hd-in{min-height:60px}
+.logo{font-family:var(--f-titre);font-size:24px;text-decoration:none;color:var(--titre,var(--encre));white-space:nowrap;line-height:1}
+.logo img{height:42px;width:auto}
+.menu{display:none;margin-left:auto;gap:26px;font-weight:600;font-size:15.5px}
+.menu a{text-decoration:none;position:relative;padding-block:6px}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c);transform:scaleX(0);transition:transform .35s var(--ease)}
+.menu a:hover::after{transform:scaleX(1)}
+.hd .btn{display:none;min-height:44px}
+@media (min-width:960px){.menu{display:flex}.hd .btn{display:inline-flex}}
+
+/* accueil */
+.hero{padding-block:clamp(36px,6vw,80px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
+.hero-txt{display:grid;gap:18px;justify-items:start}
+.hero-txt>*{animation:haut .9s var(--ease) both}
+.hero-txt>:nth-child(2){animation-delay:.08s}.hero-txt>:nth-child(3){animation-delay:.16s}.hero-txt>:nth-child(4){animation-delay:.24s}.hero-txt>:nth-child(5){animation-delay:.32s}
+@keyframes haut{from{opacity:0;transform:translateY(22px)}}
+.hero h1{font-size:clamp(42px,6vw,76px);letter-spacing:-.01em}
+.hero .slogan{font-size:clamp(18px,1.8vw,21px);max-width:36ch;opacity:.9}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+.hero .infos-rapides{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:600}
+.hero-pic{position:relative;border-radius:var(--rayon-photo,20px);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--ombre)}
+.hero-pic img{width:100%;height:100%;object-fit:cover;animation:kb 2.6s var(--ease) both}
+@keyframes kb{from{transform:scale(1.12)}}
+.hero-pic .badge{position:absolute;left:16px;bottom:16px;background:var(--carte);color:var(--encre);border-radius:999px;padding:.5em 1em;font-weight:700;font-size:14px;box-shadow:var(--ombre);animation:haut .8s var(--ease) .6s both}
+@media (min-width:900px){.hero-grid{grid-template-columns:1fr 1.05fr;gap:56px}.hero-pic{aspect-ratio:5/4}}
+
+/* atouts */
+.atouts{padding-block:0 clamp(48px,6vw,80px)}
+.atouts-grid{display:grid;gap:16px}
+.atout{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:24px 24px 26px;display:grid;gap:8px;transition:transform .4s var(--ease),box-shadow .4s}
+.atout:hover{transform:translateY(-4px);box-shadow:var(--ombre)}
+.atout .ic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);display:grid;place-items:center;font-size:20px;font-weight:800}
+.atout h3{font-size:21px}
+.atout p{font-size:16px;opacity:.85}
+@media (min-width:800px){.atouts-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* à propos */
+.apropos-grid{display:grid;gap:36px;align-items:center}
+.apropos-pic{border-radius:var(--rayon-photo,20px);overflow:hidden;aspect-ratio:4/5;max-height:620px}
+.apropos-pic img{width:100%;height:100%;object-fit:cover;scale:1.08;translate:0 var(--py,0)}
+.apropos-txt{display:grid;gap:16px}
+.apropos-txt h2{font-size:clamp(30px,3.6vw,44px)}
+.apropos-txt p{font-size:18px}
+.apropos-txt .w{transition:color .4s}
+@media (min-width:900px){.apropos-grid{grid-template-columns:.9fr 1.1fr;gap:64px}}
+
+/* produits */
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.cards>.card{flex:1 1 100%;min-width:0}
+.card{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);overflow:hidden;display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--ombre)}
+.card .ph{aspect-ratio:4/3;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .bd{padding:20px 22px 22px;display:grid;gap:8px;flex:1;align-content:start}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card h3{font-size:22px}
+.card .px{font-weight:800;color:var(--c);white-space:nowrap;font-size:18px}
+.card .meta{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.card p{font-size:16px;opacity:.85}
+@media (min-width:640px){.cards>.card{flex:0 1 calc(50% - 9px)}}
+@media (min-width:1000px){.cards>.card{flex:0 1 calc(33.333% - 12px)}}
+.extras{margin-top:36px;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:clamp(22px,3vw,34px)}
+.extras h3{font-size:24px;margin-bottom:8px}
+.extras li{display:flex;justify-content:space-between;gap:16px;padding-block:12px;border-bottom:1px dashed var(--ligne)}
+.extras li:last-child{border-bottom:0}
+.extras li span{font-weight:800;color:var(--c);white-space:nowrap}
+.after{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;text-align:center}
+.after p{font-weight:600}
+
+/* liste horaire (fournées) et étapes */
+.ligne-temps{display:grid;gap:10px;max-width:760px;margin-inline:auto}
+.lt{display:flex;gap:18px;align-items:center;background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:16px 20px}
+.lt b{font-family:var(--f-titre);font-size:26px;min-width:80px;color:var(--c)}
+.lt.next{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.lt small{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c);white-space:nowrap}
+.etapes{display:grid;gap:16px;counter-reset:e;padding:0;list-style:none}
+.etape{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:24px;counter-increment:e}
+.etape::before{content:counter(e);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--sur-c,#fff);font-weight:800;margin-bottom:14px}
+.etape h3{font-size:21px;margin-bottom:4px}
+.etape p{font-size:16px;opacity:.85}
+@media (min-width:800px){.etapes{grid-template-columns:repeat(4,1fr)}}
+
+/* galerie */
+.galerie{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.galerie figure{overflow:hidden;border-radius:var(--rayon);aspect-ratio:1}
+.galerie figure:first-child{grid-column:span 2;aspect-ratio:2/1}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.galerie figure:hover img{transform:scale(1.07)}
+@media (min-width:900px){.galerie{grid-template-columns:repeat(4,1fr);grid-auto-rows:220px}.galerie figure{aspect-ratio:auto}.galerie figure:first-child{grid-row:span 2;grid-column:span 2;aspect-ratio:auto}}
+
+/* avis */
+.avis-grid{display:grid;gap:16px}
+.avis{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:26px;display:grid;gap:12px;align-content:start}
+.avis::before{content:"★★★★★";color:var(--etoiles,#E0A526);letter-spacing:.1em}
+.avis-tag{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.25em .7em;border:1px dashed currentColor;border-radius:999px;opacity:.7}
+.avis blockquote{font-size:17px}
+.avis figcaption{font-weight:700;font-size:15px}
+@media (min-width:800px){.avis-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* horaires et accès */
+.acces-grid{display:grid;gap:18px}
+.bloc{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:clamp(22px,3vw,34px)}
+.bloc h3{font-size:26px;margin-bottom:10px}
+.bloc .statut{font-weight:700;margin-bottom:8px}
+[data-horaires] li{border-bottom:1px solid var(--ligne)}
+[data-horaires] li.is-today{font-weight:800;color:var(--c)}
+.coord{display:grid;gap:12px;margin-bottom:20px}
+.coord div{display:grid;gap:2px}
+.coord small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.coord .tel{font-size:24px;font-weight:800;user-select:all}
+.coord a{text-decoration:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.plan{display:flex;align-items:end;margin-top:20px;border-radius:var(--rayon);overflow:hidden;position:relative;aspect-ratio:16/8;text-decoration:none;color:var(--encre);border:1px solid var(--ligne);
+  background:repeating-linear-gradient(25deg,transparent 0 40px,rgba(0,0,0,.06) 40px 42px),repeating-linear-gradient(-65deg,transparent 0 60px,rgba(0,0,0,.06) 60px 62px),var(--clair)}
+.plan .pin{position:absolute;left:55%;top:36%;width:34px;height:34px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--c);animation:pin 2s ease-in-out infinite}
+.plan .pin::after{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--carte)}
+@keyframes pin{50%{translate:0 -6px}}
+.plan .lbl{margin:12px;background:var(--carte);border:1px solid var(--ligne);padding:.45em 1em;border-radius:999px;font-weight:700;font-size:14px}
+@media (min-width:900px){.acces-grid{grid-template-columns:1fr 1fr}}
+
+/* instagram */
+.insta-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:26px}
+.insta-head h2{font-size:clamp(26px,3.4vw,40px);overflow-wrap:anywhere}
+[data-insta]{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ig-cell{aspect-ratio:1;overflow:hidden;border-radius:10px}
+.ig-cell img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ig-cell:hover img{transform:scale(1.07)}
+@media (min-width:900px){[data-insta]{grid-template-columns:repeat(6,1fr)}}
+
+/* pied de page */
+.ft{background:var(--encre);color:var(--page);padding-top:clamp(48px,6vw,72px);padding-bottom:28px}
+.ft-grid{display:grid;gap:26px}
+.ft .logo{color:var(--page);font-size:28px}
+.ft h4{margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.ft a{text-decoration:none}
+.ft ul li{padding-block:2px}
+.mention{margin-top:36px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--page) 20%,transparent);font-size:13px;opacity:.75;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (min-width:800px){.ft-grid{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+
+/* barre mobile */
+.dock{background:var(--carte);box-shadow:0 -8px 24px -14px rgba(0,0,0,.3)}
+.dock a{border-radius:10px;border:1.5px solid color-mix(in srgb,var(--encre) 30%,transparent)}
+.dock a.main{background:var(--c);border-color:var(--c);color:var(--sur-c,#fff);flex:1.5}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span data-statut></span>
+  <a data-href="tel" data-t="telephone"></a>
+  <span class="adr" data-t="adresse"></span>
+  <span class="tag-maquette" title="Site de démonstration réalisé par Studio ICI">Maquette</span>
+</div></div>
+
+<header class="hd" id="hd"><div class="wrap hd-in">
+  <a class="logo" href="#top" data-logo></a>
+  <nav class="menu" aria-label="Sections" id="menu"></nav>
+  <a class="btn" data-href="action" data-t="action.texte"></a>
+</div></header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <p class="eyebrow"><span data-t="metier"></span> · <span data-t="ville"></span></p>
+        <h1 data-t="nom"></h1>
+        <p class="slogan" data-t="slogan"></p>
+        <div class="btns">
+          <a class="btn" data-href="action" data-t="action.texte"></a>
+          <a class="btn ghost" data-href="iti">Itinéraire</a>
+        </div>
+        <div class="infos-rapides"><span data-statut></span><a data-href="tel" data-t="telephone"></a></div>
+      </div>
+      <div class="hero-pic"><img id="heroPic" alt=""><span class="badge" id="heroBadge"></span></div>
+    </div>
+  </section>
+
+  <section class="atouts"><div class="wrap atouts-grid" id="atouts"></div></section>
+
+  <section class="sec alt" id="apropos">
+    <div class="wrap apropos-grid">
+      <div class="apropos-pic rv"><img id="aproposPic" alt="" loading="lazy" data-par=".06"></div>
+      <div class="apropos-txt rv">
+        <p class="eyebrow" id="aproposSur"></p>
+        <h2 id="aproposTitre"></h2>
+        <p id="aproposTexte"></p>
+        <div class="btns"><a class="btn" data-href="action" data-t="action.texte"></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="produits">
+    <div class="wrap">
+      <div class="sec-head center rv"><p class="eyebrow" id="prodSur"></p><h2 id="prodTitre"></h2><p id="prodIntro"></p></div>
+      <div class="cards" id="cards"></div>
+      <div class="extras rv" id="extras" hidden><h3 id="extrasTitre"></h3><ul id="extrasList"></ul></div>
+      <div class="after rv"><p id="prodNote"></p><a class="btn" data-href="action" data-t="action.texte"></a></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="fournees" hidden>
+    <div class="wrap">
+      <div class="sec-head center rv"><p class="eyebrow">Tout au long de la journée</p><h2>Les sorties du four</h2></div>
+      <div class="ligne-temps" id="ligneTemps"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="deroule" hidden>
+    <div class="wrap">
+      <div class="sec-head center rv"><p class="eyebrow">Votre rendez-vous</p><h2>Comment se passe un soin</h2></div>
+      <ol class="etapes" id="etapes"></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="galerie">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="eyebrow">En images</p><h2 id="galTitre"></h2></div>
+      <div class="galerie" id="gal"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="avis">
+    <div class="wrap">
+      <div class="sec-head center rv"><p class="eyebrow">Avis clients</p><h2>Ils nous recommandent</h2>
+        <p style="font-size:14px">Exemples d’avis pour la maquette : ils seront remplacés par les vrais avis Google du commerce.</p></div>
+      <div class="avis-grid" data-avis></div>
+    </div>
+  </section>
+
+  <section class="sec" id="infos">
+    <div class="wrap">
+      <div class="sec-head rv"><p class="eyebrow">Horaires & accès</p><h2>Nous rendre visite</h2></div>
+      <div class="acces-grid">
+        <div class="bloc rv"><h3>Horaires</h3><p data-statut></p><ul data-horaires></ul></div>
+        <div class="bloc rv" style="--d:.1s">
+          <h3>Coordonnées</h3>
+          <div class="coord">
+            <div><small>Adresse</small><span data-t="adresse"></span></div>
+            <div><small>Téléphone</small><span class="tel" data-t="telephone"></span></div>
+            <div><small>E-mail</small><span data-t="email"></span></div>
+          </div>
+          <div class="btns">
+            <a class="btn" data-href="tel">Appeler</a>
+            <a class="btn ghost" data-href="iti">Itinéraire</a>
+            <a class="btn ghost" data-href="mail">Écrire</a>
+          </div>
+          <a class="plan" data-href="maps" aria-label="Ouvrir le plan dans Google Maps"><span class="pin"></span><span class="lbl">Ouvrir dans Google Maps ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="insta-head rv"><div><p class="eyebrow">Suivez-nous sur Instagram</p><h2 data-ig></h2></div><a class="btn" data-href="ig">Voir le compte</a></div>
+      <div data-insta></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div><a class="logo" href="#top" data-logo></a><p style="margin-top:12px;opacity:.8" data-t="slogan"></p></div>
+      <div><h4>Adresse</h4><a data-href="maps" data-t="adresse"></a></div>
+      <div><h4>Contact</h4><a data-href="tel" data-t="telephone"></a><br><a data-href="mail" data-t="email"></a></div>
+      <div><h4>Aujourd’hui</h4><span data-statut></span></div>
+    </div>
+    <div class="mention">
+      <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
+      <span>Photos : Unsplash · © <span data-annee></span></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Actions rapides">
+  <a data-href="tel">Appeler</a>
+  <a data-href="iti">Itinéraire</a>
+  <a class="main" data-href="action" id="dockMain"></a>
+</nav>
+
+<script>
+/* Rendu du gabarit classique (commun aux métiers) */
+window.PAGE = function (H) {
+  var S = H.S, T = window.STYLE || {}, esc = H.esc, $ = H.$;
+  function txt(id, v) { var el = $("#" + id); if (el) el.textContent = v || ""; }
+  $("#menu").innerHTML = (T.menu || []).map(function (m) { return '<a href="#' + esc(m[0]) + '">' + esc(m[1]) + "</a>"; }).join("");
+  $("#heroPic").src = T.heroPhoto || "";
+  txt("heroBadge", T.heroBadge);
+  if (!T.heroBadge) $("#heroBadge").hidden = true;
+  $("#atouts").innerHTML = (T.atouts || []).map(function (a, i) {
+    return '<div class="atout rv" style="--d:' + i * 0.1 + 's"><span class="ic" aria-hidden="true">' + esc(a.icone || "✓") + "</span><h3>" + esc(a.titre) + "</h3><p>" + esc(a.texte) + "</p></div>";
+  }).join("");
+  var A = T.apropos || {};
+  $("#aproposPic").src = A.photo || "";
+  txt("aproposSur", A.sur); txt("aproposTitre", A.titre); txt("aproposTexte", A.texte);
+  txt("prodSur", T.produitsSur); txt("prodTitre", T.produitsTitre); txt("prodIntro", T.produitsIntro); txt("prodNote", T.produitsNote || S.infoCommande || S.infoRdv || S.livraison);
+  $("#cards").innerHTML = (S.produits || []).map(function (p, i) {
+    return '<article class="card rv" style="--d:' + (i % 3) * 0.08 + 's"><div class="ph"><img src="' + esc(p.photo) + '" alt="' + esc(p.nom) + '" loading="lazy"></div>' +
+      '<div class="bd"><div class="top"><h3>' + esc(p.nom) + '</h3><span class="px">' + esc(p.prix) + "</span></div>" +
+      (p.duree ? '<span class="meta">' + esc(p.duree) + "</span>" : "") + "<p>" + esc(p.description) + "</p></div></article>";
+  }).join("");
+  if (S.extras && S.extras.length) {
+    $("#extras").hidden = false; txt("extrasTitre", T.extrasTitre || "Et aussi");
+    $("#extrasList").innerHTML = S.extras.map(function (e) { return "<li>" + esc(e.nom) + "<span>" + esc(e.prix) + "</span></li>"; }).join("");
+  }
+  if (S.fournees && S.fournees.length) {
+    $("#fournees").hidden = false;
+    var now = new Date(), nm = now.getHours() * 60 + now.getMinutes(), done = false;
+    $("#ligneTemps").innerHTML = S.fournees.map(function (f, i) {
+      var m = H.plages(f.heure + "-23h")[0], t = m ? m[0] : 0, next = !done && t > nm;
+      if (next) done = true;
+      return '<div class="lt rv' + (next ? " next" : "") + '" style="--d:' + i * 0.06 + 's"><b>' + esc(f.heure) + "</b><span>" + esc(f.produit) + "</span>" + (next ? "<small>Prochaine fournée</small>" : "") + "</div>";
+    }).join("");
+  }
+  if (S.deroule && S.deroule.length) {
+    $("#deroule").hidden = false;
+    $("#etapes").innerHTML = S.deroule.map(function (s, i) { return '<li class="etape rv" style="--d:' + i * 0.1 + 's"><h3>' + esc(s.titre) + "</h3><p>" + esc(s.texte) + "</p></li>"; }).join("");
+  }
+  txt("galTitre", T.galerieTitre);
+  $("#gal").innerHTML = ((S.photos && S.photos.galerie) || []).slice(0, 5).map(function (src) {
+    return '<figure class="rv"><img src="' + esc(src) + '" alt="Photo de ' + esc(S.nom) + '" loading="lazy"></figure>';
+  }).join("");
+  txt("dockMain", T.dock || "Contact");
+  var hd = $("#hd");
+  function st() { hd.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", st, { passive: true }); st();
+};
+</script>
+<script>
+/*MOTEUR*/
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# Maquettes Studio ICI
+
+16 maquettes de sites vitrines pour commerces locaux : **4 métiers × 4 styles**.
+Ouvrir `index.html` pour tout parcourir avec les aperçus.
+
+| Métier | Commerce fictif | Dossier |
+|---|---|---|
+| Fleuriste | Glycine & Garance, Mèze | `fleuriste/` |
+| Pizzeria | Bella Brasa, Sète | `pizzeria/` |
+| Institut de beauté | Institut Nacre, Balaruc-les-Bains | `beaute/` |
+| Boulangerie | Sel & Levain, Montpellier | `boulangerie/` |
+
+Chaque dossier contient 4 pages, qui partagent les mêmes photos (`img/`) :
+
+| Fichier | Style |
+|---|---|
+| `index.html` | **Dynamique** : grand nom animé, carrousel qui change de couleur, galerie courbe |
+| `classique.html` | **Classique** : sobre et très lisible, animations discrètes |
+| `chapitres.html` | **Chapitres** : éditorial premium, chapitres plein écran qui s'empilent, trait qui se dessine |
+| `pop.html` | **Pop** : gourmand et joueur, autocollants, photos en éventail, vagues |
+
+Aucun framework, aucune installation : ce sont des fichiers HTML autonomes. Ils marchent ouverts directement dans un navigateur ou hébergés n'importe où (GitHub Pages, Netlify, ton propre site…).
+
+## Voir le site en ligne avec GitHub Pages
+
+1. Pousser ce dossier sur un dépôt GitHub.
+2. Dans le dépôt : **Settings → Pages → Branch : `main` / dossier `/ (root)`** → Save.
+3. Après une minute, le portfolio est en ligne à `https://<compte>.github.io/<depot>/`.
+
+Les pages contiennent `<meta name="robots" content="noindex">` : elles ne seront pas référencées par Google, ce qui est voulu pour des maquettes.
+
+## Personnaliser pour un client (moins de 10 minutes)
+
+En haut de chaque page, l'objet `window.SITE` regroupe tout ce qui change d'un client à l'autre :
+nom, slogan, logo, couleurs, adresse, téléphone, e-mail, Instagram, horaires, produits et prix, photos.
+Pour les styles classique, chapitres et pop, un second objet `window.STYLE`, juste en dessous, contient les textes propres à ce style : menu, accroches, chapitres, autocollants.
+
+- **Horaires :** `"9h-12h30, 15h-19h"` ou `"fermé"`. Le badge « Ouvert · ferme à 19h » se calcule tout seul.
+- **Bouton principal :** `action.lien` vide = appel téléphonique. On peut y mettre un lien Planity, Uber Eats, etc.
+- **Avis :** ce sont des **exemples fictifs**, affichés avec la mention « Avis d'exemple ». À remplacer par de vrais avis Google du commerce, avec son accord.
+- **Mention « Maquette » :** en haut et dans le pied de page. Elle n'est à retirer que sur le vrai site livré à un client qui a signé.
+
+## Deux façons de modifier
+
+**A. Retouche rapide pour un client** : modifier directement le fichier `.html` voulu (l'objet `SITE` en haut). Dans ce cas, ne pas relancer le script de l'atelier, sinon les fichiers seraient régénérés à partir des sources.
+
+**B. Changer le design pour tous les clients** : modifier les sources dans `_atelier/`, puis régénérer les 16 pages :
+
+    python3 _atelier/build.py
+
+- `_atelier/src/<metier>.html` : style dynamique, et l'objet `SITE` de référence du métier.
+- `_atelier/classique/`, `_atelier/chapitres/`, `_atelier/pop/` : `gabarit.html` (mise en page du style) et `<metier>.html` (couleurs, polices et textes `STYLE`).
+- `_atelier/base.css` et `_atelier/moteur.js` : structure et moteur communs (horaires, animations, carrousel).
+- Outils de contrôle : `_atelier/test.html?m=fleuriste&w=375` liste les débordements à une largeur donnée. Ajouter `?static` à une page la fige, sans animation.
+
+## Crédits et mentions
+
+- Photos : [Unsplash](https://unsplash.com/license), libres d'utilisation. La liste des photos sources est dans chaque `img/CREDITS.txt`.
+- Polices : Google Fonts.
+- Commerces, adresses et numéros fictifs. Les numéros sont dans la tranche 04 65 71 xx xx, réservée par l'ARCEP aux œuvres de fiction.
+
+Studio ICI · Votre commerce, enfin visible.

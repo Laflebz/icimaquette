@@ -1,0 +1,35 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Thème classique — boulangerie : farine, croûte, bleu sac à pain */
+:root{
+  --page:#FFFDF8; --clair:var(--fond); --carte:#FFFFFF; --ligne:rgba(34,24,17,.12);
+  --c:var(--accent); --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"Libre Baskerville",Georgia,serif; --f-texte:"Manrope","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:12px; --rayon-btn:8px; --rayon-photo:14px;
+}
+h1,h2,h3{font-weight:700}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}
+.topbar{background:var(--four)}
+.etoiles{color:var(--ble)}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Nos pains"], ["fournees", "Fournées"], ["galerie", "Le fournil"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/hero.jpg",
+  heroBadge: "Levain naturel · farines d’Occitanie",
+  atouts: [
+    { icone: "✓", titre: "Levain naturel", texte: "Un levain nourri chaque jour et une pâte qui pousse lentement, la nuit." },
+    { icone: "⏰", titre: "Fournées toute la journée", texte: "Du pain chaud le matin, le midi et en fin d’après-midi." },
+    { icone: "☎", titre: "Commandes pour le lendemain", texte: "Gâteaux et grosses commandes : appelez la veille avant 18 h." }
+  ],
+  apropos: { sur: "La maison", titre: "Une boulangerie de quartier aux Beaux-Arts", photo: "img/petrir.jpg",
+    texte: "Pains au levain, baguettes tradition, viennoiseries pur beurre et pâtisseries de saison : tout est fait sur place, au fournil, par une équipe qui connaît ses clients par leur prénom." },
+  produitsSur: "La vitrine", produitsTitre: "Nos pains et gourmandises",
+  produitsIntro: "Les incontournables, tous les jours. Le reste suit la saison.",
+  galerieTitre: "Au fournil",
+  dock: "Commander"
+};
+</script>

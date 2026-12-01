@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Test largeur</title></head>
+<body style="margin:0;background:#888">
+<iframe id="f" style="border:0;display:block;height:9000px"></iframe>
+<pre id="out" style="background:#fff;margin:0"></pre>
+<script>
+/* Outil de test : test.html?m=fleuriste&w=375  -> affiche la page à cette largeur et liste les débordements */
+var p = new URLSearchParams(location.search), m = p.get("m"), w = +(p.get("w") || 375), f = document.getElementById("f");
+f.style.width = w + "px";
+f.src = "../" + m + (/\.html$/.test(m) ? "?static" : "/?static");
+f.onload = function () {
+  setTimeout(function () {
+    var d = f.contentDocument, win = f.contentWindow;
+    function clipped(e) {
+      for (var a = e.parentElement; a && a !== d.body; a = a.parentElement) {
+        var o = win.getComputedStyle(a).overflowX;
+        if (o === "hidden" || o === "clip" || o === "auto" || o === "scroll") return true;
+      }
+      return false;
+    }
+    var bad = Array.prototype.filter.call(d.querySelectorAll("body *"), function (e) {
+      var r = e.getBoundingClientRect(); return r.width && (r.right > w + 1 || r.left < -1) && !clipped(e);
+    }).slice(0, 20).map(function (e) { return e.tagName + "." + e.className + " [" + Math.round(e.getBoundingClientRect().left) + "→" + Math.round(e.getBoundingClientRect().right) + "]"; });
+    document.getElementById("out").textContent = JSON.stringify({ largeur: w, scrollWidth: d.documentElement.scrollWidth, debordements: bad }, null, 1);
+  }, 1500);
+};
+</script>
+</body></html>

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Institut Nacre</title>
+<meta name="robots" content="noindex">
+<script>
+/* =====================================================================
+   RÉGLAGES DU COMMERCE — tout ce qui change d'un client à l'autre est ici.
+   Modifie les textes entre guillemets, enregistre, recharge la page.
+   ===================================================================== */
+window.SITE = {
+  nom: "Institut Nacre",
+  metier: "Institut de beauté",
+  ville: "Balaruc-les-Bains",
+  slogan: "Soins du visage, du corps et des mains, à deux pas des thermes. On prend le temps, vous repartez légère.",
+  logo: { texte: "Institut Nacre", image: "" },        // image : "img/logo.png" pour un logo en image
+
+  couleurs: {
+    fond: "#F4F0EA",    // lin
+    encre: "#2E4740",   // vert eucalyptus profond (texte)
+    accent: "#B5765A",  // argile (boutons)
+    sauge: "#AEBBA6",   // vert sauge
+    brume: "#E3E8E0",   // vert très pâle
+    sable: "#EADFD1"    // sable
+  },
+
+  adresse: "5 avenue des Sources, 34540 Balaruc-les-Bains",
+  telephone: "04 65 71 48 20",
+  email: "rdv@institut-nacre.fr",
+  instagram: "institut.nacre",
+  lienGoogleMaps: "",
+
+  // Format : "9h30-19h" ou "9h-12h, 14h-19h" ou "fermé"
+  horaires: {
+    lundi: "14h-19h",
+    mardi: "9h30-19h",
+    mercredi: "9h30-19h",
+    jeudi: "9h30-20h",
+    vendredi: "9h30-19h",
+    samedi: "9h-17h",
+    dimanche: "fermé"
+  },
+
+  action: { texte: "Prendre rendez-vous", lien: "" }, // lien vide = appel. Ou lien Planity, etc.
+  infoRdv: "Sur rendez-vous, du lundi au samedi. Bons cadeaux disponibles à l’institut.",
+
+  bandeau: ["Soins visage", "Massages", "Pierres chaudes", "Extensions de cils", "Manucure", "Bons cadeaux"],
+  manifeste: "Ici, on ne vous presse pas. *Un diagnostic,* un soin pensé pour votre peau, et *des conseils simples* à refaire chez vous.",
+
+  // 3 à 6 soins : nom, durée, prix, description, photo
+  produits: [
+    { nom: "Soin éclat du visage", duree: "60 min", prix: "65 €", description: "Nettoyage, gommage doux, masque et modelage pour un teint reposé.", photo: "img/visage.jpg" },
+    { nom: "Massage aux pierres chaudes", duree: "75 min", prix: "85 €", description: "Galets de basalte chauffés, huile tiède, tout le corps se relâche.", photo: "img/massage-pierres.jpg" },
+    { nom: "Masque hydratation intense", duree: "45 min", prix: "49 €", description: "Pour les peaux qui tiraillent après le soleil et le sel.", photo: "img/masque.jpg" },
+    { nom: "Extension de cils", duree: "1 h 30", prix: "89 €", description: "Pose cil à cil, effet naturel ou plus intense, au choix.", photo: "img/cils.jpg" },
+    { nom: "Manucure semi-permanent", duree: "45 min", prix: "35 €", description: "Soin des cuticules, limage et pose qui tient trois semaines.", photo: "img/ongles.jpg" },
+    { nom: "Rituel bain & gommage", duree: "90 min", prix: "95 €", description: "Bain aux fleurs, gommage au sel de Camargue, modelage hydratant.", photo: "img/bain.jpg" }
+  ],
+
+  // Le déroulé d'un rendez-vous (4 étapes)
+  deroule: [
+    { titre: "Accueil", texte: "Un thé ou une eau infusée, et on parle de ce que vous attendez." },
+    { titre: "Diagnostic", texte: "On regarde votre peau, vos habitudes, ce qui la fatigue." },
+    { titre: "Le soin", texte: "Un protocole adapté, dans une cabine calme et chauffée." },
+    { titre: "À la maison", texte: "Deux ou trois gestes simples pour prolonger l’effet." }
+  ],
+
+  photos: {
+    hero: "img/pierres-chaudes.jpg",
+    petite: "img/galets.jpg",
+    galerie: ["img/galets.jpg", "img/peignoir.jpg", "img/produits.jpg", "img/bain.jpg", "img/succulente.jpg", "img/soin.jpg", "img/mains.jpg"],
+    grande: "img/spa.jpg",
+    instagram: ["img/galets.jpg", "img/produits.jpg", "img/ongles.jpg", "img/bain.jpg", "img/peignoir.jpg", "img/succulente.jpg"]
+  },
+
+  // EXEMPLES fictifs, affichés avec la mention « Avis d'exemple ».
+  // À remplacer par de vrais avis Google du commerce, avec son accord.
+  avis: [
+    { texte: "Un vrai moment pour moi après ma cure. Peau douce pendant des jours.", auteur: "Hélène, Balaruc" },
+    { texte: "Le massage aux pierres chaudes : je me suis endormie, c’est dire.", auteur: "Léa, Sète" },
+    { texte: "Cabine calme, conseils clairs, aucun produit forcé à la vente.", auteur: "Mireille, Poussan" }
+  ]
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Mulish:wght@300;400;600;700&display=swap">
+<style>
+/*BASE*/
+/* ===== Institut : spa au bord de l'étang — sauge, lin, argile, galets, tout est lent ===== */
+:root{
+  --fond:#F4F0EA; --encre:#2E4740; --accent:#B5765A; --sauge:#AEBBA6; --brume:#E3E8E0; --sable:#EADFD1; --blanc:#FBF9F5;
+  --f-titre:"Fraunces","Iowan Old Style","Palatino",Georgia,serif;
+  --f-texte:"Mulish","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --galet:58% 42% 55% 45% / 46% 52% 48% 54%;
+  --lent:cubic-bezier(.25,.6,.25,1);
+}
+body{font-weight:400}
+h1,h2,h3,.f-titre{font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-weight:350}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 1.7em;border-radius:999px;background:var(--encre);color:var(--blanc);
+  font-weight:600;text-decoration:none;border:1.5px solid var(--encre);transition:background .6s var(--lent),color .6s var(--lent),border-color .6s}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--encre)}
+.btn.ghost:hover{background:var(--encre);color:var(--blanc)}
+.title{font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.015em}
+.title em{font-style:italic;color:var(--accent)}
+.rv{transition-duration:1.4s}
+.anim .rv:not(.in){transform:translateY(24px)}
+
+/* chargement : une respiration */
+#loader{background:var(--brume);color:var(--encre);animation-delay:1.3s;animation-duration:.9s}
+#loader .souffle{width:120px;height:120px;border-radius:var(--galet);background:var(--sauge);animation:souffle 2.4s ease-in-out infinite alternate}
+@keyframes souffle{from{transform:scale(.7) rotate(-8deg)}to{transform:scale(1.15) rotate(8deg)}}
+#loader .ld-word{font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-weight:300;font-style:italic;font-size:clamp(34px,6vw,64px)}
+#loader .ld-count{display:none}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:14px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) var(--gutR) 14px var(--gutL)}
+.nav::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--fond) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:-1}
+.nav-logo{font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-size:23px;font-weight:400;text-decoration:none;line-height:1;white-space:nowrap}
+.nav-logo img{height:36px;width:auto}
+.nav-links{display:none;margin-left:auto;gap:2rem;font-size:15px;font-weight:600}
+.nav-links a{text-decoration:none;transition:color .4s}
+.nav-links a:hover{color:var(--accent)}
+.tag-maquette{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.45em .9em;border:1px dashed currentColor;border-radius:999px;opacity:.7;white-space:nowrap}
+.nav .btn{display:none;min-height:44px}
+@media (min-width:900px){.nav-links{display:flex}.tag-maquette{margin-left:0}.nav .btn{display:inline-flex}}
+
+/* hero */
+.hero{padding-top:calc(100px + env(safe-area-inset-top,0px));padding-bottom:clamp(50px,7vw,90px);overflow:hidden}
+.halo{position:absolute;border-radius:var(--galet);background:var(--brume);animation:respire 12s ease-in-out infinite alternate;z-index:0}
+.halo.h1{width:70vw;max-width:780px;aspect-ratio:1;right:-18vw;top:-10vw}
+.halo.h2{width:34vw;max-width:380px;aspect-ratio:1;left:-12vw;bottom:-8vw;background:var(--sable);animation-duration:15s}
+@keyframes respire{from{transform:scale(.94) rotate(-6deg)}to{transform:scale(1.06) rotate(6deg)}}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:center}
+.hero-txt{display:grid;gap:22px;justify-items:start}
+.wordmark{line-height:.95;letter-spacing:-.02em;width:100%}
+.wordmark .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.wordmark .ln>span{display:inline-block;white-space:nowrap;animation:monte 1.8s var(--lent) both}
+.wordmark .ln:nth-child(1)>span{animation-delay:1.5s}
+.wordmark .ln:nth-child(2)>span{animation-delay:1.7s;font-style:italic;color:var(--accent)}
+@keyframes monte{from{transform:translateY(100%);opacity:0}}
+.lead{font-size:clamp(18px,1.9vw,21px);line-height:1.6;max-width:32ch;color:color-mix(in srgb,var(--encre) 85%,var(--fond))}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .statut{font-size:15px;font-weight:600}
+.fade{animation:fondu 1.6s var(--lent) both}
+@keyframes fondu{from{opacity:0;transform:translateY(14px)}}
+.pebble{position:relative;width:min(100%,520px);justify-self:center}
+.pebble-img{aspect-ratio:1/1.05;border-radius:var(--galet);overflow:hidden;animation:forme 18s ease-in-out infinite alternate,fondu 2s var(--lent) 1.3s both}
+.pebble-img img{width:100%;height:100%;object-fit:cover;scale:1.12;translate:0 var(--py,0)}
+@keyframes forme{to{border-radius:44% 56% 47% 53% / 55% 45% 55% 45%}}
+.pebble .mini{position:absolute;left:-4%;bottom:2%;width:32%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--fond);translate:0 var(--py,0);animation:fondu 2s var(--lent) 1.9s both}
+.pebble .mini img{width:100%;height:100%;object-fit:cover}
+.pebble .note-h{position:absolute;right:2%;top:8%;background:var(--blanc);border-radius:999px;padding:.6em 1.1em;font-size:14px;font-weight:600;box-shadow:0 14px 30px -16px rgba(46,71,64,.4);animation:fondu 2s var(--lent) 2.1s both}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;column-gap:5vw}}
+
+/* bandeau très lent */
+.band{background:var(--sauge);color:var(--encre);font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-weight:300;font-style:italic;font-size:clamp(24px,3vw,36px);padding-block:16px}
+.band .mq-track{animation-duration:60s}
+.band i{font-style:normal;font-size:.5em;opacity:.6}
+
+/* manifeste */
+.manif{padding-block:clamp(90px,13vw,170px)}
+.manif p{font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-weight:300;font-size:clamp(32px,4.8vw,66px);line-height:1.2;max-width:21ch;margin-inline:auto;text-align:center}
+.manif .w{color:color-mix(in srgb,var(--encre) 20%,var(--fond));transition:color 1s var(--lent)}
+.manif .w.on{color:var(--encre)}
+.manif .w.hl.on{color:var(--accent);font-style:italic}
+
+/* carte des soins */
+.soins{padding-bottom:clamp(80px,10vw,140px)}
+.soins-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:34px}
+.soins-head p{max-width:34ch}
+.soin-list{display:grid;gap:12px}
+.soin{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:16px;border-radius:26px;background:var(--blanc);transition:background .8s var(--lent),transform .8s var(--lent)}
+.soin:hover{background:var(--brume);transform:translateX(6px)}
+.soin .th{width:72px;height:72px;border-radius:var(--galet);overflow:hidden;grid-row:span 2}
+.soin .th img{width:100%;height:100%;object-fit:cover}
+.soin h3{font-size:clamp(22px,2.4vw,32px);line-height:1.1}
+.soin .meta{grid-column:2;font-size:15px;opacity:.8}
+.soin .px{grid-row:1/span 2;grid-column:3;text-align:right;font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-size:clamp(22px,2.2vw,30px);white-space:nowrap}
+.soin .px small{display:block;font-family:var(--f-texte);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.peek{position:fixed;left:0;top:0;width:240px;aspect-ratio:1;border-radius:var(--galet);overflow:hidden;pointer-events:none;z-index:30;opacity:0;
+  transform:translate(-50%,-50%) scale(.85);transition:opacity .6s var(--lent),transform .9s var(--lent),left .5s var(--lent),top .5s var(--lent)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+@media (min-width:900px) and (hover:hover){.soin{grid-template-columns:minmax(0,1fr) auto;padding:22px 28px}.soin .th{display:none}.soin .meta{grid-column:1}.soin .px{grid-column:2}}
+.soins .after{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* déroulé */
+.deroule{background:var(--sauge);padding-block:clamp(80px,10vw,130px);overflow:hidden}
+.deroule .title em{color:var(--blanc)}
+.steps{display:grid;gap:14px;margin-top:42px;counter-reset:st;padding:0;list-style:none}
+.step{padding:28px;border-radius:32px;background:color-mix(in srgb,var(--blanc) 55%,transparent);counter-increment:st}
+.step::before{content:counter(st);display:grid;place-items:center;width:54px;height:54px;border-radius:var(--galet);background:var(--encre);color:var(--blanc);
+  font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-style:italic;font-size:26px;margin-bottom:18px}
+.step h3{font-size:26px;margin-bottom:6px}
+.step p{opacity:.85}
+@media (min-width:800px){.steps{grid-template-columns:repeat(4,1fr)}.step:nth-child(even){translate:0 34px}}
+
+/* galerie courbe */
+.galerie{padding-block:clamp(90px,11vw,140px) clamp(40px,6vw,80px);overflow:hidden}
+.galerie .title{text-align:center}
+.strip{margin-top:clamp(30px,5vw,60px);padding-block:30px}
+.strip>div{gap:clamp(14px,2vw,26px);padding-inline:6vw}
+.strip figure{width:clamp(200px,23vw,320px);aspect-ratio:4/5;border-radius:120px 120px 28px 28px;overflow:hidden}
+.strip figure:nth-child(even){border-radius:28px 28px 120px 120px}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* grande image */
+.cabine{padding-bottom:clamp(40px,6vw,80px)}
+.grow-media{position:relative;height:clamp(440px,80vh,780px);overflow:hidden}
+.grow-media img{width:100%;height:100%;object-fit:cover;scale:calc(1.15 - var(--g) * .15)}
+.grow-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(46,71,64,0) 35%,rgba(46,71,64,.7))}
+.cabine-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;color:var(--blanc);padding-block:clamp(26px,5vw,60px)}
+.cabine-txt .wrap{padding-left:calc(var(--gutL) + (1 - var(--g)) * 12%)}
+.cabine-txt h2{font-size:clamp(40px,6.5vw,100px);line-height:1;max-width:14ch}
+.cabine-txt h2 em{font-style:italic}
+
+/* infos */
+.infos{padding-block:clamp(64px,9vw,120px)}
+.infos-grid{display:grid;gap:20px}
+.card{background:var(--blanc);border-radius:36px;padding:clamp(24px,3.5vw,44px)}
+.card h2{font-size:clamp(34px,4vw,52px);line-height:1;margin-bottom:14px}
+.card .statut{margin-bottom:10px;font-weight:600}
+[data-horaires] li{border-bottom:1px solid color-mix(in srgb,var(--encre) 12%,transparent)}
+[data-horaires] li.is-today{font-weight:700;color:var(--accent)}
+.contact-lines{display:grid;gap:4px;font-size:18px;margin-bottom:22px}
+.contact-lines .big{font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-size:clamp(30px,3.4vw,42px);user-select:all}
+.contact-btns{display:flex;flex-wrap:wrap;gap:10px}
+.mapcard{display:flex;align-items:end;margin-top:22px;border-radius:28px;overflow:hidden;position:relative;aspect-ratio:16/8;text-decoration:none;color:var(--encre);
+  background:radial-gradient(ellipse 60% 45% at 20% 80%,#C9DCD8 0 60%,transparent 61%),repeating-linear-gradient(28deg,transparent 0 42px,rgba(46,71,64,.07) 42px 44px),repeating-linear-gradient(-62deg,transparent 0 62px,rgba(46,71,64,.07) 62px 64px),var(--brume)}
+.mapcard .pin{position:absolute;left:58%;top:36%;width:20px;height:20px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(181,118,90,.45);animation:onde 3s ease-out infinite}
+@keyframes onde{to{box-shadow:0 0 0 26px rgba(181,118,90,0)}}
+.mapcard .lbl{margin:14px;background:var(--blanc);padding:.55em 1.1em;border-radius:999px;font-size:14px;font-weight:600}
+@media (min-width:900px){.infos-grid{grid-template-columns:1fr 1fr}}
+
+/* avis */
+.avis-sec{background:var(--sable);padding-block:clamp(64px,9vw,120px)}
+.avis-note{margin-top:10px;font-size:14px}
+.avis-grid{display:grid;gap:18px;margin-top:36px}
+.avis{background:var(--blanc);border-radius:36px;padding:32px;display:grid;gap:14px;align-content:start}
+.avis-tag{justify-self:start;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.35em .8em;border:1px dashed var(--encre);border-radius:999px;opacity:.75}
+.avis blockquote{font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-weight:300;font-style:italic;font-size:23px;line-height:1.35}
+.avis figcaption{font-size:14px;font-weight:700;color:var(--accent)}
+@media (min-width:800px){.avis-grid{grid-template-columns:repeat(3,1fr)}.avis:nth-child(2){translate:0 26px}}
+
+/* instagram */
+.insta{padding-block:clamp(64px,9vw,120px)}
+.insta-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:30px}
+.insta h2{font-size:clamp(32px,5vw,70px);line-height:1;overflow-wrap:anywhere}
+[data-insta]{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ig-cell{aspect-ratio:1;overflow:hidden;border-radius:var(--galet)}
+.ig-cell:nth-child(even){border-radius:46% 54% 42% 58% / 55% 45% 55% 45%}
+.ig-cell img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--lent)}
+.ig-cell:hover img{transform:scale(1.07)}
+@media (min-width:900px){[data-insta]{grid-template-columns:repeat(6,1fr)}}
+
+/* pied */
+.foot{background:var(--encre);color:var(--fond);padding-top:clamp(50px,7vw,90px);padding-bottom:30px;overflow:hidden}
+.foot-word{font-family:var(--f-titre);font-variation-settings:"SOFT" 100;font-weight:300;line-height:1}
+.foot-word .ln{display:block}
+.foot-word .ln>span{display:inline-block;white-space:nowrap}
+.foot-word .ln:nth-child(2){font-style:italic;color:var(--sauge);text-align:right}
+.foot-cols{display:grid;gap:22px;margin-top:40px;font-size:16px}
+.foot-cols a{text-decoration:none}
+.foot-cols h3{font-family:var(--f-texte);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-bottom:8px;font-weight:700}
+.mention{margin-top:40px;padding-top:20px;border-top:1px solid rgba(244,240,234,.2);font-size:13px;opacity:.75;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (min-width:800px){.foot-cols{grid-template-columns:repeat(3,1fr)}}
+
+/* dock */
+.dock{background:color-mix(in srgb,var(--blanc) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dock a{border-radius:999px;border:1.5px solid var(--encre);font-weight:600}
+.dock a.main{background:var(--encre);color:var(--blanc);flex:1.6}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="souffle"></div>
+  <div class="ld-word">Inspirez…</div>
+  <div class="ld-count"><span data-count>0</span></div>
+</div>
+
+<header class="nav">
+  <a class="nav-logo" href="#top" data-logo></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#soins">Les soins</a><a href="#deroule">Votre rendez-vous</a><a href="#infos">Horaires</a>
+  </nav>
+  <span class="tag-maquette" title="Site de démonstration réalisé par Studio ICI">Maquette</span>
+  <a class="btn" data-href="action" data-t="action.texte"></a>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="halo h1" aria-hidden="true"></div>
+    <div class="halo h2" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-txt">
+        <p class="eyebrow fade" style="animation-delay:1.4s"><span data-t="metier"></span> · <span data-t="ville"></span></p>
+        <h1 class="wordmark" data-nom-lignes data-ratio=".92" data-max="150"></h1>
+        <p class="lead fade" style="animation-delay:1.9s" data-t="slogan"></p>
+        <div class="hero-cta fade" style="animation-delay:2.05s">
+          <a class="btn" data-href="action" data-t="action.texte"></a>
+          <a class="btn ghost" href="#soins">Voir les soins</a>
+        </div>
+        <span class="fade" style="animation-delay:2.2s" data-statut></span>
+      </div>
+      <div class="pebble">
+        <div class="pebble-img"><img id="heroImg" alt="Massage aux pierres chaudes" data-par=".05"></div>
+        <div class="mini" data-par="-.08"><img id="mini" alt=""></div>
+        <span class="note-h">Cabines chauffées · thé offert</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" data-marquee="●"></div>
+
+  <section class="manif">
+    <div class="wrap"><p data-t="manifeste" data-words></p></div>
+  </section>
+
+  <section class="soins" id="soins">
+    <div class="wrap">
+      <div class="soins-head">
+        <h2 class="title rv">La carte <em>des soins</em></h2>
+        <p class="rv" data-t="infoRdv"></p>
+      </div>
+      <ul class="soin-list" id="soins-list"></ul>
+      <div class="after rv"><a class="btn" data-href="action" data-t="action.texte"></a></div>
+    </div>
+    <div class="peek" aria-hidden="true"><img alt=""></div>
+  </section>
+
+  <section class="deroule" id="deroule">
+    <div class="wrap">
+      <p class="eyebrow rv" style="color:var(--encre)">Votre rendez-vous</p>
+      <h2 class="title rv">Quatre temps, <em>sans se presser</em></h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="galerie">
+    <div class="wrap"><h2 class="title rv">L’institut <em>en images</em></h2></div>
+    <div class="strip" data-curve><div id="strip"></div></div>
+  </section>
+
+  <section class="cabine" data-grow>
+    <div class="grow-media">
+      <img id="grande" alt="L’espace détente de l’institut" loading="lazy">
+      <div class="cabine-txt"><div class="wrap">
+        <h2>Une parenthèse, <em>à deux pas des thermes.</em></h2>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="infos" id="infos">
+    <div class="wrap infos-grid">
+      <div class="card rv">
+        <h2>Horaires</h2>
+        <p data-statut></p>
+        <ul data-horaires></ul>
+      </div>
+      <div class="card rv" style="--d:.15s">
+        <h2>Nous trouver</h2>
+        <div class="contact-lines">
+          <span data-t="adresse"></span>
+          <span class="big" data-t="telephone"></span>
+          <span data-t="email"></span>
+        </div>
+        <div class="contact-btns">
+          <a class="btn" data-href="tel">Appeler</a>
+          <a class="btn ghost" data-href="iti">Itinéraire</a>
+          <a class="btn ghost" data-href="mail">Écrire</a>
+        </div>
+        <a class="mapcard" data-href="maps" aria-label="Ouvrir le plan dans Google Maps"><span class="pin"></span><span class="lbl">Ouvrir dans Google Maps ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis-sec">
+    <div class="wrap">
+      <h2 class="title rv">Elles en <em>parlent</em></h2>
+      <p class="avis-note rv">Exemples d’avis pour la maquette : ils seront remplacés par les vrais avis Google du commerce.</p>
+      <div class="avis-grid" data-avis></div>
+    </div>
+  </section>
+
+  <section class="insta">
+    <div class="wrap">
+      <div class="insta-head">
+        <div><p class="eyebrow">Sur Instagram</p><h2 data-ig></h2></div>
+        <a class="btn" data-href="ig">Suivre</a>
+      </div>
+      <div data-insta></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-word" data-nom-lignes></div>
+    <div class="foot-cols">
+      <div><h3>Adresse</h3><a data-href="maps" data-t="adresse"></a></div>
+      <div><h3>Rendez-vous</h3><a data-href="tel" data-t="telephone"></a><br><a data-href="mail" data-t="email"></a></div>
+      <div><h3>Aujourd’hui</h3><span data-statut></span></div>
+    </div>
+    <div class="mention">
+      <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
+      <span>Photos : Unsplash · © <span data-annee></span></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Actions rapides">
+  <a data-href="tel">Appeler</a>
+  <a data-href="iti">Itinéraire</a>
+  <a class="main" data-href="action">Rendez-vous</a>
+</nav>
+
+<script>
+/* Rendu propre à l'institut */
+window.PAGE = function (H) {
+  var S = H.S, esc = H.esc;
+  H.$("#heroImg").src = S.photos.hero;
+  H.$("#mini").src = S.photos.petite || S.photos.hero;
+  H.$("#grande").src = S.photos.grande;
+  H.$("#strip").innerHTML = (S.photos.galerie || []).map(function (src) {
+    return '<figure><img src="' + esc(src) + '" alt="À l’institut ' + esc(S.nom) + '" loading="lazy"></figure>';
+  }).join("");
+  H.$("#soins-list").innerHTML = (S.produits || []).map(function (p, i) {
+    return '<li class="soin rv" style="--d:' + (i * 0.07) + 's" data-img="' + esc(p.photo) + '">' +
+      '<span class="th"><img src="' + esc(p.photo) + '" alt="" loading="lazy"></span>' +
+      "<h3>" + esc(p.nom) + '</h3><p class="meta">' + esc(p.description) + "</p>" +
+      '<p class="px"><small>' + esc(p.duree) + "</small>" + esc(p.prix) + "</p></li>";
+  }).join("");
+  H.$("#steps").innerHTML = (S.deroule || []).map(function (s, i) {
+    return '<li class="step rv" style="--d:' + (i * 0.12) + 's"><h3>' + esc(s.titre) + "</h3><p>" + esc(s.texte) + "</p></li>";
+  }).join("");
+
+  /* aperçu photo en forme de galet qui suit doucement la souris */
+  var peek = H.$(".peek"), pimg = H.$("img", peek);
+  if (matchMedia("(hover:hover)").matches && !H.reduce) {
+    H.$$(".soin").forEach(function (li) {
+      li.addEventListener("mouseenter", function () { pimg.src = li.dataset.img; peek.classList.add("on"); });
+      li.addEventListener("mouseleave", function () { peek.classList.remove("on"); });
+    });
+    window.addEventListener("mousemove", function (e) { peek.style.left = e.clientX + 170 + "px"; peek.style.top = e.clientY + "px"; }, { passive: true });
+  }
+};
+</script>
+<script>
+/*MOTEUR*/
+</script>
+</body>
+</html>

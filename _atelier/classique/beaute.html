@@ -1,0 +1,34 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+/* Thème classique — institut : blanc lin, sauge, argile */
+:root{
+  --page:#FCFAF7; --clair:var(--brume); --carte:#FFFFFF; --ligne:rgba(46,71,64,.12);
+  --c:color-mix(in srgb,var(--accent) 82%,#000); --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"Fraunces","Iowan Old Style",Georgia,serif; --f-texte:"Mulish","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:20px; --rayon-btn:999px; --rayon-photo:28px;
+}
+h1,h2,h3,.logo{font-variation-settings:"SOFT" 100;font-weight:400}
+.hero h1{font-weight:350}
+.topbar{background:var(--encre)}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Les soins"], ["deroule", "Votre rendez-vous"], ["galerie", "L’institut"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/pierres-chaudes.jpg",
+  heroBadge: "Cabines chauffées · thé offert",
+  atouts: [
+    { icone: "✦", titre: "Un diagnostic à chaque soin", texte: "On observe votre peau avant de choisir le protocole qui lui convient." },
+    { icone: "◌", titre: "Des produits professionnels", texte: "Des soins efficaces, sans vente forcée à la sortie de cabine." },
+    { icone: "➜", titre: "À deux pas des thermes", texte: "Idéal pendant votre cure, avec des créneaux adaptés aux horaires de soin." }
+  ],
+  apropos: { sur: "L’institut", titre: "Un lieu calme, pour prendre soin de vous", photo: "img/peignoir.jpg",
+    texte: "Dans nos cabines chauffées, on prend le temps : un thé à l’arrivée, un soin pensé pour votre peau, et quelques conseils simples à refaire chez vous." },
+  produitsSur: "La carte", produitsTitre: "Nos soins",
+  produitsIntro: "Durées et tarifs indicatifs. Tous nos soins sont sur rendez-vous.",
+  galerieTitre: "L’institut en images",
+  dock: "Rendez-vous"
+};
+</script>
