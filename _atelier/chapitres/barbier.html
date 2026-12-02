@@ -1,0 +1,72 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Thème « Chapitres » — barbier : vert bouteille, papier kraft, cuivre */
+:root{--sable:#ECE5D8;--sable-fonce:#DDD3C1;--vin:#1F2A27;--vif:#B5602B;--sur-vif:#FFFFFF;--vif-clair:#E8A770;--sol:rgba(31,42,39,.16);
+  --f-titre:"Barlow Condensed","Arial Narrow",sans-serif;--f-texte:"Barlow","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:700}
+/* petites étiquettes : pas de capitales espacées, une taille qui se lit */
+html body .label{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;padding:.4em .9em}
+html body .tag-maquette,html body .avis-tag{text-transform:none;letter-spacing:0;font-size:12.5px}
+html body .prod .chips span{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+html body .chap .num{letter-spacing:.02em;font-size:17px}
+html body .chap .bas h3{text-transform:none;letter-spacing:0;font-family:var(--f-texte);font-size:18px;font-weight:700}
+html body .infos h3{text-transform:none;letter-spacing:0;font-family:var(--f-texte);font-size:17px;font-weight:700}
+html body .ft-cols h4{text-transform:none;letter-spacing:0;font-family:var(--f-texte);font-size:14px;font-weight:600}
+html body .hd nav{font-size:17px;letter-spacing:.02em}
+html body .btn{font-size:18px;letter-spacing:.02em}
+html body .drapeau{font-size:16px;letter-spacing:.02em}
+html body .dock a{letter-spacing:.02em;font-size:17px}
+html body .avis figcaption{letter-spacing:.02em;font-size:18px}
+html body .prod h3{font-size:clamp(24px,2.6vw,34px)}
+</style>
+<script>
+/* Textes propres au style « Chapitres » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Au fauteuil",
+  "menu": [
+    ["selection", "La carte"],
+    ["chapitres", "Le métier"],
+    ["infos", "Horaires & accès"]
+  ],
+  "accroche": ["Rasé", "de près"],
+  "photosAccueil": ["img/hero.jpg", "img/mousse.jpg"],
+  "drapeau": "Voir la carte",
+  "chapitres": [
+    {
+      "titre": "La serviette chaude",
+      "sous": "Avant chaque lame",
+      "texte": "Elle ouvre les pores, assouplit le poil et détend tout le visage. Sans elle, pas de rasage digne de ce nom.",
+      "photo": "img/serviette.jpg",
+      "fond": "#1F2A27",
+      "encre": "#ECE5D8",
+      "trait": "#E8A770"
+    },
+    {
+      "titre": "Le coupe-chou",
+      "sous": "Une lame neuve par client",
+      "texte": "Tenu d’une main sûre, deux passages dans le sens du poil : la peau reste nette, sans feu du rasoir.",
+      "photo": "img/lame.jpg",
+      "fond": "#ECE5D8",
+      "encre": "#1F2A27",
+      "trait": "#B5602B"
+    },
+    {
+      "titre": "Toutes les têtes",
+      "sous": "De 4 à 90 ans",
+      "texte": "Le dégradé du lycéen, la raie sur le côté du grand-père, la première coupe du petit dernier. Même fauteuil, même soin.",
+      "photo": "img/enfant.jpg",
+      "fond": "#B5602B",
+      "encre": "#FFF6EC",
+      "trait": "#1F2A27"
+    }
+  ],
+  "selectionTitre": "La carte",
+  "selectionIntro": "Prix affichés au salon, durées indicatives. Avec ou sans rendez-vous.",
+  "infosTitre": "Passez au salon",
+  "dock": "Réserver"
+};
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mention span").forEach(function (s) { var t = s.firstChild; if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels"); });
+});
+</script>
