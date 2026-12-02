@@ -1,0 +1,87 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;700;800&family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Thème « Chapitres » — mas conchylicole : brume, bleu nuit d’étang, orange bouée */
+:root{--sable:#E8EEEA;--sable-fonce:#D6E1DC;--vin:#0F2E3A;--vif:#C64A24;--sur-vif:#FFFFFF;--vif-clair:#F2C94C;--sol:rgba(15,46,58,.16);--f-titre:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--f-texte:"Albert Sans","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:800}
+/* petites mentions en minuscules, sans espacement large */
+body .label{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-size:14.5px;font-weight:600}
+body .tag-maquette,body .avis-tag{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600}
+body .hd nav{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-size:15.5px;font-weight:600}
+body .btn,body .drapeau{letter-spacing:.02em;font-size:18px;font-weight:700}
+body .hd .btn{font-size:17px}
+body .drapeau{font-size:17px}
+body .chap .num{letter-spacing:0;font-size:17px}
+body .chap .bas h3{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-size:18px;font-weight:700}
+body .prod .chips span{text-transform:none;letter-spacing:0;font-size:12.5px}
+body .infos h3{letter-spacing:.01em;font-size:26px}
+body .ft-cols h4{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
+body .avis figcaption{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-weight:700}
+body .dock a{letter-spacing:.02em;font-size:17px}
+body #loader .ld-count{letter-spacing:0;font-family:var(--f-texte)}
+body .prod .px{font-size:22px}
+body .ft .statut:not(.is-open)::before{background:var(--vin)}
+</style>
+<script>
+/* Textes propres au style « Chapitres » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Sortie de l’eau",
+  "menu": [
+    [
+      "chapitres",
+      "Le mas"
+    ],
+    [
+      "selection",
+      "La carte"
+    ],
+    [
+      "infos",
+      "Horaires & accès"
+    ]
+  ],
+  "accroche": [
+    "L’étang",
+    "dans une",
+    "coquille"
+  ],
+  "photosAccueil": [
+    "img/hero.jpg",
+    "img/citron.jpg"
+  ],
+  "drapeau": "Voir la carte",
+  "chapitres": [
+    {
+      "titre": "Collées à la main",
+      "sous": "Au printemps, sur les cordes",
+      "texte": "Trois par trois, au ciment marin, sur des cordes qui descendent ensuite sous nos tables. C’est le geste qui a donné son nom au mas.",
+      "photo": "img/cordes.jpg",
+      "fond": "#0F2E3A",
+      "encre": "#E8EEEA",
+      "trait": "#F2C94C"
+    },
+    {
+      "titre": "Dix-huit mois dans l’étang",
+      "sous": "Au large de Bouzigues",
+      "texte": "Eau salée de la mer, eau douce des sources, plancton à volonté : la lagune de Thau fait le travail, nous surveillons.",
+      "photo": "img/parcs.jpg",
+      "fond": "#E8EEEA",
+      "encre": "#0F2E3A",
+      "trait": "#C64A24"
+    },
+    {
+      "titre": "Ouvertes devant vous",
+      "sous": "Sur la terrasse, face aux parcs",
+      "texte": "Une douzaine, un citron, un verre de picpoul. On ouvre à la commande, jamais à l’avance.",
+      "photo": "img/ouverture.jpg",
+      "fond": "#C64A24",
+      "encre": "#FFF5EC",
+      "trait": "#FFF5EC"
+    }
+  ],
+  "selectionTitre": "La carte du mas",
+  "selectionIntro": "Prix producteur, les mêmes au comptoir et sur la terrasse. Bourriches sur commande la veille.",
+  "infosTitre": "Passez au mas",
+  "dock": "Réserver"
+};
+</script>

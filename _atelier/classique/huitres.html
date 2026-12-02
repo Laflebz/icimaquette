@@ -1,0 +1,42 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700;800&display=swap">
+<style>
+/* Thème classique — mas conchylicole : blanc nacre, bleu d’étang, vert lagune */
+:root{
+  --page:#FBFAF6; --clair:#EAF1EE; --carte:#FFFFFF; --ligne:rgba(13,43,54,.12);
+  --c:#17636D; --sur-c:#FFFFFF; --titre:var(--encre); --etoiles:#D9A21B;
+  --f-titre:"Lora",Georgia,serif; --f-texte:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:14px; --rayon-btn:12px; --rayon-photo:22px;
+}
+body h1,body h2,body h3{font-weight:600}
+body .hero h1{letter-spacing:-.015em}
+/* étiquettes en minuscules, sans espacement large */
+body .eyebrow{font-size:15.5px;letter-spacing:0;text-transform:none;font-weight:700}
+body .tag-maquette,body .avis-tag{letter-spacing:0;text-transform:none;font-size:12.5px;font-weight:600}
+body .coord small,body .ft h4{letter-spacing:0;text-transform:none;font-size:14px;font-weight:700}
+body .card .meta{letter-spacing:0;text-transform:none;font-size:14px}
+body .atout .ic{font-family:var(--f-titre);font-size:22px;font-weight:600}
+body .apropos-pic{border-radius:22px 22px 140px 22px}
+body .hero-pic{border-radius:22px 120px 22px 22px}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "La carte"], ["apropos", "Le mas"], ["galerie", "En images"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/douzaine.jpg",
+  heroBadge: "Ouvertes à la commande, jamais à l’avance",
+  atouts: [
+    { icone: "1", titre: "De nos tables à la vôtre", texte: "Nos huîtres et nos moules grandissent devant Bouzigues. Pas d’intermédiaire, pas de camion." },
+    { icone: "2", titre: "Le prix du producteur", texte: "La douzaine de n°3 à 9 €, au comptoir comme en terrasse. Bourriches sur commande." },
+    { icone: "3", titre: "Une terrasse sur l’étang", texte: "Le midi du mardi au dimanche, et le soir en fin de semaine. Réservation conseillée." }
+  ],
+  apropos: { sur: "Le mas", titre: "Un mas de famille, les pieds dans l’étang", photo: "img/filets.jpg",
+    texte: "Depuis le ponton, on voit nos tables. Chaque matin, on remonte les cordes, on détroque, on lave et on trie à la main. L’après-midi, on répare le matériel. Le reste du temps, on ouvre des huîtres pour ceux qui passent, et on leur explique d’où elles viennent." },
+  produitsSur: "La carte", produitsTitre: "Huîtres, moules et plateaux",
+  produitsIntro: "Prix producteur, identiques au comptoir et sur la terrasse.",
+  extrasTitre: "Pour accompagner",
+  galerieTitre: "Le mas et l’étang",
+  dock: "Réserver"
+};
+</script>

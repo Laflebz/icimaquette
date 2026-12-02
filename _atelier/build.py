@@ -38,6 +38,9 @@ for style in ["classique", "chapitres", "pop"]:
         titre = re.search(r"<title>(.*?)</title>", src).group(1)
         out = gab.replace("{{TITRE}}", titre + " " + style).replace("{{SITE}}", site).replace("{{THEME}}", th.read_text())
         out = out.replace("/*BASE*/", base).replace("/*MOTEUR*/", moteur)
+        credit = re.search(r"<!-- photos : (.*?) -->", src)  # source des photos si ce n'est pas Unsplash
+        if credit:
+            out = out.replace("Photos : Unsplash", "Photos : " + credit.group(1))
         (tpl / name / f"{style}.html").write_text(out)
         art = re.sub(r"<!doctype html>\s*", "", out, flags=re.I)
         art = re.sub(r"</?(html|head|body)\b[^>]*>\s*", "", art, flags=re.I)
