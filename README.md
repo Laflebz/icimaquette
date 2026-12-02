@@ -1,6 +1,6 @@
 # Maquettes Studio ICI
 
-20 maquettes de sites vitrines pour commerces locaux : **5 métiers × 4 styles**.
+24 maquettes de sites vitrines pour commerces locaux : **6 métiers × 4 styles**.
 Ouvrir `index.html` pour tout parcourir avec les aperçus.
 
 | Métier | Commerce fictif | Dossier |
@@ -10,6 +10,7 @@ Ouvrir `index.html` pour tout parcourir avec les aperçus.
 | Institut de beauté | Institut Nacre, Balaruc-les-Bains | `beaute/` |
 | Boulangerie | Sel & Levain, Montpellier | `boulangerie/` |
 | Poissonnerie | Rouget & Oursin, Mèze | `poissonnerie/` |
+| Barbier | Lame & Mousse, Frontignan | `barbier/` |
 
 Chaque dossier contient 4 pages, qui partagent les mêmes photos (`img/`) :
 
@@ -45,7 +46,7 @@ Pour les styles classique, chapitres et pop, un second objet `window.STYLE`, jus
 
 **A. Retouche rapide pour un client** : modifier directement le fichier `.html` voulu (l'objet `SITE` en haut). Dans ce cas, ne pas relancer le script de l'atelier, sinon les fichiers seraient régénérés à partir des sources.
 
-**B. Changer le design pour tous les clients** : modifier les sources dans `_atelier/`, puis régénérer les 20 pages :
+**B. Changer le design pour tous les clients** : modifier les sources dans `_atelier/`, puis régénérer les 24 pages :
 
     python3 _atelier/build.py
 
@@ -56,7 +57,7 @@ Pour les styles classique, chapitres et pop, un second objet `window.STYLE`, jus
 
 ## Crédits et mentions
 
-- Photos : [Unsplash](https://unsplash.com/license) et [Pexels](https://www.pexels.com/license/), libres d'utilisation. Les quatre premiers métiers utilisent Unsplash ; photos Pexels pour la poissonnerie. La liste des photos sources est dans chaque `img/CREDITS.txt`.
+- Photos : [Unsplash](https://unsplash.com/license) et [Pexels](https://www.pexels.com/license/), libres d'utilisation. Les quatre premiers métiers utilisent Unsplash ; photos Pexels pour : poissonnerie et barbier. La liste des photos sources est dans chaque `img/CREDITS.txt`.
 - Polices : Google Fonts.
 - Commerces, adresses et numéros fictifs. Les numéros sont dans la tranche 04 65 71 xx xx, réservée par l'ARCEP aux œuvres de fiction.
 

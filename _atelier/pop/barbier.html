@@ -1,0 +1,54 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Thème « Pop » — barbier : bleu poteau, corail, crème */
+:root{--beige:#FFF4E2;--p1:#1E5AA8;--sur-p1:#FFFFFF;--p2:#FF7552;--sur-p2:#2A1408;--titre-p2:#FFFFFF;--noir:#16202B;--blanc:#FFFFFF;
+  --f-titre:"Lilita One","Avenir Next",sans-serif;--f-logo:"Lilita One","Avenir Next",sans-serif;--f-texte:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:400;--w-logo:400}
+/* petites étiquettes : pas de capitales espacées */
+html body .tag-maquette,html body .avis-tag{text-transform:none;letter-spacing:0;font-size:12.5px}
+html body .carte .duree{text-transform:none;letter-spacing:0;font-size:14px;font-weight:800;opacity:.65}
+html body .bloc-jaune .tag{color:var(--p1)}
+/* la 3e bulle photo ne doit pas masquer le texte d'introduction à droite */
+@media (min-width:700px){html body .flotte.f3{right:3%;bottom:auto;top:58%}}
+</style>
+<script>
+/* Textes propres au style « Pop » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Clac !",
+  "menu": [
+    ["produits", "Les prix"],
+    ["emporter", "Bon cadeau"],
+    ["infos", "Horaires & accès"]
+  ],
+  "motGeant": "Barbier",
+  "photoHero": "img/outils.jpg",
+  "autocollants": ["Café offert", "Nuque nette", "Zéro chichi", "Serviette chaude"],
+  "flottants": ["img/enfant.jpg", "img/sourire.jpg", "img/papi.jpg"],
+  "introG": "Coupes, barbes et rasages à l’ancienne, en plein centre de Frontignan.",
+  "introD": "Avec ou sans rendez-vous : un café, deux mots, et on s’y met.",
+  "eventail": ["img/blaireau.jpg", "img/hero.jpg", "img/ciseaux.jpg"],
+  "grosTitre": ["Barbe", "au poil"],
+  "photoRouge": "img/serviettes.jpg",
+  "texteRouge": "Taille aux ciseaux, contours au coupe-chou, huile et serviette chaude : vous repartez avec une barbe qui a de l’allure.",
+  "produitsTag": "La carte",
+  "produitsTitre": "Tout est affiché",
+  "emporter": {
+    "etiquette": "Bon cadeau",
+    "titre": "Offrez un rasage",
+    "texte": "Un rasage à l’ancienne ou un grand soin, pour la fête des pères, un anniversaire ou un enterrement de vie de garçon. Valable un an.",
+    "ville": "Frontignan",
+    "photo": "img/barbe.jpg"
+  },
+  "final": {
+    "etiquette": "Une envie de net ?",
+    "titre": "Réservez votre fauteuil",
+    "texte": "Du mardi au samedi, en plein centre de Frontignan. Sans rendez-vous si la file le permet.",
+    "photo": "img/fauteuil.jpg"
+  },
+  "dock": "Réserver"
+};
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mention span").forEach(function (s) { var t = s.firstChild; if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels"); });
+});
+</script>
