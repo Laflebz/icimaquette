@@ -1,0 +1,43 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+/* Thème classique — café-brasserie : nappe crème, vert platane, terre cuite */
+:root{
+  --page:#FBF7EE; --clair:#F3EBDA; --carte:#FFFFFF; --ligne:rgba(27,26,21,.12);
+  --c:var(--fond); --sur-c:#FFFFFF; --titre:var(--encre); --etoiles:#D9952F;
+  --f-titre:"Cormorant Garamond",Georgia,serif; --f-texte:"Nunito Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:12px; --rayon-btn:999px; --rayon-photo:16px;
+}
+h1,h2,h3{font-weight:700}
+body .hero h1{font-size:clamp(58px,7.4vw,100px);letter-spacing:-.015em;line-height:1}
+body .hero .eyebrow,body .sec-head .eyebrow,body .apropos-txt .eyebrow{color:var(--tomette)}
+body .topbar{background:var(--fond)}
+body .atout .ic{background:color-mix(in srgb,var(--tomette) 14%,transparent);color:var(--tomette)}
+body .atout h3{font-size:25px}
+body .card h3{font-size:25px}
+body .card .px,body .extras li span{color:var(--tomette)}
+body .card .meta{color:var(--fond);opacity:.85}
+body .hero-pic{border-radius:240px 240px var(--rayon-photo) var(--rayon-photo)}
+body .hero-pic img{object-position:50% 82%}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "La carte"], ["apropos", "La maison"], ["galerie", "La terrasse"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/hero.jpg",
+  heroBadge: "Ouvert dès 7 h · terrasse ombragée",
+  atouts: [
+    { icone: "☕", titre: "Le café dès 7 h", texte: "Expresso, grand crème et croissants du boulanger voisin, du mardi au dimanche." },
+    { icone: "✎", titre: "Un plat du jour, vraiment", texte: "Écrit à la craie chaque matin, servi de 12 h à 14 h. Formule complète à 18 €." },
+    { icone: "☀", titre: "Une terrasse à l’ombre", texte: "Une vingtaine de tables sous les platanes de la place, au calme." }
+  ],
+  apropos: { sur: "La maison", titre: "Le café de la place, à Poussan", photo: "img/serveuse.jpg",
+    texte: "On ouvre les volets à 7 heures pour les premiers cafés, on sert le plat du jour à midi, et le soir la terrasse se remplit pour l’apéro : planches, tapas, huîtres de Bouzigues et vins du pays de Thau. Une adresse simple, où l’on vient seul avec son journal comme en famille le dimanche." },
+  produitsSur: "La carte", produitsTitre: "Du petit-déjeuner à l’apéritif",
+  produitsIntro: "Une carte courte, faite avec les produits du coin, et un plat du jour qui change chaque midi.",
+  extrasTitre: "Au comptoir",
+  galerieTitre: "La salle et la terrasse",
+  dock: "Réserver"
+};
+</script>
