@@ -1,0 +1,40 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Thème classique — plombier : blanc cassé, bleu-vert profond, cuivre */
+:root{
+  --page:#FBFAF7; --clair:#EAF1EE; --carte:#FFFFFF; --ligne:rgba(15,45,49,.12);
+  --c:var(--accent); --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"Zilla Slab","Rockwell",Georgia,serif; --f-texte:"Public Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:14px; --rayon-btn:10px; --rayon-photo:18px;
+}
+h1,h2,h3,.logo{font-weight:600}
+.hero h1{letter-spacing:-.015em}
+.apropos-pic{border-radius:120px 18px 18px 18px}
+.hero-pic{border-radius:18px 18px 18px 120px}
+/* pas de petites capitales espacées */
+html body .eyebrow{text-transform:none;letter-spacing:0;font-size:15px}
+@media (max-width:480px){html body [data-horaires] li{font-size:14px;gap:.5rem}html body [data-horaires] li>*:last-child{white-space:nowrap}}
+html body .coord small,html body .ft h4,html body .card .meta{text-transform:none;letter-spacing:0;font-size:14px}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Prestations"], ["apropos", "L’entreprise"], ["galerie", "Chantiers"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/chaudiere.jpg",
+  heroBadge: "Devis gratuit · rappel dans l’heure",
+  atouts: [
+    { icone: "☎", titre: "Rappel dans l’heure", texte: "Du lundi au samedi matin. Pour une fuite, on vous guide au téléphone en attendant." },
+    { icone: "✎", titre: "Devis écrit et gratuit", texte: "Le détail des pièces et de la main-d’œuvre, avant le moindre coup de clé." },
+    { icone: "✓", titre: "Artisan RGE, garantie décennale", texte: "Pour vos aides à la rénovation, et pour dormir tranquille après les travaux." }
+  ],
+  apropos: { sur: "L’entreprise", titre: "Un artisan de Frontignan, pas une plateforme", photo: "img/cle.jpg",
+    texte: "Plomberie, chauffage et climatisation, autour de l’étang depuis 2009. C’est la même équipe qui vient faire le devis, qui fait le chantier et qui répond au téléphone quand il y a un souci." },
+  produitsSur: "Nos prestations", produitsTitre: "Dépannage, rénovation, chauffage",
+  produitsIntro: "Prix indicatifs, pose comprise. Le prix exact figure sur le devis, toujours gratuit.",
+  extrasTitre: "Entretien annuel",
+  galerieTitre: "Nos chantiers",
+  dock: "Devis"
+};
+</script>
