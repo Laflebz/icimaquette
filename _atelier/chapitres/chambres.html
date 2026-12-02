@@ -1,0 +1,61 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Thème « Chapitres » — chambres d'hôtes */
+:root{--sable:#EFE4D2;--sable-fonce:#E2D3BB;--vin:#33201F;--vif:#9C3A2E;--sur-vif:#FFFFFF;--vif-clair:#E2B866;--sol:rgba(51,32,31,.16);--f-titre:"Barlow Condensed","Arial Narrow",sans-serif;--f-texte:"Albert Sans","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:700}
+/* petites étiquettes : bas de casse, sans espacement */
+html body .label{text-transform:none;letter-spacing:0;font-size:15px}
+html body .tag-maquette,html body .avis-tag{text-transform:none;letter-spacing:0;font-size:12px;font-weight:600}
+html body .prod .chips span{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+html body .chap .num{letter-spacing:0;font-size:17px}
+html body .infos h3,html body .ft-cols h4{letter-spacing:.01em;font-size:19px}
+html body .hd nav{letter-spacing:.01em;font-size:16px}
+</style>
+<script>
+/* Textes propres au style « Chapitres » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Bienvenue",
+  "menu": [
+    ["chapitres", "La maison"],
+    ["selection", "Les chambres"],
+    ["infos", "Venir"]
+  ],
+  "accroche": ["Dormir", "dans les", "vignes"],
+  "photosAccueil": ["img/chambre-lin.jpg", "img/petit-dej.jpg"],
+  "drapeau": "Voir les chambres",
+  "chapitres": [
+    {
+      "titre": "Une maison de vigneron",
+      "sous": "Loupian, depuis 1870",
+      "texte": "Le chai est devenu salon, la remise garde les vélos, et les vieilles comportes des vendanges fleurissent le jardin.",
+      "photo": "img/ruelle.jpg",
+      "fond": "#5A2A30",
+      "encre": "#F4E9D8",
+      "trait": "#E2B866"
+    },
+    {
+      "titre": "Trois chambres, pas une de plus",
+      "sous": "Lin, pierre et tomettes",
+      "texte": "On connaît chacun de nos hôtes par son prénom. Le matin, confitures maison et pain du village sous la treille.",
+      "photo": "img/chambre-pierre.jpg",
+      "fond": "#EFE4D2",
+      "encre": "#33201F",
+      "trait": "#9C3A2E"
+    },
+    {
+      "titre": "L’étang au bout du chemin",
+      "sous": "Bouzigues à dix minutes à vélo",
+      "texte": "Parcs à huîtres, petits ports et vignes de picpoul : on vous prête le plan, la carte des dégustations et le garage à vélos.",
+      "photo": "img/ponton.jpg",
+      "fond": "#2F5257",
+      "encre": "#F2EBDD",
+      "trait": "#E2B866"
+    }
+  ],
+  "selectionTitre": "Les chambres",
+  "selectionIntro": "Prix d’une nuit, petit-déjeuner compris. Ouvert d’avril à la Toussaint.",
+  "infosTitre": "Venir à Loupian",
+  "dock": "Réserver"
+};
+</script>
