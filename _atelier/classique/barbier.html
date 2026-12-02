@@ -45,6 +45,5 @@ window.STYLE = {
 document.addEventListener("DOMContentLoaded", function () {
   var d = document.querySelector("#deroule .sec-head");
   if (d) { d.querySelector(".eyebrow").textContent = "Le rasage à l’ancienne"; d.querySelector("h2").textContent = "Quarante minutes, en quatre temps"; }
-  document.querySelectorAll(".mention span").forEach(function (s) { var t = s.firstChild; if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels"); });
 });
 </script>

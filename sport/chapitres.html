@@ -203,12 +203,7 @@ window.STYLE = {
   "infosTitre": "Passez au club",
   "dock": "Séance d’essai"
 };
-/* Les photos de ce métier viennent de Pexels : on corrige la mention du pied de page */
 document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".mention span").forEach(function (s) {
-    var t = s.firstChild;
-    if (t && t.nodeType === 3 && /Unsplash/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels");
-  });
   /* guillemets des avis : espaces insécables, pour ne jamais laisser « » » seul en fin de ligne */
   document.querySelectorAll(".avis blockquote").forEach(function (q) { q.textContent = q.textContent.replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»"); });
 });
@@ -548,7 +543,7 @@ body{background:var(--sable);color:var(--vin);font-size:17px}
     </div>
     <div class="mention">
       <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
-      <span>Photos : Unsplash · © <span data-annee></span></span>
+      <span>Photos : Pexels · © <span data-annee></span></span>
     </div>
   </div>
 </footer>

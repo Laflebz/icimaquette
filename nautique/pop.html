@@ -47,7 +47,6 @@ window.SITE = {
     horsSaison: "Fermé pour l’hiver · retour sur l’eau le 1er avril",
     note: "Horaires de saison, d’avril à octobre, 7 jours sur 7. L’hiver, on répond au téléphone et aux e-mails."
   },
-  creditPhotos: "Unsplash et Pexels",
 
   action: { texte: "Réserver un cours", lien: "" },         // lien vide = appel téléphonique
   infoResa: "Cours sur réservation, selon le vent : si l’étang est trop calme ou trop agité, on décale sans frais.",
@@ -100,12 +99,6 @@ document.addEventListener("DOMContentLoaded", function () {
   if (z && z.note) {
     document.querySelectorAll("[data-horaires]").forEach(function (ul) {
       var p = document.createElement("p"); p.className = "saison-note"; p.textContent = z.note; ul.after(p);
-    });
-  }
-  if (S.creditPhotos) {
-    document.querySelectorAll(".mention span").forEach(function (el) {
-      var t = el.firstChild;
-      if (t && t.nodeType === 3 && /Photos/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace("Unsplash", S.creditPhotos);
     });
   }
 });
@@ -613,7 +606,7 @@ body{background:var(--beige);color:var(--noir);font-size:17px}
     </div>
     <div class="mention">
       <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
-      <span>Photos : Unsplash · © <span data-annee></span></span>
+      <span>Photos : Unsplash et Pexels · © <span data-annee></span></span>
     </div>
   </div>
 </footer>

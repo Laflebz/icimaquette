@@ -123,12 +123,6 @@ window.STYLE = {
   galerieTitre: "Le quai, l’étal, le comptoir",
   dock: "Commander"
 };
-/* Crédit photo : cette maquette utilise des photos Pexels */
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".mention span").forEach(function (s) {
-    if (s.firstChild && /^Photos : Unsplash/.test(s.firstChild.nodeValue || "")) s.firstChild.nodeValue = "Photos : Pexels · © ";
-  });
-});
 </script>
 
 <style>
@@ -529,7 +523,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div class="mention">
       <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
-      <span>Photos : Unsplash · © <span data-annee></span></span>
+      <span>Photos : Pexels · © <span data-annee></span></span>
     </div>
   </div>
 </footer>

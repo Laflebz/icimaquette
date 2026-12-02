@@ -139,7 +139,6 @@ window.STYLE = {
 document.addEventListener("DOMContentLoaded", function () {
   var d = document.querySelector("#deroule .sec-head");
   if (d) { d.querySelector(".eyebrow").textContent = "Le rasage à l’ancienne"; d.querySelector("h2").textContent = "Quarante minutes, en quatre temps"; }
-  document.querySelectorAll(".mention span").forEach(function (s) { var t = s.firstChild; if (t && t.nodeType === 3) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels"); });
 });
 </script>
 
@@ -541,7 +540,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
     <div class="mention">
       <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
-      <span>Photos : Unsplash · © <span data-annee></span></span>
+      <span>Photos : Pexels · © <span data-annee></span></span>
     </div>
   </div>
 </footer>

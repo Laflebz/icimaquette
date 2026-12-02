@@ -82,10 +82,4 @@ window.STYLE = {
   "infosTitre": "Passez au comptoir",
   "dock": "Commander"
 };
-/* Mention des photos : celles de ce commerce viennent de Pexels */
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".mention span").forEach(function (s) {
-    var t = s.firstChild; if (t && t.nodeType === 3 && /Unsplash/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels");
-  });
-});
 </script>

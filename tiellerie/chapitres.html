@@ -165,12 +165,6 @@ window.STYLE = {
   "infosTitre": "Passez au comptoir",
   "dock": "Commander"
 };
-/* Mention des photos : celles de ce commerce viennent de Pexels */
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".mention span").forEach(function (s) {
-    var t = s.firstChild; if (t && t.nodeType === 3 && /Unsplash/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels");
-  });
-});
 </script>
 
 <style>
@@ -507,7 +501,7 @@ body{background:var(--sable);color:var(--vin);font-size:17px}
     </div>
     <div class="mention">
       <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
-      <span>Photos : Unsplash · © <span data-annee></span></span>
+      <span>Photos : Pexels · © <span data-annee></span></span>
     </div>
   </div>
 </footer>

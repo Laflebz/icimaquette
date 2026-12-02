@@ -48,10 +48,4 @@ window.STYLE = {
   },
   "dock": "Commander"
 };
-/* Crédit photo : cette maquette utilise des photos Pexels */
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".mention span").forEach(function (s) {
-    if (s.firstChild && /^Photos : Unsplash/.test(s.firstChild.nodeValue || "")) s.firstChild.nodeValue = "Photos : Pexels · © ";
-  });
-});
 </script>

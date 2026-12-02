@@ -151,11 +151,10 @@ window.STYLE = {
   "infosTitre": "Montez au caveau",
   "dock": "Réserver"
 };
-/* Mentions du pied de page propres au domaine (photos Pexels, loi Évin) */
+/* Mention du pied de page propre au domaine (loi Évin) */
 document.addEventListener("DOMContentLoaded", function () {
   Array.prototype.forEach.call(document.querySelectorAll(".mention > span"), function (s) {
-    if (/^Photos/.test(s.textContent) && s.firstChild) s.firstChild.nodeValue = "Photos : Pexels · © ";
-    else if (/^Maquette/.test(s.textContent)) s.textContent += " L’abus d’alcool est dangereux pour la santé, à consommer avec modération.";
+    if (/^Maquette/.test(s.textContent)) s.textContent += " L’abus d’alcool est dangereux pour la santé, à consommer avec modération.";
   });
 });
 </script>
@@ -494,7 +493,7 @@ body{background:var(--sable);color:var(--vin);font-size:17px}
     </div>
     <div class="mention">
       <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
-      <span>Photos : Unsplash · © <span data-annee></span></span>
+      <span>Photos : Pexels · © <span data-annee></span></span>
     </div>
   </div>
 </footer>
