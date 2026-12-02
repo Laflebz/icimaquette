@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuivre &amp; Lagune</title>
+<meta name="robots" content="noindex">
+<script>
+/* =====================================================================
+   RÉGLAGES DU COMMERCE — tout ce qui change d'un client à l'autre est ici.
+   Modifie les textes entre guillemets, enregistre, recharge la page.
+   ===================================================================== */
+window.SITE = {
+  nom: "Cuivre & Lagune",
+  metier: "Plombier-chauffagiste",
+  ville: "Frontignan",
+  slogan: "Fuites, salles de bains, chauffe-eau, pompes à chaleur et clim : un artisan du coin, qui rappelle dans l’heure.",
+  logo: { texte: "Cuivre & Lagune", image: "" },          // image : "img/logo.png" pour un logo en image
+
+  couleurs: {
+    fond: "#E6EFEA",    // fond principal (eau de l’étang)
+    encre: "#0F2D31",   // texte (bleu-vert profond)
+    accent: "#B5532A",  // boutons (cuivre)
+    doux: "#A9D5CB",    // touches de couleur (lagune)
+    creme: "#FBF7F0"    // fonds clairs
+  },
+
+  adresse: "7 impasse des Salins, 34110 Frontignan",
+  telephone: "04 65 71 37 42",
+  email: "contact@cuivre-lagune.fr",
+  instagram: "cuivre.lagune",
+  lienGoogleMaps: "",                                        // vide = lien créé à partir de l'adresse
+
+  // Format : "8h-12h, 13h30-18h" ou "fermé"
+  horaires: {
+    lundi: "7h30-12h, 13h30-18h",
+    mardi: "7h30-12h, 13h30-18h",
+    mercredi: "7h30-12h, 13h30-18h",
+    jeudi: "7h30-12h, 13h30-18h",
+    vendredi: "7h30-12h, 13h30-17h",
+    samedi: "8h-12h",
+    dimanche: "fermé"
+  },
+
+  action: { texte: "Devis gratuit", lien: "" },             // lien vide = appel téléphonique
+  infoCommande: "Devis gratuit et écrit, déplacement offert à Frontignan, Sète, Balaruc, Vic-la-Gardiole et Mireval.",
+  zone: ["Frontignan", "La Peyrade", "Frontignan-Plage", "Sète", "Balaruc-les-Bains", "Balaruc-le-Vieux", "Vic-la-Gardiole", "Mireval", "Gigean", "Poussan"],
+
+  bandeau: ["Dépannage", "Salles de bains", "Chauffe-eau", "Pompes à chaleur", "Climatisation", "Devis gratuit", "Autour de l’étang"],
+  manifeste: "Un dépannage, c’est un *prix annoncé avant de démonter* quoi que ce soit. Un chantier, c’est *un devis écrit, une date tenue* et une pièce rendue propre.",
+
+  // 3 à 6 prestations. couleur = fond de la section quand la prestation est affichée ; duree = petite mention
+  produits: [
+    { nom: "Dépannage & fuites", description: "Robinet qui goutte, chasse d’eau qui coule, siphon bouché, fuite sous l’évier : on arrive avec les pièces courantes dans le camion.", prix: "dès 89 €", duree: "Sous 48 h", photo: "img/fuite.jpg", couleur: "#F2C14E", encre: "#2B1D05" },
+    { nom: "Douche à l’italienne", description: "Votre baignoire remplacée par une douche de plain-pied : receveur extra-plat, paroi fixe, barre d’appui si besoin.", prix: "dès 4 900 €", duree: "4 à 5 jours", photo: "img/hero.jpg", couleur: "#E9D8C4", encre: "#3A2516" },
+    { nom: "Salle de bains complète", description: "Plomberie, faïence, meuble vasque et robinetterie : un seul interlocuteur, du démontage à la remise en eau.", prix: "sur devis", duree: "2 à 3 semaines", photo: "img/vasque.jpg", couleur: "#A9D5CB", encre: "#0F2D31" },
+    { nom: "Chauffe-eau", description: "Cumulus de 100 à 300 litres posé dans la demi-journée, ancien ballon repris et recyclé. Thermodynamique sur devis.", prix: "dès 1 190 €", duree: "Pose en ½ journée", photo: "img/chauffe-eau.jpg", couleur: "#DCE6E3", encre: "#0F2D31" },
+    { nom: "Pompe à chaleur air-eau", description: "Étude des besoins, pose et mise en service à la place de la vieille chaudière. Prix avant aides : MaPrimeRénov’ et CEE déduites du devis.", prix: "dès 9 800 €", duree: "Pose en 2 jours", photo: "img/pac.jpg", couleur: "#0F2D31", encre: "#F3E9DC" },
+    { nom: "Climatisation réversible", description: "Split mural posé en une journée, unité extérieure discrète, et un vrai chauffage d’appoint pour l’hiver.", prix: "dès 1 690 €", duree: "Pose en 1 jour", photo: "img/clim.jpg", couleur: "#E58A4E", encre: "#2A1206" }
+  ],
+  extras: [
+    { nom: "Entretien chaudière gaz", prix: "120 €" },
+    { nom: "Entretien pompe à chaleur", prix: "190 €" },
+    { nom: "Nettoyage d’une clim (un split)", prix: "95 €" },
+    { nom: "Détartrage de chauffe-eau", prix: "150 €" },
+    { nom: "Recherche de fuite sans casse", prix: "dès 250 €" }
+  ],
+
+  // Comment se passe un chantier (style dynamique)
+  etapes: [
+    { titre: "Vous appelez", texte: "On décroche, ou on rappelle dans l’heure. Une fuite ? On vous dit tout de suite où couper l’eau." },
+    { titre: "On passe voir", texte: "Visite et devis gratuits, écrits, avec le détail des pièces. Aucune surprise sur la facture." },
+    { titre: "On tient la date", texte: "Chantier protégé, gravats emportés, pièce nettoyée chaque soir avant de partir." },
+    { titre: "On reste là", texte: "Garantie décennale, contrat d’entretien si vous voulez, et le même numéro pour nous joindre." }
+  ],
+
+  photos: {
+    hero: ["img/hero.jpg", "img/cle.jpg", "img/cuivre.jpg"],
+    galerie: ["img/collecteur.jpg", "img/fontaine.jpg", "img/chaudiere.jpg", "img/vasque.jpg", "img/cuivre-coude.jpg", "img/cle.jpg", "img/clim.jpg"],
+    grande: "img/port.jpg",
+    zone: "img/etang.jpg",
+    instagram: ["img/cuivre.jpg", "img/clients.jpg", "img/hero.jpg", "img/collecteur.jpg", "img/fontaine.jpg", "img/cliente.jpg"]
+  },
+
+  // EXEMPLES fictifs, affichés avec la mention « Avis d'exemple ».
+  // À remplacer par de vrais avis Google du commerce, avec son accord.
+  avis: [
+    { texte: "Fuite sous l’évier un vendredi soir : rappelée en vingt minutes, réparée le samedi matin, au prix annoncé au téléphone.", auteur: "Nadia, La Peyrade" },
+    { texte: "La baignoire de ma mère remplacée par une douche de plain-pied. Quatre jours de travaux, et tout nettoyé chaque soir.", auteur: "Thierry, Frontignan" },
+    { texte: "Pompe à chaleur à la place de la vieille chaudière fioul. Le dossier d’aides, c’est eux qui l’ont monté.", auteur: "Hélène & Marc, Vic-la-Gardiole" }
+  ]
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* ===== Base commune Studio ICI (structure, pas le style) ===== */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --gutL:max(clamp(16px,5vw,56px),env(safe-area-inset-left,0px));
+  --gutR:max(clamp(16px,5vw,56px),env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-io:cubic-bezier(.7,0,.2,1);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--f-texte);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+@supports (overflow:clip){body{overflow-x:clip}}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p,figure,blockquote,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance;font-weight:400}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-left:var(--gutL);padding-right:var(--gutR)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+section{position:relative}
+[data-fit]{min-width:0;max-width:100%}
+[id]{scroll-margin-top:80px}
+
+/* chargement */
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;pointer-events:none;
+  animation:ldr-out .8s var(--ease-io) 1s forwards}
+@keyframes ldr-out{to{transform:translateY(-101%)}}
+#loader .ld-count{font-variant-numeric:tabular-nums}
+
+/* apparitions */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.anim .rv:not(.in){opacity:0;transform:translateY(38px)}
+
+/* bandeau défilant */
+[data-marquee]{overflow:hidden;white-space:nowrap}
+.mq-track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq-run{display:flex;align-items:center}
+.mq-run>*{padding-inline:.45em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* bande courbe */
+[data-curve]{overflow:hidden;perspective:900px}
+[data-curve]>*{display:flex;width:max-content;will-change:transform}
+[data-curve]>*>*{flex:none;transform-origin:center;will-change:transform}
+[data-curve].is-static{overflow-x:auto}
+
+/* image qui s'agrandit */
+[data-grow]{--g:1}
+[data-grow] .grow-media{clip-path:inset(calc((1 - var(--g)) * 9%) calc((1 - var(--g)) * 14%) round calc(28px + (1 - var(--g)) * 40px))}
+
+/* horaires */
+[data-horaires] li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;font-variant-numeric:tabular-nums;text-transform:capitalize}
+[data-horaires] li span:last-child{text-transform:none;text-align:right}
+
+/* statut */
+.statut{display:inline-flex;align-items:center;gap:.5em}
+.statut::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#b8463b;flex:none}
+.statut.is-open::before{background:#2f9e5b;box-shadow:0 0 0 0 rgba(47,158,91,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 .5em rgba(47,158,91,0)}100%{box-shadow:0 0 0 0 rgba(47,158,91,0)}}
+
+/* carrousel */
+[data-carousel]{transition:background-color .7s var(--ease),color .7s var(--ease)}
+.car-media{position:relative;touch-action:pan-y;user-select:none}
+.car-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(30%) rotate(8deg) scale(.9);
+  transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
+.car-media img.from-left{transform:translateX(-30%) rotate(-8deg) scale(.9)}
+.car-media img.is-on{opacity:1;transform:none}
+.car-media img.is-prev{opacity:0;transform:translateX(-30%) rotate(-8deg) scale(.9)}
+.car-media img.is-prev.from-left{transform:translateX(30%) rotate(8deg) scale(.9)}
+.car-title,.car-text,.car-price,.car-ghost{transition:opacity .26s,transform .26s var(--ease)}
+.swap .car-title,.swap .car-text,.swap .car-price,.swap .car-ghost{opacity:0;transform:translateY(14px)}
+
+/* barre d'actions mobile */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;
+  padding:10px var(--gutR) calc(10px + env(safe-area-inset-bottom,0px)) var(--gutL)}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;gap:.4em;min-height:48px;text-decoration:none;font-weight:600;font-size:15px}
+@media (min-width:900px){.dock{display:none}}
+@media (max-width:899px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+
+/* page figée (?static) */
+.no-anim *,.no-anim *::before,.no-anim *::after{animation:none!important;transition:none!important}
+.no-anim #loader{display:none}
+
+/* mouvement réduit */
+@media (prefers-reduced-motion:reduce){
+  #loader{display:none}
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+  .mq-track{animation:none}
+}
+
+/* ===== Plombier : eau d'étang, cuivre, tuyaux qui se dessinent, coudes arrondis ===== */
+:root{
+  --fond:#E6EFEA; --encre:#0F2D31; --accent:#B5532A; --doux:#A9D5CB; --creme:#FBF7F0; --cuivre:#D98652; --cuivre-clair:#F0B183;
+  --f-titre:"Unbounded","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-texte:"Onest","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --coude:140px 22px 22px 22px;
+}
+h1,h2,h3{font-family:var(--f-titre);font-weight:600;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:.6em;font-size:15px;font-weight:600}
+.eyebrow::before{content:"";width:34px;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--cuivre) 0 70%,var(--encre) 70% 78%,var(--cuivre) 78%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 1.5em;border-radius:14px;background:var(--accent);color:#fff;
+  font-weight:600;text-decoration:none;border:2px solid var(--accent);transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px var(--accent)}
+.btn.ghost{background:transparent;color:var(--encre);border-color:currentColor}
+.btn.ghost:hover{box-shadow:none;background:var(--encre);color:var(--creme);border-color:var(--encre)}
+
+/* chargement */
+#loader{background:var(--encre);color:var(--creme)}
+#loader .ld-word{font-family:var(--f-titre);font-weight:600;font-size:clamp(40px,9vw,120px);line-height:1;letter-spacing:-.03em}
+#loader .ld-count{font-size:15px;letter-spacing:.12em;color:var(--cuivre-clair)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:1rem;
+  padding:calc(12px + env(safe-area-inset-top,0px)) var(--gutR) 12px var(--gutL)}
+.nav::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--fond) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:-1}
+.nav-logo{font-family:var(--f-titre);font-weight:600;font-size:19px;text-decoration:none;white-space:nowrap;line-height:1;letter-spacing:-.02em}
+.nav-logo img{height:38px;width:auto}
+.nav-links{display:none;gap:1.6rem;margin-left:auto;font-weight:500}
+.nav-links a{text-decoration:none;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:3px;background:var(--cuivre);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.tag-maquette{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.35em .8em;border:1.5px dashed currentColor;border-radius:999px;opacity:.7;white-space:nowrap}
+.nav .btn{display:none;min-height:42px}
+@media (min-width:900px){.nav-links{display:flex}.tag-maquette{margin-left:0}.nav .btn{display:inline-flex}}
+
+/* hero */
+.hero{overflow:hidden;padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:48px;background:var(--fond)}
+.tuyau{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.tuyau path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tuyau .t1{stroke:var(--cuivre);stroke-width:16;stroke-dasharray:1;animation:trace 2.4s var(--ease-io) .9s both}
+.tuyau .t2{stroke:var(--cuivre-clair);stroke-width:4;opacity:.7;stroke-dasharray:1;animation:trace 2.4s var(--ease-io) .9s both;translate:-3px -3px}
+.tuyau circle{fill:var(--encre);animation:pop .6s var(--ease) both;animation-delay:calc(2.2s + var(--i,0) * .12s)}
+@keyframes trace{from{stroke-dashoffset:1}}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.wordmark{font-family:var(--f-titre);font-weight:700;line-height:.95;letter-spacing:-.045em;margin-top:6px}
+.wordmark .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.wordmark .ln>span{display:inline-block;white-space:nowrap;animation:rise 1s var(--ease) both}
+.wordmark .ln:nth-child(1)>span{animation-delay:1.05s}
+.wordmark .ln:nth-child(2)>span{animation-delay:1.17s;color:var(--accent)}
+@keyframes rise{from{transform:translateY(105%)}}
+.lead{font-size:clamp(18px,2vw,22px);max-width:32ch;line-height:1.45}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-visu{position:relative;min-height:440px}
+.hv{position:absolute;overflow:hidden;box-shadow:0 30px 60px -28px rgba(15,45,49,.55);translate:0 var(--py,0);animation:pop 1s var(--ease) both;animation-delay:calc(1.25s + var(--i,0) * .1s)}
+.hv img{width:100%;height:100%;object-fit:cover}
+.hv:nth-child(1){--i:0;left:0;top:0;width:62%;height:400px;border-radius:var(--coude)}
+.hv:nth-child(2){--i:1;right:0;top:40px;width:44%;aspect-ratio:1;border-radius:50%;border:8px solid var(--creme)}
+.hv:nth-child(3){--i:2;right:6%;bottom:0;width:30%;height:200px;border-radius:22px 22px 90px 22px;border:6px solid var(--creme)}
+@keyframes pop{from{opacity:0;transform:translateY(50px) scale(.85)}}
+.appel{position:absolute;z-index:3;left:4%;bottom:-6px;width:min(300px,78%);background:var(--encre);color:var(--creme);border-radius:22px;padding:18px 20px;display:grid;gap:6px;
+  box-shadow:0 24px 40px -20px rgba(15,45,49,.7);animation:pop .9s var(--ease) 1.7s both}
+.appel small{font-size:14px;opacity:.8}
+.appel a{font-family:var(--f-titre);font-weight:600;font-size:24px;text-decoration:none;color:var(--cuivre-clair);letter-spacing:-.02em;white-space:nowrap}
+.appel .statut{font-size:14px;font-weight:600}
+@media (min-width:900px){
+  .hero{min-height:min(100svh,920px);display:flex;align-items:center}
+  .hero-inner{width:100%;grid-template-columns:1.05fr .95fr;align-items:center;column-gap:5vw}
+  .hero-visu{min-height:560px}
+  .hv:nth-child(1){height:520px}
+  .hv:nth-child(3){height:230px}
+  .appel{left:-8%;bottom:30px}
+}
+
+/* bandeau */
+.band{background:var(--accent);color:var(--creme);font-family:var(--f-titre);font-weight:600;font-size:clamp(22px,3.4vw,38px);padding-block:20px;letter-spacing:-.02em}
+.band i{color:var(--encre);font-style:normal;font-size:.6em}
+
+/* manifeste */
+.manif{padding-block:clamp(80px,13vw,170px)}
+.manif p{font-family:var(--f-titre);font-weight:500;font-size:clamp(28px,4.6vw,64px);line-height:1.12;letter-spacing:-.035em;max-width:20ch}
+.manif .w{color:color-mix(in srgb,var(--encre) 20%,var(--fond));transition:color .35s}
+.manif .w.on{color:var(--encre)}
+.manif .w.hl.on{color:var(--accent)}
+.manif .sign{display:flex;align-items:center;gap:14px;margin-top:36px;font-weight:600}
+.manif .sign .dot{width:54px;height:54px;border-radius:50%;background:var(--encre);color:var(--cuivre-clair);display:grid;place-items:center;font-family:var(--f-titre);font-size:17px}
+
+/* carrousel prestations */
+.presta{background:var(--c-bg,var(--doux));color:var(--c-ink,var(--encre));overflow:hidden;padding-block:clamp(70px,10vw,120px);outline:none}
+.car-ghost{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--f-titre);font-weight:700;font-size:clamp(70px,13vw,210px);letter-spacing:-.05em;
+  line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.18;pointer-events:none}
+.swap .car-ghost{transform:translateY(-46%)}
+.pr-grid{position:relative;display:grid;gap:26px}
+.pr-head{display:flex;justify-content:space-between;align-items:baseline}
+.car-count{font-variant-numeric:tabular-nums;font-weight:600}
+.pr-stage{position:relative;width:min(80vw,410px);justify-self:center}
+.car-media{aspect-ratio:3/4;border-radius:var(--coude);overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+.round{position:absolute;top:50%;width:54px;height:54px;border-radius:50%;border:2px solid currentColor;background:var(--creme);color:var(--encre);font-size:22px;display:grid;place-items:center;
+  transition:transform .3s var(--ease)}
+.round:hover{transform:scale(1.08)}
+.car-prev{left:-22px}.car-next{right:-22px}
+.pr-info{display:grid;gap:14px;justify-items:start}
+.car-title{font-size:clamp(32px,4.6vw,64px);line-height:1}
+.car-text{max-width:36ch;font-size:18px}
+.car-price{font-family:var(--f-titre);font-weight:600;font-size:22px;padding:.3em .8em;border-radius:12px;background:var(--c-ink,var(--encre));color:var(--c-bg,var(--creme))}
+.car-dots{display:flex;gap:8px}
+.car-dots button{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;background:transparent;padding:0}
+.car-dots button[aria-current="true"]{background:currentColor;width:30px;border-radius:999px}
+.presta .btn{background:transparent;border-color:currentColor;color:inherit}
+@media (min-width:900px){
+  .pr-grid{grid-template-columns:1fr 1.05fr;align-items:center;column-gap:6vw}
+  .pr-head{grid-column:1/-1}
+  .pr-stage{width:min(100%,440px)}
+}
+
+/* étapes */
+.etapes{padding-block:clamp(70px,10vw,130px);background:var(--creme)}
+.etapes h2{font-size:clamp(32px,4.6vw,60px);line-height:1.02;max-width:16ch}
+.et-list{position:relative;display:grid;gap:14px;margin-top:44px;counter-reset:e}
+.et-list::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;width:10px;border-radius:10px;background:linear-gradient(var(--cuivre),var(--accent))}
+.et{position:relative;display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;counter-increment:e}
+.et::before{content:counter(e);width:64px;height:64px;border-radius:50%;background:var(--encre);color:var(--cuivre-clair);border:6px solid var(--creme);display:grid;place-items:center;font-family:var(--f-titre);font-weight:600;font-size:20px;position:relative}
+.et div{background:var(--fond);border-radius:22px;padding:20px 22px}
+.et h3{font-size:20px;margin-bottom:6px}
+.et p{font-size:16px}
+@media (min-width:900px){
+  .et-list{grid-template-columns:repeat(4,1fr);gap:22px}
+  .et-list::before{left:32px;right:32px;top:27px;bottom:auto;height:10px;width:auto;background:linear-gradient(90deg,var(--cuivre),var(--accent))}
+  .et{grid-template-columns:1fr;gap:16px}
+}
+
+/* tarifs */
+.tarifs{background:var(--fond);padding-block:clamp(64px,9vw,110px)}
+.tarifs-grid{display:grid;gap:36px}
+.tarifs h2{font-size:clamp(30px,4vw,52px);line-height:1.04}
+.tarifs h3{font-size:18px;margin:34px 0 4px;color:var(--accent)}
+.tarifs ul li{display:flex;align-items:baseline;gap:12px;padding-block:15px;border-bottom:1.5px solid color-mix(in srgb,var(--encre) 16%,transparent);font-size:18px}
+.tarifs ul li b{font-weight:600}
+.tarifs ul li i{flex:1;min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--encre) 30%,transparent);translate:0 -4px}
+.tarifs ul li span{font-family:var(--f-titre);font-weight:600;font-size:17px;white-space:nowrap}
+.note{margin-top:20px;font-size:15px;display:flex;gap:.7em;align-items:flex-start;max-width:52ch}
+.note::before{content:"";flex:none;width:14px;height:14px;margin-top:.3em;border-radius:50%;border:4px solid var(--accent)}
+@media (min-width:900px){.tarifs-grid{grid-template-columns:.8fr 1.2fr}}
+@media (max-width:520px){.tarifs ul li{flex-wrap:wrap}.tarifs ul li i{display:none}.tarifs ul li span{margin-left:auto}}
+
+/* galerie courbe */
+.chantiers{background:var(--encre);color:var(--creme);padding-block:clamp(70px,10vw,130px);overflow:hidden}
+.chantiers h2{font-size:clamp(34px,6vw,88px);line-height:1;text-align:center}
+.chantiers h2 em{font-style:normal;color:var(--cuivre-clair)}
+.chantiers .sub{text-align:center;margin:16px auto 0;max-width:42ch;opacity:.8}
+.strip{margin-top:clamp(40px,6vw,80px);padding-block:30px}
+.strip>div{gap:clamp(12px,2vw,24px);padding-inline:6vw}
+.strip figure{width:clamp(200px,26vw,360px);aspect-ratio:4/5;border-radius:22px;overflow:hidden}
+.strip figure:nth-child(odd){border-radius:var(--coude)}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* zone */
+.zone{padding-block:clamp(70px,10vw,130px);background:var(--creme)}
+.zone-grid{display:grid;gap:30px;align-items:center}
+.zone h2{font-size:clamp(30px,4.4vw,58px);line-height:1.04}
+.zone p{margin-top:14px;max-width:40ch;font-size:18px}
+.villes{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.villes li{padding:.45em .95em;border-radius:999px;background:var(--fond);font-weight:600;font-size:15px}
+.villes li:first-child{background:var(--accent);color:#fff}
+.zone-pic{border-radius:28px 28px 28px 160px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -30px rgba(15,45,49,.5)}
+.zone-pic img{width:100%;height:100%;object-fit:cover;scale:1.08;translate:0 var(--py,0)}
+@media (min-width:900px){.zone-grid{grid-template-columns:1fr 1.1fr;gap:6vw}}
+
+/* grande image */
+.porte{padding-block:clamp(40px,6vw,80px);background:var(--creme)}
+.grow-media{position:relative;height:clamp(440px,82vh,820px);overflow:hidden}
+.grow-media img{width:100%;height:100%;object-fit:cover;scale:calc(1.18 - var(--g) * .18)}
+.grow-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,30,33,.78))}
+.porte-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;padding-block:clamp(26px,5vw,60px);padding-inline:calc((1 - var(--g)) * 14%)}
+.porte-txt h2{font-size:clamp(40px,8vw,120px);line-height:.95;letter-spacing:-.045em}
+.porte-txt p{margin-top:12px;font-size:18px;max-width:46ch}
+
+/* infos */
+.infos{padding-block:clamp(64px,9vw,120px);background:var(--fond)}
+.infos-grid{display:grid;gap:22px}
+.card{background:var(--creme);border-radius:28px;padding:clamp(22px,3.5vw,40px)}
+.card:first-child{border-radius:28px 28px 28px 100px}
+.infos h2{font-size:clamp(28px,3.6vw,44px);line-height:1;margin-bottom:16px}
+.infos .statut{font-weight:600;margin-bottom:12px}
+.infos .urg{margin-top:16px;font-size:15px;padding:12px 14px;border-radius:14px;background:var(--fond)}
+[data-horaires] li{border-bottom:1px solid color-mix(in srgb,var(--encre) 14%,transparent)}
+[data-horaires] li.is-today{font-weight:700;color:var(--accent)}
+@media (max-width:480px){.infos .card{padding:22px 18px}[data-horaires] li{font-size:15px;gap:.6rem}}
+.contact-lines{display:grid;gap:4px;font-size:18px;margin-bottom:22px}
+.contact-lines .big{font-family:var(--f-titre);font-weight:600;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.03em;user-select:all}
+.contact-btns{display:flex;flex-wrap:wrap;gap:10px}
+.mapcard{display:block;margin-top:22px;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/9;text-decoration:none;color:var(--encre);
+  background:radial-gradient(ellipse 60% 40% at 20% 80%,#9fcfd6 0 60%,transparent 61%),radial-gradient(ellipse 45% 30% at 85% 15%,#9fcfd6 0 60%,transparent 61%),
+    repeating-linear-gradient(35deg,transparent 0 38px,rgba(15,45,49,.08) 38px 40px),
+    repeating-linear-gradient(-55deg,transparent 0 58px,rgba(15,45,49,.08) 58px 61px),#EDEFE4}
+.mapcard .pin{position:absolute;left:56%;top:40%;width:46px;height:46px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--accent);box-shadow:0 10px 20px rgba(0,0,0,.25);animation:bob 1.8s ease-in-out infinite}
+.mapcard .pin::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--creme)}
+@keyframes bob{50%{translate:0 -8px}}
+.mapcard span.lbl{position:absolute;left:14px;bottom:14px;background:var(--creme);padding:.5em 1em;border-radius:999px;font-weight:600;font-size:15px}
+@media (min-width:900px){.infos-grid{grid-template-columns:1fr 1fr}}
+
+/* avis */
+.avis-sec{padding-block:clamp(64px,9vw,120px);background:var(--doux)}
+.avis-sec h2{font-size:clamp(32px,4.6vw,58px);line-height:1}
+.avis-note{font-size:14px;margin-top:10px;opacity:.85}
+.avis-grid{display:grid;gap:18px;margin-top:36px}
+.avis{background:var(--creme);border-radius:24px;padding:28px;display:grid;gap:14px;align-content:start;border-top:10px solid var(--cuivre)}
+.avis-tag{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3em .7em;border:1.5px dashed var(--encre);border-radius:999px;opacity:.75}
+.avis blockquote{font-size:19px;line-height:1.45;font-weight:500}
+.avis figcaption{font-weight:700;font-size:15px;color:var(--accent)}
+@media (min-width:800px){.avis-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* instagram */
+.insta{padding-block:clamp(64px,9vw,120px);background:var(--creme)}
+.insta-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:30px}
+.insta h2{font-size:clamp(28px,5vw,64px);line-height:1;overflow-wrap:anywhere;margin-top:8px}
+[data-insta]{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ig-cell{aspect-ratio:1;overflow:hidden;border-radius:16px}
+.ig-cell:nth-child(3n+1){border-radius:60px 16px 16px 16px}
+.ig-cell img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ig-cell:hover img{transform:scale(1.08)}
+@media (min-width:900px){[data-insta]{grid-template-columns:repeat(6,1fr)}}
+
+/* pied */
+.foot{background:var(--encre);color:var(--creme);padding-top:clamp(50px,7vw,90px);padding-bottom:30px;overflow:hidden}
+.foot-word{font-family:var(--f-titre);font-weight:700;line-height:.95;letter-spacing:-.045em}
+.foot-word .ln{display:block}
+.foot-word .ln>span{display:inline-block;white-space:nowrap}
+.foot-word .ln:nth-child(2){color:var(--cuivre-clair);text-align:right}
+.foot-cols{display:grid;gap:22px;margin-top:40px;font-size:16px}
+.foot-cols a{text-decoration:none}
+.foot-cols h3{font-family:var(--f-texte);font-size:14px;opacity:.6;margin-bottom:8px;font-weight:600;letter-spacing:0}
+.mention{margin-top:40px;padding-top:20px;border-top:1px solid rgba(251,247,240,.2);font-size:13px;opacity:.75;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (min-width:800px){.foot-cols{grid-template-columns:repeat(3,1fr)}}
+
+/* dock */
+.dock{background:color-mix(in srgb,var(--creme) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid color-mix(in srgb,var(--encre) 12%,transparent)}
+.dock a{border-radius:14px;border:2px solid var(--encre)}
+.dock a.main{background:var(--accent);border-color:var(--accent);color:#fff;flex:1.4}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-word">On arrive…</div>
+  <div class="ld-count"><span data-count>0</span> %</div>
+</div>
+
+<header class="nav">
+  <a class="nav-logo" href="#top" data-logo></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#prestations">Prestations</a><a href="#tarifs">Tarifs</a><a href="#zone">Secteur</a><a href="#infos">Horaires & accès</a>
+  </nav>
+  <span class="tag-maquette" title="Site de démonstration réalisé par Studio ICI">Maquette</span>
+  <a class="btn" data-href="action" data-t="action.texte"></a>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <svg class="tuyau" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <path class="t1" pathLength="1" d="M -40 780 H 520 Q 600 780 600 700 V 610 Q 600 540 670 540 H 1500"/>
+      <path class="t2" pathLength="1" d="M -40 780 H 520 Q 600 780 600 700 V 610 Q 600 540 670 540 H 1500"/>
+      <circle cx="300" cy="780" r="13" style="--i:0"/><circle cx="600" cy="660" r="13" style="--i:1"/><circle cx="1000" cy="540" r="13" style="--i:2"/>
+    </svg>
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow"><span data-t="metier"></span> · <span data-t="ville"></span></p>
+        <h1 class="wordmark" data-nom-lignes data-ratio=".98"></h1>
+        <p class="lead" data-t="slogan" style="margin-top:22px"></p>
+        <div class="hero-cta" style="margin-top:24px">
+          <a class="btn" data-href="action" data-t="action.texte"></a>
+          <a class="btn ghost" href="#prestations">Nos prestations</a>
+        </div>
+      </div>
+      <div class="hero-visu" id="heroVisu">
+        <div class="appel">
+          <small>Une fuite, une panne ?</small>
+          <a data-href="tel" data-t="telephone"></a>
+          <span data-statut></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" data-marquee="●"></div>
+
+  <section class="manif">
+    <div class="wrap">
+      <p data-t="manifeste" data-words></p>
+      <div class="sign rv"><span class="dot">C&amp;L</span><b data-t="nom"></b></div>
+    </div>
+  </section>
+
+  <section class="presta" id="prestations" data-carousel="produits" tabindex="-1" aria-label="Nos prestations">
+    <div class="car-ghost" aria-hidden="true"></div>
+    <div class="wrap pr-grid">
+      <div class="pr-head"><p class="eyebrow">Nos prestations</p><span class="car-count"></span></div>
+      <div class="pr-stage">
+        <div class="car-media"></div>
+        <button class="round car-prev" type="button" aria-label="Prestation précédente">←</button>
+        <button class="round car-next" type="button" aria-label="Prestation suivante">→</button>
+      </div>
+      <div class="pr-info" aria-live="polite">
+        <h2 class="car-title"></h2>
+        <p class="car-text"></p>
+        <p class="car-price"></p>
+        <div class="car-dots"></div>
+        <a class="btn" data-href="action">Demander un devis</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="etapes">
+    <div class="wrap">
+      <p class="eyebrow rv">Comment ça se passe</p>
+      <h2 class="rv" style="margin-top:12px">Pas de mauvaise surprise, du coup de fil à la facture.</h2>
+      <ol class="et-list" id="etapes" style="padding:0;list-style:none"></ol>
+    </div>
+  </section>
+
+  <section class="tarifs" id="tarifs">
+    <div class="wrap tarifs-grid">
+      <div class="rv">
+        <p class="eyebrow">Les prix, annoncés</p>
+        <h2 style="margin-top:12px">Ce qu’on fait, et à partir de combien.</h2>
+        <p class="note" data-t="infoCommande"></p>
+      </div>
+      <div class="rv" style="--d:.1s">
+        <ul id="tarifs-liste"></ul>
+        <h3>Entretien annuel</h3>
+        <ul id="tarifs-extras"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="chantiers" id="chantiers">
+    <div class="wrap">
+      <h2 class="rv">Sur les chantiers, <em>en vrai</em></h2>
+      <p class="sub rv">Raccords en cuivre, collecteurs, robinetterie : on montre ce qu’on pose, et on explique pourquoi.</p>
+    </div>
+    <div class="strip" data-curve><div id="strip"></div></div>
+  </section>
+
+  <section class="zone" id="zone">
+    <div class="wrap zone-grid">
+      <div class="rv">
+        <p class="eyebrow">Notre secteur</p>
+        <h2 style="margin-top:12px">Tout autour de l’étang, en moins de vingt minutes.</h2>
+        <p>Le camion part de Frontignan chaque matin. Au-delà de cette liste, appelez quand même : on vous dira franchement si on peut venir.</p>
+        <ul class="villes" id="villes"></ul>
+      </div>
+      <div class="zone-pic rv"><img id="zonePic" alt="Frontignan, ses vignes et l’étang vus depuis la Gardiole" loading="lazy" data-par=".06"></div>
+    </div>
+  </section>
+
+  <section class="porte" data-grow>
+    <div class="grow-media">
+      <img id="grande" alt="Le canal de Frontignan et ses barques" loading="lazy">
+      <div class="porte-txt"><div class="wrap">
+        <h2>On est d’ici.</h2>
+        <p>Atelier et dépôt au <span data-t="adresse"></span>. Passez nous voir, ou appelez avant pour être sûr de nous trouver.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="infos" id="infos">
+    <div class="wrap infos-grid">
+      <div class="card rv">
+        <h2>Horaires</h2>
+        <p data-statut></p>
+        <ul data-horaires></ul>
+        <p class="urg">Fuite en dehors des horaires : laissez un message, on écoute le répondeur tous les soirs jusqu’à 20 h.</p>
+      </div>
+      <div class="card rv" style="--d:.1s">
+        <h2>Appeler & venir</h2>
+        <div class="contact-lines">
+          <span class="big" data-t="telephone"></span>
+          <span data-t="adresse"></span>
+          <span data-t="email"></span>
+        </div>
+        <div class="contact-btns">
+          <a class="btn" data-href="tel">Appeler</a>
+          <a class="btn ghost" data-href="iti">Itinéraire</a>
+          <a class="btn ghost" data-href="mail">Écrire</a>
+        </div>
+        <a class="mapcard" data-href="maps" aria-label="Ouvrir le plan dans Google Maps"><span class="pin"></span><span class="lbl">Ouvrir dans Google Maps ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis-sec">
+    <div class="wrap">
+      <h2 class="rv">Ce qu’en disent les voisins</h2>
+      <p class="avis-note rv">Exemples d’avis pour la maquette : ils seront remplacés par les vrais avis Google du commerce.</p>
+      <div class="avis-grid" data-avis></div>
+    </div>
+  </section>
+
+  <section class="insta">
+    <div class="wrap">
+      <div class="insta-head">
+        <div><p class="eyebrow">Sur Instagram</p><h2 data-ig></h2></div>
+        <a class="btn" data-href="ig">Suivre</a>
+      </div>
+      <div data-insta></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-word" data-nom-lignes></div>
+    <div class="foot-cols">
+      <div><h3>Adresse</h3><a data-href="maps" data-t="adresse"></a></div>
+      <div><h3>Contact</h3><a data-href="tel" data-t="telephone"></a><br><a data-href="mail" data-t="email"></a></div>
+      <div><h3>Aujourd’hui</h3><span data-statut></span></div>
+    </div>
+    <div class="mention">
+      <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
+      <span>Photos : Pexels et Wikimedia Commons (Christian Ferrer, CC BY-SA) · © <span data-annee></span></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Actions rapides">
+  <a data-href="tel">Appeler</a>
+  <a data-href="iti">Itinéraire</a>
+  <a class="main" data-href="action">Devis gratuit</a>
+</nav>
+
+<script>
+/* Rendu propre au plombier */
+window.PAGE = function (H) {
+  var S = H.S, esc = H.esc;
+  H.$("#heroVisu").insertAdjacentHTML("afterbegin", (S.photos.hero || []).slice(0, 3).map(function (src, i) {
+    return '<figure class="hv" data-par="' + [0.06, -0.1, 0.14][i] + '"><img src="' + esc(src) + '" alt=""' + (i ? ' loading="lazy"' : "") + "></figure>";
+  }).join(""));
+  H.$("#etapes").innerHTML = (S.etapes || []).map(function (e, i) {
+    return '<li class="et rv" style="--d:' + i * 0.1 + 's"><div><h3>' + esc(e.titre) + "</h3><p>" + esc(e.texte) + "</p></div></li>";
+  }).join("");
+  H.$("#strip").innerHTML = (S.photos.galerie || []).map(function (src) {
+    return '<figure><img src="' + esc(src) + '" alt="Sur un chantier de ' + esc(S.nom) + '" loading="lazy"></figure>';
+  }).join("");
+  H.$("#grande").src = S.photos.grande;
+  H.$("#zonePic").src = S.photos.zone;
+  H.$("#villes").innerHTML = (S.zone || []).map(function (v) { return "<li>" + esc(v) + "</li>"; }).join("");
+  var ligne = function (p) { return "<li><b>" + esc(p.nom) + "</b><i></i><span>" + esc(p.prix) + "</span></li>"; };
+  H.$("#tarifs-liste").innerHTML = (S.produits || []).map(ligne).join("");
+  H.$("#tarifs-extras").innerHTML = (S.extras || []).map(ligne).join("");
+};
+</script>
+<script>
+/* ==========================================================
+   MOTEUR STUDIO ICI — rien à modifier ici pour personnaliser.
+   Tout se règle dans l'objet SITE en haut du fichier.
+   ========================================================== */
+(function () {
+  "use strict";
+  var S = window.SITE || {};
+  var doc = document, root = doc.documentElement;
+  var $ = function (s, r) { return (r || doc).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var get = function (o, p) { return p.split(".").reduce(function (a, k) { return a == null ? a : a[k]; }, o); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (/[?&]static/.test(location.search)) { reduce = true; root.classList.add("no-anim"); } // ?static : page figée (captures)
+  if (/[?&]nointro/.test(location.search)) root.classList.add("no-anim"); // ?nointro : sans animations, mais effets de scroll actifs (captures)
+
+  /* ---------- couleurs ---------- */
+  Object.keys(S.couleurs || {}).forEach(function (k) { if (S.couleurs[k]) root.style.setProperty("--" + k, S.couleurs[k]); });
+  if (S.nom) doc.title = S.nom + (S.ville ? " · " + S.ville : "");
+
+  /* ---------- liens ---------- */
+  var tel = String(S.telephone || "");
+  var L = {
+    tel: "tel:" + tel.replace(/[^\d+]/g, "").replace(/^0(?=\d{9}$)/, "+33"),
+    mail: "mailto:" + (S.email || ""),
+    maps: S.lienGoogleMaps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((S.nom || "") + ", " + (S.adresse || "")),
+    iti: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(S.adresse || ""),
+    ig: "https://www.instagram.com/" + String(S.instagram || "").replace(/^@/, "") + "/"
+  };
+  L.action = (S.action && S.action.lien) || L.tel;
+
+  /* ---------- horaires ---------- */
+  var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  var ORDRE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+  var toMin = function (t) { var m = String(t).trim().match(/^(\d{1,2})\s*(?:[h:]\s*(\d{2})?)?$/i); return m ? (+m[1]) * 60 + (+(m[2] || 0)) : null; };
+  var plages = function (str) {
+    if (!str || /ferm/i.test(str)) return [];
+    return String(str).split(/[,;]/).map(function (p) { return p.split(/[-–]/).map(toMin); })
+      .filter(function (p) { return p.length === 2 && p[0] != null && p[1] != null; });
+  };
+  var hm = function (m) { var h = Math.floor(m / 60) % 24, mm = m % 60; return h + "h" + (mm ? String(mm).padStart(2, "0") : ""); };
+  var HOR = S.horaires || {};
+  function statut() {
+    var now = new Date(), d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
+    var auj = plages(HOR[JOURS[d]]);
+    for (var i = 0; i < auj.length; i++) if (m >= auj[i][0] && m < auj[i][1]) return { ouvert: true, texte: "Ouvert · ferme à " + hm(auj[i][1]) };
+    for (var k = 0; k < 8; k++) {
+      var dd = (d + k) % 7, p = plages(HOR[JOURS[dd]]);
+      for (var j = 0; j < p.length; j++) {
+        if (k === 0 && p[j][0] <= m) continue;
+        var quand = k === 0 ? "" : k === 1 ? "demain " : JOURS[dd] + " ";
+        return { ouvert: false, texte: "Fermé · ouvre " + quand + "à " + hm(p[j][0]) };
+      }
+    }
+    return { ouvert: false, texte: "Fermé" };
+  }
+
+  /* ---------- nom sur deux lignes ---------- */
+  function lignes(nom) {
+    nom = String(nom || "");
+    if (nom.indexOf(" & ") > 0) { var a = nom.split(" & "); return [a[0], "& " + a.slice(1).join(" & ")]; }
+    var w = nom.split(" ");
+    if (w.length < 2) return [nom];
+    var best = 1, diff = 1e9;
+    for (var i = 1; i < w.length; i++) { var d = Math.abs(w.slice(0, i).join(" ").length - w.slice(i).join(" ").length); if (d < diff) { diff = d; best = i; } }
+    return [w.slice(0, best).join(" "), w.slice(best).join(" ")];
+  }
+
+  var H = { S: S, $: $, $$: $$, esc: esc, L: L, reduce: reduce, lignes: lignes, statut: statut, hm: hm, plages: plages };
+  window.STUDIO = H;
+
+  /* ---------- rendu propre au métier ---------- */
+  if (typeof window.PAGE === "function") window.PAGE(H);
+
+  /* ---------- liaisons simples ---------- */
+  $$("[data-t]").forEach(function (el) { var v = get(S, el.dataset.t); if (v != null) el.textContent = v; });
+  $$("[data-href]").forEach(function (el) {
+    var k = el.dataset.href; if (!L[k]) return;
+    el.href = L[k];
+    if (/^https?:/.test(L[k])) { el.target = "_blank"; el.rel = "noopener"; }
+  });
+  $$("[data-logo]").forEach(function (el) {
+    var lg = S.logo || {};
+    el.innerHTML = lg.image ? '<img src="' + esc(lg.image) + '" alt="' + esc(S.nom) + '">' : esc(lg.texte || S.nom);
+  });
+  $$("[data-ig]").forEach(function (el) { el.textContent = "@" + String(S.instagram || "").replace(/^@/, ""); });
+  $$("[data-nom-lignes]").forEach(function (el) {
+    var attrs = ' data-fit="' + (el.dataset.ratio || 1) + '"' + (el.dataset.max ? ' data-max="' + el.dataset.max + '"' : "");
+    el.innerHTML = lignes(S.nom).map(function (l) { return '<span class="ln"' + attrs + "><span>" + esc(l) + "</span></span>"; }).join("");
+  });
+  $$("[data-horaires]").forEach(function (el) {
+    var auj = JOURS[new Date().getDay()];
+    el.innerHTML = ORDRE.map(function (j) {
+      var p = plages(HOR[j]);
+      return '<li class="' + (j === auj ? "is-today" : "") + '"><span>' + j + "</span><span>" +
+        (p.length ? p.map(function (x) { return hm(x[0]) + " – " + hm(x[1]); }).join(" · ") : "Fermé") + "</span></li>";
+    }).join("");
+  });
+  var st = statut();
+  $$("[data-statut]").forEach(function (el) { el.textContent = st.texte; el.classList.toggle("is-open", st.ouvert); el.classList.add("statut"); });
+  $$("[data-marquee]").forEach(function (el) {
+    var items = (S.bandeau || []).map(function (t) { return "<span>" + esc(t) + "</span><i aria-hidden=\"true\">" + (el.dataset.marquee || "✦") + "</i>"; }).join("");
+    el.innerHTML = '<div class="mq-track"><div class="mq-run">' + items + '</div><div class="mq-run" aria-hidden="true">' + items + "</div></div>";
+  });
+  $$("[data-insta]").forEach(function (el) {
+    el.innerHTML = ((S.photos && S.photos.instagram) || []).map(function (src) {
+      return '<a href="' + esc(L.ig) + '" target="_blank" rel="noopener" class="ig-cell"><img src="' + esc(src) + '" alt="Publication Instagram de ' + esc(S.nom) + '" loading="lazy"></a>';
+    }).join("");
+  });
+  $$("[data-avis]").forEach(function (el) {
+    el.innerHTML = (S.avis || []).map(function (a, i) {
+      return '<figure class="avis rv" style="--d:' + (i * 0.08) + 's"><span class="avis-tag">Avis d’exemple</span><blockquote>« ' + esc(a.texte) +
+        ' »</blockquote><figcaption>' + esc(a.auteur) + "</figcaption></figure>";
+    }).join("");
+  });
+  $$("[data-words]").forEach(function (el) {
+    var hl = false;
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) {
+      var start = w.charAt(0) === "*", end = w.replace(/[.,;:!?»]+$/, "").slice(-1) === "*";
+      if (start) hl = true;
+      var cls = "w" + (hl ? " hl" : "");
+      if (end) hl = false;
+      return '<span class="' + cls + '">' + esc(w.replace(/\*/g, "")) + "</span>";
+    }).join(" ");
+  });
+
+  /* ---------- carrousel ---------- */
+  $$("[data-carousel]").forEach(function (car) {
+    var items = get(S, car.dataset.carousel) || [];
+    if (!items.length) return;
+    var media = $(".car-media", car), title = $(".car-title", car), text = $(".car-text", car),
+      price = $(".car-price", car), count = $(".car-count", car), ghost = $(".car-ghost", car), dots = $(".car-dots", car);
+    media.innerHTML = items.map(function (it, i) { return '<img src="' + esc(it.photo) + '" alt="' + esc(it.nom) + '" ' + (i ? 'loading="lazy"' : "") + ">"; }).join("");
+    var imgs = $$("img", media);
+    if (dots) dots.innerHTML = items.map(function (it, i) { return '<button type="button" aria-label="' + esc(it.nom) + '"></button>'; }).join("");
+    var cur = -1;
+    function set(i, dir) {
+      i = (i + items.length) % items.length;
+      if (i === cur) return;
+      var it = items[i];
+      imgs.forEach(function (im, k) { im.classList.remove("is-prev", "is-on", "from-left"); if (k === cur) im.classList.add("is-prev"); });
+      imgs[i].classList.toggle("from-left", dir < 0);
+      imgs[i].classList.add("is-on");
+      car.style.setProperty("--c-bg", it.couleur || "");
+      car.style.setProperty("--c-ink", it.encre || "");
+      car.classList.add("swap");
+      setTimeout(function () {
+        if (title) title.textContent = it.nom;
+        if (text) text.textContent = it.description || "";
+        if (price) price.textContent = it.prix || "";
+        if (ghost) ghost.textContent = it.nom;
+        if (count) count.textContent = String(i + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+        car.classList.remove("swap");
+      }, cur < 0 ? 0 : 260);
+      if (dots) $$("button", dots).forEach(function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+      cur = i;
+    }
+    set(0, 1);
+    $$(".car-prev", car).forEach(function (b) { b.addEventListener("click", function () { set(cur - 1, -1); }); });
+    $$(".car-next", car).forEach(function (b) { b.addEventListener("click", function () { set(cur + 1, 1); }); });
+    if (dots) $$("button", dots).forEach(function (b, k) { b.addEventListener("click", function () { set(k, k > cur ? 1 : -1); }); });
+    var x0 = null;
+    media.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    media.addEventListener("pointerup", function (e) { if (x0 == null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) set(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+    car.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") set(cur + 1, 1); if (e.key === "ArrowLeft") set(cur - 1, -1); });
+  });
+
+  /* ---------- texte ajusté à la largeur ---------- */
+  function fit() {
+    $$("[data-fit]").forEach(function (el) {
+      var inner = el.firstElementChild; if (!inner) return;
+      el.style.fontSize = "100px";
+      var w = inner.getBoundingClientRect().width, target = el.clientWidth * (parseFloat(el.dataset.fit) || 1);
+      if (!w) return;
+      var max = parseFloat(el.dataset.max) || 1000;
+      el.style.fontSize = Math.min(max, (100 * target) / w) + "px";
+    });
+  }
+  fit();
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fit);
+  window.addEventListener("load", fit);
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { fit(); frame(); }, 120); });
+
+  /* ---------- chargement ---------- */
+  var loader = $("#loader");
+  if (loader) {
+    if (reduce) loader.remove();
+    else {
+      var c = $("[data-count]", loader), to = c ? +(c.dataset.count || 100) : 100, t0 = performance.now();
+      (function tick(t) { var p = Math.min(1, (t - t0) / 850); if (c) c.textContent = Math.round(p * to); if (p < 1) requestAnimationFrame(tick); })(t0);
+      setTimeout(function () { if (loader.parentNode) loader.remove(); }, 2200);
+    }
+  }
+
+  /* ---------- apparitions au scroll ---------- */
+  if (!reduce && "IntersectionObserver" in window) {
+    root.classList.add("anim");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    $$(".rv").forEach(function (el) { io.observe(el); });
+  } else $$(".rv").forEach(function (el) { el.classList.add("in"); });
+
+  /* ---------- effets liés au scroll ---------- */
+  var pars = $$("[data-par]"), words = $$("[data-words]"), curves = $$("[data-curve]"), grows = $$("[data-grow]");
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  if (reduce) { words.forEach(function (el) { $$(".w", el).forEach(function (w) { w.classList.add("on"); }); }); curves.forEach(function (el) { el.classList.add("is-static"); }); }
+  function frame() {
+    if (reduce) return;
+    var vh = window.innerHeight, vw = window.innerWidth;
+    pars.forEach(function (el) {
+      var box = el.closest("section,header,footer") || el.parentElement, r = box.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var c = r.top + r.height / 2 - vh / 2;
+      el.style.setProperty("--py", (c * -parseFloat(el.dataset.par)).toFixed(1) + "px");
+    });
+    words.forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      var p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.25), 0, 1);
+      var ws = el._w || (el._w = $$(".w", el)), n = Math.round(p * ws.length);
+      ws.forEach(function (w, i) { w.classList.toggle("on", i < n); });
+    });
+    curves.forEach(function (el) {
+      var track = el.firstElementChild, r = el.getBoundingClientRect(); if (!track || r.bottom < -50 || r.top > vh + 50) return;
+      var p = clamp((vh - r.top) / (vh + r.height), 0, 1), extra = Math.max(0, track.scrollWidth - el.clientWidth);
+      var tx = -extra * p;
+      track.style.transform = "translate3d(" + tx.toFixed(1) + "px,0,0)";
+      var left = r.left + tx;
+      Array.prototype.forEach.call(track.children, function (card) {
+        var cx = left + card.offsetLeft + card.offsetWidth / 2, d = clamp((cx - vw / 2) / (vw / 2), -1.4, 1.4);
+        card.style.transform = "rotateY(" + (-d * 24).toFixed(2) + "deg) scale(" + (1 + Math.abs(d) * 0.14).toFixed(3) + ")";
+      });
+    });
+    grows.forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      el.style.setProperty("--g", clamp(1 - (r.top - vh * 0.1) / (vh * 0.75), 0, 1).toFixed(3));
+    });
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }, { passive: true });
+  frame();
+  window.addEventListener("load", frame);
+
+  /* ---------- année ---------- */
+  $$("[data-annee]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
+
+</script>
+</body>
+</html>
