@@ -1,6 +1,6 @@
 # Maquettes Studio ICI
 
-64 maquettes de sites vitrines pour commerces locaux : **16 métiers × 4 styles**.
+68 maquettes de sites vitrines pour commerces locaux : **17 métiers × 4 styles**.
 Ouvrir `index.html` pour tout parcourir avec les aperçus.
 
 | Métier | Commerce fictif | Dossier |
@@ -15,6 +15,7 @@ Ouvrir `index.html` pour tout parcourir avec les aperçus.
 | Boucherie-charcuterie | Lou Mazèl, Villeveyrac | `boucherie/` |
 | Glacier | Vague & Vanille, Frontignan-Plage | `glacier/` |
 | Domaine viticole | Garrigue & Marin, Pinet | `domaine/` |
+| Café-brasserie | L’Ombrage, Poussan | `brasserie/` |
 | Barbier | Lame & Mousse, Frontignan | `barbier/` |
 | Garage automobile | Garage Cardan, Balaruc-le-Vieux | `garage/` |
 | Salle de sport & coaching | Garrigue Club, Gigean | `sport/` |
@@ -56,7 +57,7 @@ Pour les styles classique, chapitres et pop, un second objet `window.STYLE`, jus
 
 **A. Retouche rapide pour un client** : modifier directement le fichier `.html` voulu (l'objet `SITE` en haut). Dans ce cas, ne pas relancer le script de l'atelier, sinon les fichiers seraient régénérés à partir des sources.
 
-**B. Changer le design pour tous les clients** : modifier les sources dans `_atelier/`, puis régénérer les 64 pages :
+**B. Changer le design pour tous les clients** : modifier les sources dans `_atelier/`, puis régénérer les 68 pages :
 
     python3 _atelier/build.py
 
