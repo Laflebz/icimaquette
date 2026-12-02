@@ -1,6 +1,6 @@
 # Maquettes Studio ICI
 
-60 maquettes de sites vitrines pour commerces locaux : **15 métiers × 4 styles**.
+64 maquettes de sites vitrines pour commerces locaux : **16 métiers × 4 styles**.
 Ouvrir `index.html` pour tout parcourir avec les aperçus.
 
 | Métier | Commerce fictif | Dossier |
@@ -12,6 +12,7 @@ Ouvrir `index.html` pour tout parcourir avec les aperçus.
 | Poissonnerie | Rouget & Oursin, Mèze | `poissonnerie/` |
 | Mas conchylicole | Mas Cordelle, Bouzigues | `huitres/` |
 | Tiellerie | Pointu & Poulpe, Sète | `tiellerie/` |
+| Boucherie-charcuterie | Lou Mazèl, Villeveyrac | `boucherie/` |
 | Glacier | Vague & Vanille, Frontignan-Plage | `glacier/` |
 | Domaine viticole | Garrigue & Marin, Pinet | `domaine/` |
 | Barbier | Lame & Mousse, Frontignan | `barbier/` |
@@ -55,7 +56,7 @@ Pour les styles classique, chapitres et pop, un second objet `window.STYLE`, jus
 
 **A. Retouche rapide pour un client** : modifier directement le fichier `.html` voulu (l'objet `SITE` en haut). Dans ce cas, ne pas relancer le script de l'atelier, sinon les fichiers seraient régénérés à partir des sources.
 
-**B. Changer le design pour tous les clients** : modifier les sources dans `_atelier/`, puis régénérer les 60 pages :
+**B. Changer le design pour tous les clients** : modifier les sources dans `_atelier/`, puis régénérer les 64 pages :
 
     python3 _atelier/build.py
 
@@ -66,7 +67,7 @@ Pour les styles classique, chapitres et pop, un second objet `window.STYLE`, jus
 
 ## Crédits et mentions
 
-- Photos : [Unsplash](https://unsplash.com/license) et [Pexels](https://www.pexels.com/license/), libres d'utilisation, et [Wikimedia Commons](https://commons.wikimedia.org/) (licences CC BY et CC BY-SA : auteurs cités dans le pied de page ou dans `img/CREDITS.txt`). Les quatre premiers métiers utilisent Unsplash ; l'école de glisse mélange Unsplash et Pexels ; les autres utilisent Pexels, complété par Wikimedia Commons pour : yoga, chambres d’hôtes et garage. La liste des photos sources est dans chaque `img/CREDITS.txt`. La mention « Photos : … » du pied de page des styles classique, chapitres et pop est reprise, au moment de la génération, de celle de la page dynamique du métier (`_atelier/src/<metier>.html`), écrite en clair dans son pied de page.
+- Photos : [Unsplash](https://unsplash.com/license) et [Pexels](https://www.pexels.com/license/), libres d'utilisation, et [Wikimedia Commons](https://commons.wikimedia.org/) (licences CC BY et CC BY-SA : auteurs cités dans le pied de page ou dans `img/CREDITS.txt`). Les quatre premiers métiers utilisent Unsplash ; l'école de glisse mélange Unsplash et Pexels ; les autres utilisent Pexels, complété par Wikimedia Commons pour : yoga, chambres d’hôtes, garage et boucherie. La liste des photos sources est dans chaque `img/CREDITS.txt`. La mention « Photos : … » du pied de page des styles classique, chapitres et pop est reprise, au moment de la génération, de celle de la page dynamique du métier (`_atelier/src/<metier>.html`), écrite en clair dans son pied de page.
 - Polices : Google Fonts.
 - Commerces, adresses et numéros fictifs. Les numéros sont dans la tranche 04 65 71 xx xx, réservée par l'ARCEP aux œuvres de fiction.
 

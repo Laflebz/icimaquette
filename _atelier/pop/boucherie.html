@@ -1,0 +1,83 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Shrikhand&family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+/* Thème « Pop » — boucherie */
+:root{--beige:#F6E7D2;--p1:#C7361F;--sur-p1:#FFFFFF;--p2:#F2B43C;--sur-p2:#2A160C;--titre-p2:#7A2418;--noir:#2A160C;--blanc:#FFFFFF;--f-titre:"Lilita One","Cooper Black",sans-serif;--f-logo:"Shrikhand","Cooper Black",serif;--f-texte:"Rubik","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:400;--w-logo:400;}
+/* petites étiquettes : en minuscules, sans espacement */
+html .tag-maquette,html .avis-tag,html .carte .duree{text-transform:none;letter-spacing:0;font-size:12px}
+html .sticker{text-transform:none}
+@media (min-width:700px) and (max-width:899px){html .flotte.f3{display:none}}
+@media (min-width:900px){html .flotte.f3{bottom:24%;right:4%}}
+html .bloc-jaune h2{-webkit-text-stroke:3px var(--blanc);paint-order:stroke fill}
+@media (max-width:699px){
+  /* mobile : autocollants, médaillons et doodle replacés pour ne pas couvrir le texte ni les boutons */
+  body .bloc-rouge .sticker.s1{top:33%;bottom:auto;left:2%}
+  body .bloc-rouge .sticker.s2{top:62%;bottom:auto;right:2%}
+  html .flotte.f2{display:none}
+  html .intro .doodle.d1{top:1%;left:3%}
+  html .boite [data-horaires] li{font-size:14.5px;gap:.6rem}
+}
+</style>
+<script>
+/* Textes propres au style « Pop » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Ça grille",
+  "menu": [
+    [
+      "produits",
+      "L’étal"
+    ],
+    [
+      "emporter",
+      "Plateaux"
+    ],
+    [
+      "infos",
+      "Horaires & accès"
+    ]
+  ],
+  "motGeant": "Grillades",
+  "photoHero": "img/braise.jpg",
+  "autocollants": [
+    "Fait maison",
+    "Viande du pays",
+    "Spécial braise",
+    "Poulet du dimanche"
+  ],
+  "flottants": [
+    "img/saucisse.jpg",
+    "img/agneau.jpg",
+    "img/poulet.jpg"
+  ],
+  "introG": "Saucisse faite le mardi et le vendredi, côtes rassises trois semaines, marinades maison.",
+  "introD": "La boucherie du village, entre les vignes et la garrigue, à dix minutes de l’étang.",
+  "eventail": [
+    "img/decoupe.jpg",
+    "img/patron.jpg",
+    "img/charcuterie.jpg"
+  ],
+  "grosTitre": [
+    "Ça grésille",
+    "au village"
+  ],
+  "photoRouge": "img/cote.jpg",
+  "texteRouge": "Une côte de bœuf épaisse comme ça, une spirale de saucisse et des sarments : l’été commence au comptoir.",
+  "produitsTag": "Tout l’étal",
+  "produitsTitre": "Ça se mange avec les doigts",
+  "emporter": {
+    "etiquette": "Plateaux",
+    "titre": "Prêt à griller",
+    "texte": "Plateau pour six à 72 € : saucisses, échine marinée, côtelettes et poivrons. Commandez la veille avant 18 h, passez le prendre, allumez.",
+    "ville": "Villeveyrac",
+    "photo": "img/grillades.jpg"
+  },
+  "final": {
+    "etiquette": "Ce week-end",
+    "titre": "On fait une grillade ?",
+    "texte": "Anniversaire, fête des voisins, repas de famille : dites-nous combien vous êtes, on prépare tout.",
+    "photo": "img/buffet.jpg"
+  },
+  "dock": "Commander"
+};
+</script>
