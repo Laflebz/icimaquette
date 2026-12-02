@@ -1,0 +1,81 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+/* Thème classique — yoga : blanc d’écume, bleu canal, une touche d’orange bouée */
+:root{
+  --page:#FBFAF7; --clair:#EAF1EF; --carte:#FFFFFF; --ligne:rgba(20,52,58,.12);
+  --c:#1E5862; --sur-c:#FFFFFF; --titre:var(--encre); --etoiles:#D98A3D;
+  --f-titre:"Petrona","Iowan Old Style",Georgia,serif; --f-texte:"Hanken Grotesk","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:18px; --rayon-btn:999px; --rayon-photo:26px;
+}
+:root h1,:root h2,:root h3,:root .logo{font-weight:500}
+:root .hero h1{font-weight:500;letter-spacing:-.02em}
+/* pas de petites capitales espacées : surtitres en bas de casse */
+:root .eyebrow{text-transform:none;letter-spacing:0;font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:.55em}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:#C9552E;flex:none}
+:root .tag-maquette,:root .avis-tag{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+:root .coord small,:root .ft h4{text-transform:none;letter-spacing:0;font-size:14px}
+:root .card .meta{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;opacity:.7}
+:root .apropos-pic{border-radius:999px 999px 26px 26px}
+:root .atout .ic{border-radius:50%;font-size:22px;font-weight:400}
+:root .hero-pic{border-radius:180px 26px 26px 26px}
+/* planning (section ajoutée par ce thème) */
+.plc{display:grid;gap:10px}
+.plc-jour{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:16px 20px;display:grid;gap:8px}
+.plc-jour.auj{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.plc-jour h3{font-size:22px;text-transform:capitalize;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plc-jour.auj h3::after{content:"Aujourd’hui";font-family:var(--f-texte);font-size:14px;font-weight:700;color:var(--c)}
+.plc-jour ul{display:grid;gap:4px}
+.plc-jour li{display:grid;grid-template-columns:4.2em 1fr auto;gap:10px;align-items:baseline;padding-block:4px;border-bottom:1px dashed var(--ligne)}
+.plc-jour li:last-child{border-bottom:0}
+.plc-jour li b{color:var(--c);font-weight:800}
+.plc-jour li small{font-size:14px;opacity:.7;white-space:nowrap}
+.plc-jour p{font-size:15px;opacity:.8}
+.plc-note{margin-top:24px;text-align:center;font-weight:600;max-width:60ch;margin-inline:auto}
+@media (min-width:760px){.plc{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.plc{grid-template-columns:repeat(3,1fr)}}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["planning", "Planning"], ["produits", "Cours & tarifs"], ["apropos", "Le studio"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/meditation.jpg",
+  heroBadge: "12 élèves au plus par cours",
+  atouts: [
+    { icone: "◯", titre: "Des petits groupes", texte: "Douze tapis en yoga, dix en pilates : le professeur voit chacun et corrige à la main." },
+    { icone: "☼", titre: "Tous niveaux, tous âges", texte: "Des cours doux pour reprendre, des cours dynamiques pour transpirer. Le planning l’indique." },
+    { icone: "≈", titre: "La mer, l’été", texte: "De juin à septembre, le dimanche à 8h, cours sur la plage de la Corniche." }
+  ],
+  apropos: { sur: "Le studio", titre: "Un studio lumineux au pied du mont Saint-Clair", photo: "img/prof.jpg",
+    texte: "Parquet de liège, grandes fenêtres, tapis, briques et sangles pour chacun. Que vous n’ayez jamais fait de yoga ou que vous pratiquiez depuis dix ans, on commence par vous demander comment va votre dos." },
+  produitsSur: "Cours et tarifs", produitsTitre: "Nos cours",
+  produitsIntro: "Prix du cours à l’unité. Cartes et abonnements juste en dessous.",
+  extrasTitre: "Cartes et abonnements",
+  galerieTitre: "Le studio en images",
+  dock: "Réserver"
+};
+/* Les cartes et abonnements de SITE.formules s’affichent dans le bloc « Et aussi » du gabarit */
+if (window.SITE && SITE.formules && !SITE.extras) {
+  SITE.extras = SITE.formules.map(function (f) { return { nom: f.nom + " · " + f.detail, prix: f.prix }; });
+}
+/* Planning de la semaine : section ajoutée après les cours */
+document.addEventListener("DOMContentLoaded", function () {
+  var S = window.SITE || {}, P = S.planning, ancre = document.getElementById("produits");
+  if (!P || !ancre) return;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var ORDRE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+  var auj = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"][new Date().getDay()];
+  var jours = ORDRE.filter(function (j) { return (P[j] || []).length; });
+  var sec = document.createElement("section");
+  sec.className = "sec alt"; sec.id = "planning";
+  sec.innerHTML = '<div class="wrap"><div class="sec-head center"><p class="eyebrow">La semaine au studio</p><h2>Le planning des cours</h2>' +
+    "<p>Réservez votre place par téléphone ou à l’accueil.</p></div>" +
+    '<div class="plc">' + jours.map(function (j) {
+      return '<div class="plc-jour' + (j === auj ? " auj" : "") + '"><h3>' + j + "</h3><ul>" + P[j].map(function (c) {
+        return "<li><b>" + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span><small>" + esc(c[2]) + "</small></li>";
+      }).join("") + "</ul></div>";
+    }).join("") + "</div>" + (S.planningNote ? '<p class="plc-note">' + esc(S.planningNote) + "</p>" : "") + "</div>";
+  ancre.parentNode.insertBefore(sec, ancre.nextSibling);
+});
+</script>

@@ -1,0 +1,34 @@
+Photos : Pexels (licence Pexels, usage gratuit, attribution non requise) et Wikimedia Commons (CC BY-SA, attribution requise ci-dessous).
+Recadrées et redimensionnées pour la maquette.
+
+— Pexels (https://www.pexels.com/license/)
+hero.jpg  https://www.pexels.com/photo/8436626/ — Licence Pexels
+arbre.jpg  https://www.pexels.com/photo/8436593/ — Licence Pexels
+prof.jpg  https://www.pexels.com/photo/8436426/ — Licence Pexels
+douceur.jpg  https://www.pexels.com/photo/8436485/ — Licence Pexels
+savasana.jpg  https://www.pexels.com/photo/8436545/ — Licence Pexels
+accueil.jpg  https://www.pexels.com/photo/8436551/ — Licence Pexels
+tapis.jpg  https://www.pexels.com/photo/8436562/ — Licence Pexels
+amies.jpg  https://www.pexels.com/photo/8436544/ — Licence Pexels
+mains.jpg  https://www.pexels.com/photo/8436582/ — Licence Pexels
+briques.jpg  https://www.pexels.com/photo/8436468/ — Licence Pexels
+torsion.jpg  https://www.pexels.com/photo/8436476/ — Licence Pexels
+nidra.jpg  https://www.pexels.com/photo/8436496/ — Licence Pexels
+meditation.jpg  https://www.pexels.com/photo/8436720/ — Licence Pexels
+salle.jpg  https://www.pexels.com/photo/8436610/ — Licence Pexels
+chien.jpg  https://www.pexels.com/photo/8436691/ — Licence Pexels
+homme.jpg  https://www.pexels.com/photo/8436434/ — Licence Pexels
+plage-duo.jpg  https://www.pexels.com/photo/5928249/ — Licence Pexels
+plage-salut.jpg  https://www.pexels.com/photo/5928257/ — Licence Pexels
+plage-aube.jpg  https://www.pexels.com/photo/5928340/ — Licence Pexels
+pilates-sol.jpg  https://www.pexels.com/photo/5928329/ — Licence Pexels
+reformer.jpg  https://www.pexels.com/photo/25599830/ — Licence Pexels (recadrée, couleurs légèrement réchauffées)
+
+— Wikimedia Commons (licences Creative Commons, paternité obligatoire)
+corniche.jpg  « Crique de l'Anau, Sète, Hérault 02 » — Christian Ferrer — CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+  https://commons.wikimedia.org/wiki/File:Crique_de_l%27Anau,_S%C3%A8te,_H%C3%A9rault_02.jpg
+pin.jpg  « The Pine and the Sandsplit, Sète » — Christian Ferrer — CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  https://commons.wikimedia.org/wiki/File:The_Pine_and_the_Sandsplit,_S%C3%A8te.jpg
+rochers.jpg  « Sète, Hérault 08 » — Christian Ferrer — CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+  https://commons.wikimedia.org/wiki/File:S%C3%A8te,_H%C3%A9rault_08.jpg
+Ces trois fichiers sont redimensionnés (1400 à 1600 px de large) ; ils restent sous la même licence CC BY-SA.
