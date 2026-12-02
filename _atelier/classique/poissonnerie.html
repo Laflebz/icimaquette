@@ -1,0 +1,48 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,500;0,7..72,600;1,7..72,500&family=Karla:wght@400;500;600;700;800&display=swap">
+<style>
+/* Thème classique — poissonnerie : blanc écume, bleu grand fond, rouge rouget */
+:root{
+  --page:#FCFBF8; --clair:#EAF1F2; --carte:#FFFFFF; --ligne:rgba(15,42,58,.12);
+  --c:#C23B24; --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"Literata","Iowan Old Style",Georgia,serif; --f-texte:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:14px; --rayon-btn:12px; --rayon-photo:22px; --etoiles:#D9A13A;
+}
+h1,h2,h3{font-weight:600}
+.hero h1{letter-spacing:-.02em}
+.apropos-pic{border-radius:999px 999px 22px 22px}
+/* pas de petites capitales espacées : étiquettes en bas de casse */
+html body .eyebrow{text-transform:none;letter-spacing:0;font-size:17px;font-family:var(--f-titre);font-style:italic;font-weight:500}
+html body .tag-maquette,html body .avis-tag{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+html body .card .meta,html body .coord small,html body .lt small{text-transform:none;letter-spacing:0;font-size:14px}
+html body .ft h4{text-transform:none;letter-spacing:0;font-size:16px;font-family:var(--f-titre);font-weight:500}
+.atout .ic{font-size:22px;font-weight:400}
+.extras h3{font-style:italic}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "L’étal"], ["apropos", "La maison"], ["galerie", "Photos"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/huitres.jpg",
+  heroBadge: "Arrivage de la criée vers 17 h 30",
+  atouts: [
+    { icone: "⚓", titre: "La pêche de la criée", texte: "Choisie chaque après-midi sous la criée de Sète, pièce par pièce, et sur notre glace le soir même." },
+    { icone: "❄", titre: "Écailler sur place", texte: "Huîtres ouvertes à la demande, plateaux dressés sur glace pilée, présentoir prêté pour la soirée." },
+    { icone: "✂", titre: "Préparé pour votre recette", texte: "Vidé, écaillé, levé en filets : dites-nous comment vous le cuisinez, on fait le reste." }
+  ],
+  apropos: { sur: "La maison", titre: "Une poissonnerie de quartier, à deux pas du port de Mèze", photo: "img/patron.jpg",
+    texte: "Le poisson vient de la criée de Sète, les huîtres et les moules des parcs de l’étang, à quelques kilomètres. Au comptoir, on vous dit ce qui est beau aujourd’hui, comment le cuire, et combien en prendre pour six." },
+  produitsSur: "L’étal", produitsTitre: "Coquillages, poissons et plateaux",
+  produitsIntro: "Prix indicatifs : le poisson entier suit chaque jour le cours de la criée.",
+  extrasTitre: "Cuisiné à la maison",
+  galerieTitre: "Le quai, l’étal, le comptoir",
+  dock: "Commander"
+};
+/* Crédit photo : cette maquette utilise des photos Pexels */
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mention span").forEach(function (s) {
+    if (s.firstChild && /^Photos : Unsplash/.test(s.firstChild.nodeValue || "")) s.firstChild.nodeValue = "Photos : Pexels · © ";
+  });
+});
+</script>

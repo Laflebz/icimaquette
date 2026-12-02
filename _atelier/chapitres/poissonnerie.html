@@ -1,0 +1,74 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Thème « Chapitres » — poissonnerie */
+:root{--sable:#E6EEEC;--sable-fonce:#D3E0DD;--vin:#0F2A3A;--vif:#D4432A;--sur-vif:#FFFFFF;--vif-clair:#F2967F;--sol:rgba(15,42,58,.18);--f-titre:"League Gothic","Arial Narrow",sans-serif;--f-texte:"Public Sans","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:400}
+/* pas de petites capitales espacées : les petites étiquettes passent en bas de casse */
+html body .label,html body .tag-maquette,html body .avis-tag{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-size:14px;font-weight:600}
+html body .hd nav,html body .btn,html body .drapeau,html body .dock a{letter-spacing:.02em}
+html body .hd nav{font-size:19px;font-weight:400}
+html body .btn,html body .dock a{font-size:19px;font-weight:400}
+html body .hd .btn{font-size:17px}
+html body .drapeau{font-size:17px;font-weight:400}
+html body .chap .num{font-size:22px;letter-spacing:.02em}
+html body .chap .bas h3{font-size:26px;letter-spacing:.02em;font-weight:400}
+html body .infos h3{font-size:24px;letter-spacing:.02em;font-weight:400}
+html body .ft-cols h4{font-size:20px;letter-spacing:.02em;font-weight:400}
+html body .avis figcaption{font-size:20px;letter-spacing:.02em;font-weight:400}
+html body .prod .px{font-size:24px;font-weight:400}
+.hero h1{letter-spacing:.01em}
+</style>
+<script>
+/* Textes propres au style « Chapitres » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Marée",
+  "menu": [
+    ["chapitres", "La pêche"],
+    ["selection", "L’étal"],
+    ["infos", "Horaires & accès"]
+  ],
+  "accroche": ["Du chalutier", "à votre table"],
+  "photosAccueil": ["img/hero.jpg", "img/dorades.jpg"],
+  "drapeau": "Voir l’étal",
+  "chapitres": [
+    {
+      "titre": "Sous la criée",
+      "sous": "Sète, chaque après-midi",
+      "texte": "Les chalutiers rentrent vers 15 heures. On choisit dorades, loups et rougets pièce par pièce, avant les enchères.",
+      "photo": "img/pecheur.jpg",
+      "fond": "#0F2A3A",
+      "encre": "#E6EEEC",
+      "trait": "#F2967F"
+    },
+    {
+      "titre": "Ouvert devant vous",
+      "sous": "Huîtres, oursins, plateaux",
+      "texte": "Creuses de Bouzigues, oursins en saison, crevettes et clovisses : l’écailler ouvre et dresse à la demande.",
+      "photo": "img/ouverture.jpg",
+      "fond": "#E6EEEC",
+      "encre": "#0F2A3A",
+      "trait": "#D4432A"
+    },
+    {
+      "titre": "Cuisiné ici",
+      "sous": "Tielle, rouille, soupe",
+      "texte": "Le poulpe finit en tielle sétoise, la seiche en rouille, les poissons de roche en soupe : les recettes du coin, faites chaque matin.",
+      "photo": "img/poulpe.jpg",
+      "fond": "#D4432A",
+      "encre": "#FFF6F2",
+      "trait": "#FFF6F2"
+    }
+  ],
+  "selectionTitre": "L’étal du jour",
+  "selectionIntro": "Prix indicatifs. Le poisson entier suit le cours de la criée, demandez-le au comptoir.",
+  "infosTitre": "Passez au comptoir",
+  "dock": "Commander"
+};
+/* Crédit photo : cette maquette utilise des photos Pexels */
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mention span").forEach(function (s) {
+    if (s.firstChild && /^Photos : Unsplash/.test(s.firstChild.nodeValue || "")) s.firstChild.nodeValue = "Photos : Pexels · © ";
+  });
+});
+</script>
