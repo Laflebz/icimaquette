@@ -1,0 +1,41 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600;700;800&display=swap">
+<style>
+/* Thème classique — chambres d'hôtes : lin, pierre, lie de vin */
+:root{
+  --page:#FBF7F0; --clair:#F2E8D8; --carte:#FFFFFF; --ligne:rgba(46,38,32,.13);
+  --c:var(--accent); --sur-c:#FFFFFF; --titre:var(--encre); --etoiles:#C9962E;
+  --f-titre:"Spectral",Georgia,serif; --f-texte:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --rayon:14px; --rayon-btn:999px; --rayon-photo:18px;
+}
+html body .hero h1{font-weight:500}
+html body .apropos-pic{border-radius:999px 999px 18px 18px}
+/* pas de petites capitales espacées : des surtitres en bas de casse */
+html body .eyebrow{font-size:16px;letter-spacing:0;text-transform:none;font-weight:600;font-style:italic;font-family:var(--f-titre)}
+html body .tag-maquette,html body .avis-tag{letter-spacing:0;text-transform:none;font-size:13px;font-weight:600}
+html body .card .meta{letter-spacing:0;text-transform:none;font-size:15px;font-weight:600;opacity:.7}
+html body .coord small{letter-spacing:0;text-transform:none;font-size:14px}
+html body .ft h4{letter-spacing:0;text-transform:none;font-size:15px}
+html body .hero-pic .badge{font-weight:600}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Les chambres"], ["apropos", "La maison"], ["galerie", "Alentours"], ["infos", "Accueil & accès"]],
+  heroPhoto: "img/hero.jpg",
+  heroBadge: "Ouvert d’avril à la Toussaint",
+  atouts: [
+    { icone: "☾", titre: "Trois chambres au calme", texte: "Murs épais, draps de lin, et pas un bruit la nuit : le village dort tôt." },
+    { icone: "☀", titre: "Piscine et jardin", texte: "Une piscine de dix mètres à l’ombre des lilas des Indes, de mai à septembre." },
+    { icone: "€", titre: "Réservation en direct", texte: "Pas de plateforme, pas de commission : vous appelez, on s’arrange." }
+  ],
+  apropos: { sur: "La maison", titre: "Une maison de vigneron de 1870, au cœur de Loupian", photo: "img/ruelle.jpg",
+    texte: "Le chai est devenu salon, la remise abrite les vélos, et les comportes qui servaient aux vendanges fleurissent le jardin. Nous recevons nos hôtes d’avril à la Toussaint, avec un petit-déjeuner maison et deux tables d’hôtes par semaine." },
+  produitsSur: "Les chambres", produitsTitre: "Chambres, petit-déjeuner et table d’hôtes",
+  produitsIntro: "Prix pour une nuit, petit-déjeuner compris. Réservation en direct.",
+  extrasTitre: "Bon à savoir",
+  galerieTitre: "Loupian, l’étang et les vignes",
+  dock: "Réserver"
+};
+</script>

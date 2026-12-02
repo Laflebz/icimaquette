@@ -1,0 +1,58 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Thème « Pop » — chambres d'hôtes : bleu piscine, jaune soleil, rose laurier */
+:root{--beige:#FFF1DE;--p1:#13807F;--sur-p1:#FFFFFF;--p2:#F6B93B;--sur-p2:#3A2A10;--titre-p2:#13807F;--noir:#23302F;--blanc:#FFFFFF;--f-titre:"Lilita One","Cooper Black",sans-serif;--f-logo:"Lilita One","Cooper Black",sans-serif;--f-texte:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:400;--w-logo:400;}
+html body .tag-maquette,html body .avis-tag{text-transform:none;letter-spacing:0;font-size:12px}
+html body .carte .duree{text-transform:none;letter-spacing:0;font-size:14px;opacity:.75}
+html body .sticker{color:#E2557A}
+@media (min-width:700px){
+  html body .flotte.f3{bottom:auto;top:52%;right:2%}
+  html body .bloc-rouge .sticker.s1{top:6%}
+}
+/* la règle mobile des autocollants est écrasée plus loin dans le gabarit : on la rétablit ici */
+@media (max-width:699px){
+  html body .hero .sticker.s1{top:12%;left:3%}
+  html body .hero .sticker.s2{top:40%;right:2%}
+  html body .bloc-rouge .sticker.s1{top:36%;bottom:auto;left:2%}
+  html body .bloc-rouge .sticker.s2{top:auto;bottom:30%;right:2%}
+}
+</style>
+<script>
+/* Textes propres au style « Pop » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Plouf",
+  "menu": [
+    ["produits", "Les chambres"],
+    ["emporter", "Autour"],
+    ["infos", "Venir"]
+  ],
+  "motGeant": "Vacances",
+  "photoHero": "img/piscine.jpg",
+  "autocollants": ["Piscine !", "Petit-déj maison", "Vue sur vignes", "En direct"],
+  "flottants": ["img/petit-dej.jpg", "img/chapeau.jpg", "img/vignes.jpg"],
+  "introG": "Trois chambres dans une vieille maison de vigneron, une piscine au jardin, des confitures maison.",
+  "introD": "À Loupian, entre les vignes de picpoul et l’étang de Thau.",
+  "eventail": ["img/chambre-lin.jpg", "img/chambre-pierre.jpg", "img/chambrette.jpg"],
+  "grosTitre": ["Plouf,", "puis sieste"],
+  "photoRouge": "img/chapeau.jpg",
+  "texteRouge": "Une piscine de dix mètres à l’ombre des lilas des Indes, des transats, et personne pour vous presser.",
+  "produitsTag": "Les chambres",
+  "produitsTitre": "Trois chambres et une piscine",
+  "emporter": {
+    "etiquette": "Autour de la maison",
+    "titre": "L’étang à dix minutes à vélo",
+    "texte": "Parcs à huîtres de Bouzigues, port de Mèze, villa gallo-romaine : on vous prête le plan et le garage à vélos.",
+    "ville": "Bouzigues",
+    "photo": "img/ponton.jpg"
+  },
+  "final": {
+    "etiquette": "Une grande tablée ?",
+    "titre": "Table d’hôtes mardi et vendredi",
+    "texte": "Huîtres de Bouzigues, plat du jour, dessert et picpoul du voisin, tous ensemble au jardin : 32 € par adulte.",
+    "photo": "img/tablee.jpg"
+  },
+  "dock": "Réserver"
+};
+</script>
