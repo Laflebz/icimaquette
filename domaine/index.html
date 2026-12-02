@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garrigue &amp; Marin</title>
+<meta name="robots" content="noindex">
+<script>
+/* =====================================================================
+   RÉGLAGES DU COMMERCE — tout ce qui change d'un client à l'autre est ici.
+   Modifie les textes entre guillemets, enregistre, recharge la page.
+   ===================================================================== */
+window.SITE = {
+  nom: "Garrigue & Marin",
+  metier: "Domaine viticole",
+  ville: "Pinet",
+  slogan: "Picpoul de Pinet de la vigne au verre, en famille, sur les coteaux qui regardent l’étang de Thau.",
+  logo: { texte: "Garrigue & Marin", image: "" },          // image : "img/logo.png" pour un logo en image
+
+  couleurs: {
+    fond: "#F1EADB",    // fond principal (pierre calcaire)
+    encre: "#14322D",   // texte (vert bouteille)
+    accent: "#B04A27",  // boutons (terre cuite)
+    doux: "#E4CF7C",    // touches de couleur (or du Picpoul)
+    creme: "#FBF7EE"    // fonds clairs
+  },
+
+  adresse: "14 chemin des Clauzes, 34850 Pinet",
+  telephone: "04 65 71 22 36",
+  email: "caveau@garrigue-marin.fr",
+  instagram: "garrigue.marin",
+  lienGoogleMaps: "",                                        // vide = lien créé à partir de l'adresse
+
+  // Format : "9h-12h30, 15h-19h" ou "fermé"
+  horaires: {
+    lundi: "9h30-12h30, 14h30-18h30",
+    mardi: "9h30-12h30, 14h30-18h30",
+    mercredi: "9h30-12h30, 14h30-18h30",
+    jeudi: "9h30-12h30, 14h30-18h30",
+    vendredi: "9h30-12h30, 14h30-18h30",
+    samedi: "9h30-12h30, 14h30-18h30",
+    dimanche: "10h-12h30"
+  },
+
+  action: { texte: "Réserver une visite", lien: "" },       // lien vide = appel téléphonique
+  infoCommande: "Réservez la balade ou une caisse par téléphone : on la prépare pour votre passage.",
+  extras: [
+    { nom: "Magnum Fleur de Sel (1,5 L)", prix: "22 €" },
+    { nom: "Picpoul en bag-in-box (5 L)", prix: "32 €" },
+    { nom: "Coffret cadeau deux bouteilles", prix: "26 €" },
+    { nom: "Dégustation au caveau", prix: "offerte" }
+  ],
+  livraison: "Dégustation offerte au caveau, sans rendez-vous. Expédition partout en France dès 6 bouteilles.",
+
+  bandeau: ["Picpoul de Pinet", "Dégustation offerte", "Balade dans les vignes", "Vente au caveau", "Huîtres & Picpoul", "Expédition en France"],
+  manifeste: "Nos vignes regardent l’étang de Thau. Le Picpoul y prend *le sel du marin* et le parfum *de la garrigue.* Venez le goûter *là où il pousse.*",
+
+  // 3 à 6 produits. couleur = fond de la section quand le produit est affiché
+  produits: [
+    { nom: "Fleur de Sel", duree: "AOP Picpoul de Pinet · 2025", description: "Notre Picpoul de tous les jours : citron, fenouil, une pointe saline. Le compagnon des huîtres de Bouzigues.", prix: "9,50 €", photo: "img/bouteille.jpg", couleur: "#EEE2A6", encre: "#2B2A10" },
+    { nom: "Vieilles Vignes", duree: "AOP Picpoul de Pinet · 2024", description: "Des ceps de plus de soixante ans sur le plateau calcaire, six mois sur lies fines. Plus ample, il se garde trois ou quatre ans.", prix: "14 €", photo: "img/grappe.jpg", couleur: "#C3CE92", encre: "#1E2E19" },
+    { nom: "Rosé Marin", duree: "IGP Pays d’Oc · 2025", description: "Cinsault et grenache, pressés tout de suite. Pâle, sec et croquant, pour l’apéritif au bord de l’eau.", prix: "8,50 €", photo: "img/rose.jpg", couleur: "#F2C3B1", encre: "#4A1B12" },
+    { nom: "La Garrigue", duree: "IGP Côtes de Thau · rouge 2023", description: "Syrah et grenache : fruits noirs, thym, laurier. Un rouge souple pour les grillades et la tielle.", prix: "12 €", photo: "img/rouge.jpg", couleur: "#6B1F2A", encre: "#F7E8DA" },
+    { nom: "Caisse panachée", duree: "6 bouteilles", description: "Trois Fleur de Sel, deux Vieilles Vignes, un Rosé Marin : de quoi recevoir tout un été.", prix: "62 €", photo: "img/service.jpg", couleur: "#A8CEC7", encre: "#10302D" },
+    { nom: "Balade dans les vignes", duree: "1 h 30 · sur réservation", description: "Jeudi et samedi à 10 h : tour des parcelles face à l’étang, visite du chai, cinq vins à goûter. Gratuit pour les moins de 18 ans.", prix: "15 € / pers.", photo: "img/coteau.jpg", couleur: "#E8D0A2", encre: "#3A2A10" }
+  ],
+
+  photos: {
+    hero: ["img/hero.jpg", "img/verre.jpg", "img/grappe.jpg"],
+    galerie: ["img/vendangeuse.jpg", "img/cueillette.jpg", "img/cave.jpg", "img/amies.jpg", "img/huitres.jpg", "img/couple.jpg", "img/terrasse.jpg"],
+    grande: "img/coteau.jpg",
+    instagram: ["img/ciel.jpg", "img/huitres.jpg", "img/vendangeuse.jpg", "img/cave.jpg", "img/tablee.jpg", "img/cote.jpg"]
+  },
+
+  // EXEMPLES fictifs, affichés avec la mention « Avis d'exemple ».
+  // À remplacer par de vrais avis Google du commerce, avec son accord.
+  avis: [
+    { texte: "Venus goûter un samedi matin, repartis avec une caisse et l’adresse d’un ostréiculteur de Bouzigues. Accueil adorable.", auteur: "Hélène, Sète" },
+    { texte: "La balade dans les vignes avec la vue sur l’étang vaut le détour. Le Vieilles Vignes a été la belle surprise.", auteur: "Thomas & Inès" },
+    { texte: "Notre Picpoul pour toutes les fêtes de famille. On prend le temps de nous expliquer, même quand on n’y connaît rien.", auteur: "Bernard, Florensac" }
+  ]
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* ===== Base commune Studio ICI (structure, pas le style) ===== */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --gutL:max(clamp(16px,5vw,56px),env(safe-area-inset-left,0px));
+  --gutR:max(clamp(16px,5vw,56px),env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-io:cubic-bezier(.7,0,.2,1);
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:var(--fond);color:var(--encre);font-family:var(--f-texte);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+@supports (overflow:clip){body{overflow-x:clip}}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p,figure,blockquote,ul{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance;font-weight:400}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-left:var(--gutL);padding-right:var(--gutR)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+section{position:relative}
+[data-fit]{min-width:0;max-width:100%}
+[id]{scroll-margin-top:80px}
+
+/* chargement */
+#loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1rem;pointer-events:none;
+  animation:ldr-out .8s var(--ease-io) 1s forwards}
+@keyframes ldr-out{to{transform:translateY(-101%)}}
+#loader .ld-count{font-variant-numeric:tabular-nums}
+
+/* apparitions */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.anim .rv:not(.in){opacity:0;transform:translateY(38px)}
+
+/* bandeau défilant */
+[data-marquee]{overflow:hidden;white-space:nowrap}
+.mq-track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq-run{display:flex;align-items:center}
+.mq-run>*{padding-inline:.45em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* bande courbe */
+[data-curve]{overflow:hidden;perspective:900px}
+[data-curve]>*{display:flex;width:max-content;will-change:transform}
+[data-curve]>*>*{flex:none;transform-origin:center;will-change:transform}
+[data-curve].is-static{overflow-x:auto}
+
+/* image qui s'agrandit */
+[data-grow]{--g:1}
+[data-grow] .grow-media{clip-path:inset(calc((1 - var(--g)) * 9%) calc((1 - var(--g)) * 14%) round calc(28px + (1 - var(--g)) * 40px))}
+
+/* horaires */
+[data-horaires] li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;font-variant-numeric:tabular-nums;text-transform:capitalize}
+[data-horaires] li span:last-child{text-transform:none;text-align:right}
+
+/* statut */
+.statut{display:inline-flex;align-items:center;gap:.5em}
+.statut::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#b8463b;flex:none}
+.statut.is-open::before{background:#2f9e5b;box-shadow:0 0 0 0 rgba(47,158,91,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 .5em rgba(47,158,91,0)}100%{box-shadow:0 0 0 0 rgba(47,158,91,0)}}
+
+/* carrousel */
+[data-carousel]{transition:background-color .7s var(--ease),color .7s var(--ease)}
+.car-media{position:relative;touch-action:pan-y;user-select:none}
+.car-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(30%) rotate(8deg) scale(.9);
+  transition:opacity .6s var(--ease),transform .8s var(--ease);pointer-events:none}
+.car-media img.from-left{transform:translateX(-30%) rotate(-8deg) scale(.9)}
+.car-media img.is-on{opacity:1;transform:none}
+.car-media img.is-prev{opacity:0;transform:translateX(-30%) rotate(-8deg) scale(.9)}
+.car-media img.is-prev.from-left{transform:translateX(30%) rotate(8deg) scale(.9)}
+.car-title,.car-text,.car-price,.car-ghost{transition:opacity .26s,transform .26s var(--ease)}
+.swap .car-title,.swap .car-text,.swap .car-price,.swap .car-ghost{opacity:0;transform:translateY(14px)}
+
+/* barre d'actions mobile */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;
+  padding:10px var(--gutR) calc(10px + env(safe-area-inset-bottom,0px)) var(--gutL)}
+.dock a{flex:1;display:flex;align-items:center;justify-content:center;gap:.4em;min-height:48px;text-decoration:none;font-weight:600;font-size:15px}
+@media (min-width:900px){.dock{display:none}}
+@media (max-width:899px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+
+/* page figée (?static) */
+.no-anim *,.no-anim *::before,.no-anim *::after{animation:none!important;transition:none!important}
+.no-anim #loader{display:none}
+
+/* mouvement réduit */
+@media (prefers-reduced-motion:reduce){
+  #loader{display:none}
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+  .mq-track{animation:none}
+}
+
+/* ===== Domaine viticole : pierre calcaire, vert bouteille, or du Picpoul, étiquette qui tourne ===== */
+:root{
+  --fond:#F1EADB; --encre:#14322D; --accent:#B04A27; --doux:#E4CF7C; --creme:#FBF7EE; --etang:#2D6C68;
+  --f-titre:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --f-texte:"Schibsted Grotesk","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --col:46% 46% 22px 22px / 26% 26% 22px 22px;
+}
+.eyebrow{font-family:var(--f-titre);font-style:italic;font-size:clamp(18px,1.6vw,21px);font-weight:500;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 1.5em;border-radius:999px;background:var(--accent);color:#fff;
+  font-weight:600;text-decoration:none;border:2px solid var(--accent);transition:transform .3s var(--ease),background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.light{background:var(--creme);color:var(--encre);border-color:var(--creme)}
+
+/* chargement */
+#loader{background:var(--encre);color:var(--doux)}
+#loader .ld-word{font-family:var(--f-titre);font-style:italic;font-size:clamp(46px,10vw,140px);line-height:1}
+#loader .ld-count{font-size:16px;font-variant-numeric:tabular-nums;color:var(--creme)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:1rem;color:var(--creme);
+  padding:calc(12px + env(safe-area-inset-top,0px)) var(--gutR) 12px var(--gutL);transition:color .4s,background .4s}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--fond) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .4s}
+.nav.solide{color:var(--encre)}
+.nav.solide::before{opacity:1}
+.nav-logo{font-family:var(--f-titre);font-size:23px;font-weight:600;text-decoration:none;white-space:nowrap;line-height:1}
+.nav-logo img{height:38px;width:auto}
+.nav-links{display:none;gap:1.6rem;margin-left:auto;font-weight:500}
+.nav-links a{text-decoration:none;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.tag-maquette{margin-left:auto;font-size:13px;font-weight:500;padding:.25em .8em;border:1.5px dashed currentColor;border-radius:999px;opacity:.85;white-space:nowrap}
+.nav .btn{display:none;min-height:42px}
+@media (min-width:900px){.nav-links{display:flex}.tag-maquette{margin-left:0}.nav .btn{display:inline-flex}}
+
+/* hero : photo pleine page, nom géant, étiquette qui tourne */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:var(--creme);background:var(--encre);
+  padding-top:calc(90px + env(safe-area-inset-top,0px));padding-bottom:clamp(28px,5vw,56px)}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:110%;object-fit:cover;object-position:50% 40%;translate:0 var(--py,0);animation:zoom 2.4s var(--ease) both}
+@keyframes zoom{from{transform:scale(1.15)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,34,30,.55) 0%,rgba(12,34,30,.05) 28%,rgba(12,34,30,.45) 50%,rgba(12,34,30,.88) 100%)}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;width:100%}
+.hero .eyebrow{color:var(--doux);text-shadow:0 1px 14px rgba(8,24,21,.8);animation:rise .9s var(--ease) .95s both}
+.wordmark{font-family:var(--f-titre);font-weight:500;line-height:.86;letter-spacing:-.02em}
+.wordmark .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.wordmark .ln>span{display:inline-block;white-space:nowrap;animation:rise 1.1s var(--ease) both}
+.wordmark .ln:nth-child(1)>span{animation-delay:1.05s}
+.wordmark .ln:nth-child(2){text-align:right}
+.wordmark .ln:nth-child(2)>span{animation-delay:1.2s;font-style:italic;color:var(--doux)}
+@keyframes rise{from{transform:translateY(105%)}}
+.hero-foot{display:grid;gap:18px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:34ch;line-height:1.45}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-cta .statut{width:100%;font-weight:600;font-size:15px}
+.hero .btn.ghost{color:var(--creme)}
+.sceau{position:absolute;z-index:2;right:var(--gutR);top:calc(96px + env(safe-area-inset-top,0px));width:clamp(112px,15vw,190px);aspect-ratio:1;animation:pop 1s var(--ease) 1.5s both}
+.sceau svg{width:100%;height:100%;animation:spin 26s linear infinite}
+.sceau text{font-family:var(--f-texte);font-size:10.4px;font-weight:600;letter-spacing:.06em;fill:var(--encre)}
+.sceau .disque{fill:var(--doux)}
+.sceau .coeur{position:absolute;inset:26%;border-radius:50%;overflow:hidden;border:3px solid var(--creme)}
+.sceau .coeur img{width:100%;height:100%;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.5) rotate(-40deg)}}
+@media (min-width:900px){
+  .hero-foot{grid-template-columns:1fr auto;align-items:end;margin-top:10px}
+  .hero-cta{justify-content:flex-end}
+  .hero-cta .statut{width:auto;margin-right:10px}
+}
+
+/* bandeau */
+.band{background:var(--doux);color:var(--encre);font-family:var(--f-titre);font-style:italic;font-size:clamp(26px,4vw,44px);padding-block:14px;border-block:1.5px solid var(--encre)}
+.band i{font-style:normal;font-size:.55em;color:var(--accent)}
+
+/* manifeste */
+.manif{padding-block:clamp(80px,13vw,170px)}
+.manif-grid{display:grid;gap:36px;align-items:center}
+.manif p{font-family:var(--f-titre);font-size:clamp(31px,5vw,70px);line-height:1.08;letter-spacing:-.01em;max-width:19ch}
+.manif .w{color:color-mix(in srgb,var(--encre) 20%,var(--fond));transition:color .35s}
+.manif .w.on{color:var(--encre)}
+.manif .w.hl.on{color:var(--accent);font-style:italic}
+.manif .verre{justify-self:center;width:min(70vw,340px);aspect-ratio:3/4;border-radius:var(--col);overflow:hidden;rotate:3deg;box-shadow:0 30px 60px -28px rgba(20,50,45,.6)}
+.manif .verre img{width:100%;height:112%;object-fit:cover;translate:0 var(--py,0)}
+.manif .sign{display:flex;align-items:center;gap:14px;margin-top:34px;font-weight:600}
+.manif .sign .dot{width:54px;height:54px;border-radius:50%;background:var(--encre);color:var(--doux);display:grid;place-items:center;font-family:var(--f-titre);font-style:italic;font-size:22px}
+@media (min-width:900px){.manif-grid{grid-template-columns:1.5fr 1fr}}
+
+/* carrousel des cuvées */
+.cuvees{background:var(--c-bg,var(--doux));color:var(--c-ink,var(--encre));overflow:hidden;padding-block:clamp(70px,10vw,120px);outline:none}
+.car-ghost{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--f-titre);font-style:italic;font-size:clamp(90px,18vw,290px);
+  line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.2;pointer-events:none}
+.swap .car-ghost{transform:translateY(-46%)}
+.cv-grid{position:relative;display:grid;gap:26px}
+.cv-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.car-count{font-variant-numeric:tabular-nums;font-weight:600}
+.cv-stage{position:relative;width:min(72vw,380px);justify-self:center}
+.car-media{aspect-ratio:3/4.2;border-radius:var(--col);overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+.car-media img{border-radius:var(--col)}
+.round{position:absolute;top:55%;width:54px;height:54px;border-radius:50%;border:2px solid currentColor;background:var(--creme);color:var(--encre);font-size:22px;display:grid;place-items:center;transition:transform .3s var(--ease)}
+.round:hover{transform:scale(1.08)}
+.car-prev{left:-22px}.car-next{right:-22px}
+.cv-info{display:grid;gap:14px;justify-items:start}
+.cv-app{font-family:var(--f-titre);font-style:italic;font-size:19px;transition:opacity .26s,transform .26s var(--ease)}
+.swap .cv-app{opacity:0;transform:translateY(14px)}
+.car-title{font-family:var(--f-titre);font-weight:500;font-size:clamp(40px,6vw,84px);line-height:.95}
+.car-text{max-width:36ch;font-size:18px}
+.car-price{font-family:var(--f-titre);font-size:28px;padding:.1em .7em;border:2px solid currentColor;border-radius:999px}
+.car-dots{display:flex;gap:8px}
+.car-dots button{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;background:transparent;padding:0}
+.car-dots button[aria-current="true"]{background:currentColor;width:30px;border-radius:999px}
+.cuvees .btn{background:var(--c-ink,var(--encre));border-color:var(--c-ink,var(--encre));color:var(--c-bg,var(--creme))}
+@media (min-width:900px){
+  .cv-grid{grid-template-columns:1fr 1.05fr;align-items:center;column-gap:6vw}
+  .cv-head{grid-column:1/-1}
+  .cv-stage{width:min(100%,400px)}
+}
+
+/* tarifs */
+.tarifs{background:var(--creme);padding-block:clamp(64px,9vw,110px)}
+.tarifs-grid{display:grid;gap:36px}
+.tarifs h2{font-family:var(--f-titre);font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1}
+.tarifs h2 em{color:var(--accent)}
+.tarifs .intro{margin-top:16px;max-width:36ch;font-size:17px}
+.tarifs ul li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:4px 12px;padding-block:16px;border-bottom:1px solid color-mix(in srgb,var(--encre) 18%,transparent);font-size:18px}
+.tarifs ul li b{font-weight:600}
+.tarifs ul li i{border-bottom:2px dotted color-mix(in srgb,var(--encre) 30%,transparent);translate:0 -4px}
+.tarifs ul li span{font-family:var(--f-titre);font-size:22px;white-space:nowrap}
+.tarifs ul li small{grid-column:1/-1;font-size:14.5px;opacity:.7}
+.tarifs ul li.extra{font-size:16px;padding-block:11px}
+.tarifs ul li.extra span{font-size:19px}
+.note{margin-top:18px;font-size:15.5px;display:flex;gap:.7em;align-items:flex-start;max-width:52ch}
+.note::before{content:"";flex:none;width:12px;height:12px;margin-top:.35em;border-radius:50%;background:var(--accent)}
+@media (min-width:900px){.tarifs-grid{grid-template-columns:.8fr 1.2fr}}
+
+/* galerie courbe */
+.domaine{background:var(--encre);color:var(--creme);padding-block:clamp(70px,10vw,130px);overflow:hidden}
+.domaine h2{font-family:var(--f-titre);font-weight:500;font-size:clamp(40px,7vw,104px);line-height:.95;text-align:center}
+.domaine h2 em{color:var(--doux)}
+.domaine .sub{text-align:center;margin:16px auto 0;max-width:44ch;opacity:.85}
+.strip{margin-top:clamp(40px,6vw,80px);padding-block:30px}
+.strip>div{gap:clamp(12px,2vw,24px);padding-inline:6vw}
+.strip figure{width:clamp(200px,26vw,360px);aspect-ratio:4/5;border-radius:22px;overflow:hidden}
+.strip figure:nth-child(odd){border-radius:var(--col)}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* grande image */
+.coteau{padding-block:clamp(40px,6vw,80px);background:var(--fond)}
+.grow-media{position:relative;height:clamp(440px,82vh,820px);overflow:hidden}
+.grow-media img{width:100%;height:100%;object-fit:cover;scale:calc(1.18 - var(--g) * .18)}
+.grow-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(12,34,30,.8))}
+.coteau-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;padding-block:clamp(26px,5vw,60px);padding-inline:calc((1 - var(--g)) * 14%)}
+.coteau-txt h2{font-family:var(--f-titre);font-weight:500;font-size:clamp(46px,8.5vw,132px);line-height:.92}
+.coteau-txt h2 em{color:var(--doux)}
+.coteau-txt p{margin-top:12px;font-size:18px}
+
+/* infos */
+.infos{padding-block:clamp(64px,9vw,120px);background:var(--fond)}
+.infos-grid{display:grid;gap:22px}
+.card{background:var(--creme);border-radius:28px;padding:clamp(22px,3.5vw,40px)}
+.infos h2{font-family:var(--f-titre);font-weight:600;font-size:clamp(34px,4.4vw,56px);line-height:1;margin-bottom:16px}
+.infos .statut{font-weight:600;margin-bottom:12px}
+.infos .saison{margin-top:14px;font-size:15px;opacity:.8}
+[data-horaires] li{border-bottom:1px solid color-mix(in srgb,var(--encre) 14%,transparent)}
+[data-horaires] li.is-today{font-weight:700;color:var(--accent)}
+@media (max-width:420px){[data-horaires] li{font-size:14.5px;gap:.6rem}[data-horaires] li span:last-child{white-space:nowrap}.card{padding:22px 18px}.mapcard .etang{display:none}}
+.contact-lines{display:grid;gap:4px;font-size:18px;margin-bottom:22px}
+.contact-lines .big{font-family:var(--f-titre);font-size:clamp(28px,3.4vw,40px);user-select:all}
+.contact-btns{display:flex;flex-wrap:wrap;gap:10px}
+.mapcard{display:block;margin-top:22px;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:16/9;text-decoration:none;color:var(--encre);
+  background:radial-gradient(ellipse 60% 40% at 78% 82%,#9FC4C2 0 60%,transparent 61%),
+    repeating-linear-gradient(90deg,transparent 0 22px,rgba(20,50,45,.09) 22px 24px),
+    repeating-linear-gradient(-40deg,transparent 0 70px,rgba(20,50,45,.07) 70px 73px),#ECE6C8}
+.mapcard .pin{position:absolute;left:42%;top:36%;width:46px;height:46px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--accent);box-shadow:0 10px 20px rgba(0,0,0,.25);animation:bob 1.8s ease-in-out infinite}
+.mapcard .pin::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--creme)}
+.mapcard .etang{position:absolute;right:9%;bottom:12%;font-family:var(--f-titre);font-style:italic;font-size:15px;color:#24514F}
+@keyframes bob{50%{translate:0 -8px}}
+.mapcard span.lbl{position:absolute;left:14px;bottom:14px;background:var(--creme);padding:.5em 1em;border-radius:999px;font-weight:600;font-size:15px}
+@media (min-width:900px){.infos-grid{grid-template-columns:1fr 1fr}}
+
+/* avis */
+.avis-sec{padding-block:clamp(64px,9vw,120px);background:var(--etang);color:var(--creme)}
+.avis-sec h2{font-family:var(--f-titre);font-weight:500;font-size:clamp(36px,5vw,64px);line-height:1}
+.avis-note{font-size:14px;margin-top:8px;opacity:.85}
+.avis-grid{display:grid;gap:18px;margin-top:36px}
+.avis{background:var(--creme);color:var(--encre);border-radius:26px;padding:28px;display:grid;gap:14px;align-content:start}
+.avis:nth-child(2){background:var(--doux)}
+.avis-tag{justify-self:start;font-size:13px;font-weight:500;padding:.2em .75em;border:1.5px dashed var(--encre);border-radius:999px;opacity:.8}
+.avis blockquote{font-family:var(--f-titre);font-size:21px;line-height:1.3}
+.avis figcaption{font-weight:600;font-size:15px}
+@media (min-width:800px){.avis-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* instagram */
+.insta{padding-block:clamp(64px,9vw,120px);background:var(--creme)}
+.insta-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:30px}
+.insta h2{font-family:var(--f-titre);font-weight:500;font-size:clamp(34px,6vw,80px);line-height:1;overflow-wrap:anywhere}
+[data-insta]{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ig-cell{aspect-ratio:1;overflow:hidden;border-radius:16px}
+.ig-cell img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ig-cell:hover img{transform:scale(1.08)}
+@media (min-width:900px){[data-insta]{grid-template-columns:repeat(6,1fr)}}
+
+/* pied */
+.foot{background:var(--encre);color:var(--creme);padding-top:clamp(50px,7vw,90px);padding-bottom:30px;overflow:hidden}
+.foot-word{font-family:var(--f-titre);font-weight:500;line-height:.9}
+.foot-word .ln{display:block}
+.foot-word .ln>span{display:inline-block;white-space:nowrap}
+.foot-word .ln:nth-child(2){color:var(--doux);font-style:italic;text-align:right}
+.foot-cols{display:grid;gap:22px;margin-top:40px;font-size:16px}
+.foot-cols a{text-decoration:none}
+.foot-cols h3{font-family:var(--f-titre);font-style:italic;font-size:19px;color:var(--doux);margin-bottom:6px}
+.mention{margin-top:40px;padding-top:20px;border-top:1px solid rgba(251,247,238,.2);font-size:13px;opacity:.75;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (min-width:800px){.foot-cols{grid-template-columns:repeat(3,1fr)}}
+
+/* dock */
+.dock{background:color-mix(in srgb,var(--creme) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid color-mix(in srgb,var(--encre) 12%,transparent)}
+.dock a{border-radius:999px;border:2px solid var(--encre)}
+.dock a.main{background:var(--accent);border-color:var(--accent);color:#fff;flex:1.4}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-word">On débouche…</div>
+  <div class="ld-count"><span data-count>0</span> %</div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" data-logo></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#cuvees">Nos vins</a><a href="#domaine">Le domaine</a><a href="#infos">Caveau & accès</a>
+  </nav>
+  <span class="tag-maquette" title="Site de démonstration réalisé par Studio ICI">Maquette</span>
+  <a class="btn" data-href="action" data-t="action.texte"></a>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-bg"><img id="heroImg" alt="Les rangs de vigne du domaine au soleil couchant" data-par="-.08"></div>
+    <div class="sceau" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="cercle" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
+        <circle class="disque" cx="100" cy="100" r="99"/>
+        <text><textPath href="#cercle" textLength="486" lengthAdjust="spacing">Picpoul de Pinet · Vendangé à la main · Pinet · Étang de Thau ·</textPath></text>
+      </svg>
+      <div class="coeur"><img id="sceauImg" alt=""></div>
+    </div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span data-t="metier"></span> · <span data-t="ville"></span></p>
+      <h1 class="wordmark" data-nom-lignes data-ratio=".92"></h1>
+      <div class="hero-foot">
+        <p class="lead" data-t="slogan"></p>
+        <div class="hero-cta">
+          <span data-statut></span>
+          <a class="btn" data-href="action" data-t="action.texte"></a>
+          <a class="btn ghost" data-href="iti">Itinéraire</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" data-marquee="●"></div>
+
+  <section class="manif">
+    <div class="wrap manif-grid">
+      <div>
+        <p data-t="manifeste" data-words></p>
+        <div class="sign rv"><span class="dot">G</span><span>La famille, au domaine depuis 1958</span></div>
+      </div>
+      <figure class="verre rv"><img id="manifImg" alt="Un verre de Picpoul au soleil" loading="lazy" data-par=".06"></figure>
+    </div>
+  </section>
+
+  <section class="cuvees" id="cuvees" data-carousel="produits" tabindex="-1" aria-label="Nos vins">
+    <div class="car-ghost" aria-hidden="true"></div>
+    <div class="wrap cv-grid">
+      <div class="cv-head"><p class="eyebrow">Nos vins, au prix du caveau</p><span class="car-count"></span></div>
+      <div class="cv-stage">
+        <div class="car-media"></div>
+        <button class="round car-prev" type="button" aria-label="Vin précédent">←</button>
+        <button class="round car-next" type="button" aria-label="Vin suivant">→</button>
+      </div>
+      <div class="cv-info" aria-live="polite">
+        <p class="cv-app" id="cvApp"></p>
+        <h2 class="car-title"></h2>
+        <p class="car-text" id="cvTxt"></p>
+        <p class="car-price"></p>
+        <div class="car-dots"></div>
+        <a class="btn" data-href="tel">Le réserver au caveau</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tarifs">
+    <div class="wrap tarifs-grid">
+      <div class="rv">
+        <p class="eyebrow">La carte du caveau</p>
+        <h2>Tous nos vins, <em>prix départ domaine.</em></h2>
+        <p class="intro">On goûte d’abord, on choisit ensuite. Les prix sont ceux de la bouteille, sans intermédiaire.</p>
+      </div>
+      <div class="rv" style="--d:.1s">
+        <ul id="tarifs"></ul>
+        <p class="note" data-t="livraison"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="domaine" id="domaine">
+    <div class="wrap">
+      <h2 class="rv">De la vigne <em>au verre</em></h2>
+      <p class="sub rv">Vendanges à la main fin août, pressurage le jour même, et le soir les copains autour d’une bourriche d’huîtres.</p>
+    </div>
+    <div class="strip" data-curve><div id="strip"></div></div>
+  </section>
+
+  <section class="coteau" data-grow>
+    <div class="grow-media">
+      <img id="grande" alt="Les vignes du domaine sur le coteau de garrigue" loading="lazy">
+      <div class="coteau-txt"><div class="wrap">
+        <h2>Montez <em>nous voir.</em></h2>
+        <p data-t="adresse"></p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="infos" id="infos">
+    <div class="wrap infos-grid">
+      <div class="card rv">
+        <h2>Le caveau</h2>
+        <p data-statut></p>
+        <ul data-horaires></ul>
+        <p class="saison">En juillet et août, ouvert jusqu’à 19h30. Fermé le 25 décembre et le 1er janvier.</p>
+      </div>
+      <div class="card rv" style="--d:.1s">
+        <h2>Venir & appeler</h2>
+        <div class="contact-lines">
+          <span data-t="adresse"></span>
+          <span class="big" data-t="telephone"></span>
+          <span data-t="email"></span>
+        </div>
+        <div class="contact-btns">
+          <a class="btn" data-href="tel">Appeler</a>
+          <a class="btn ghost" data-href="iti">Itinéraire</a>
+          <a class="btn ghost" data-href="mail">Écrire</a>
+        </div>
+        <a class="mapcard" data-href="maps" aria-label="Ouvrir le plan dans Google Maps"><span class="pin"></span><span class="etang">étang de Thau</span><span class="lbl">Ouvrir dans Google Maps ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis-sec">
+    <div class="wrap">
+      <h2 class="rv">Ce qu’en disent nos visiteurs</h2>
+      <p class="avis-note rv">Exemples d’avis pour la maquette : ils seront remplacés par les vrais avis Google du commerce.</p>
+      <div class="avis-grid" data-avis></div>
+    </div>
+  </section>
+
+  <section class="insta">
+    <div class="wrap">
+      <div class="insta-head">
+        <div><p class="eyebrow">Sur Instagram</p><h2 data-ig></h2></div>
+        <a class="btn" data-href="ig">Suivre</a>
+      </div>
+      <div data-insta></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-word" data-nom-lignes></div>
+    <div class="foot-cols">
+      <div><h3>Le caveau</h3><a data-href="maps" data-t="adresse"></a></div>
+      <div><h3>Contact</h3><a data-href="tel" data-t="telephone"></a><br><a data-href="mail" data-t="email"></a></div>
+      <div><h3>Aujourd’hui</h3><span data-statut></span></div>
+    </div>
+    <div class="mention">
+      <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce. L’abus d’alcool est dangereux pour la santé, à consommer avec modération.</span>
+      <span>Photos : Pexels · © <span data-annee></span></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Actions rapides">
+  <a data-href="tel">Appeler</a>
+  <a data-href="iti">Itinéraire</a>
+  <a class="main" data-href="action">Réserver</a>
+</nav>
+
+<script>
+/* Rendu propre au domaine */
+window.PAGE = function (H) {
+  var S = H.S, esc = H.esc, P = S.photos || {}, hero = P.hero || [];
+  H.$("#heroImg").src = hero[0] || "";
+  H.$("#sceauImg").src = hero[2] || hero[0] || "";
+  H.$("#manifImg").src = hero[1] || hero[0] || "";
+  H.$("#strip").innerHTML = (P.galerie || []).map(function (src) {
+    return '<figure><img src="' + esc(src) + '" alt="Au domaine ' + esc(S.nom) + '" loading="lazy"></figure>';
+  }).join("");
+  H.$("#grande").src = P.grande;
+  H.$("#tarifs").innerHTML = (S.produits || []).map(function (p) {
+    return "<li><b>" + esc(p.nom) + "</b><i></i><span>" + esc(p.prix) + "</span>" + (p.duree ? "<small>" + esc(p.duree) + "</small>" : "") + "</li>";
+  }).join("") + (S.extras || []).map(function (e) {
+    return '<li class="extra"><b>' + esc(e.nom) + "</b><i></i><span>" + esc(e.prix) + "</span></li>";
+  }).join("");
+  /* appellation du vin affiché dans le carrousel */
+  var car = H.$("#cuvees"), app = H.$("#cvApp"), items = S.produits || [];
+  new MutationObserver(function () {
+    var t = H.$(".car-title", car).textContent;
+    items.forEach(function (p) { if (p.nom === t) app.textContent = p.duree || ""; });
+  }).observe(H.$(".car-title", car), { childList: true });
+  /* barre de navigation : transparente sur la photo, pleine ensuite */
+  var nav = H.$("#nav");
+  function st() { nav.classList.toggle("solide", window.scrollY > window.innerHeight * 0.7); }
+  window.addEventListener("scroll", st, { passive: true }); st();
+};
+</script>
+<script>
+/* ==========================================================
+   MOTEUR STUDIO ICI — rien à modifier ici pour personnaliser.
+   Tout se règle dans l'objet SITE en haut du fichier.
+   ========================================================== */
+(function () {
+  "use strict";
+  var S = window.SITE || {};
+  var doc = document, root = doc.documentElement;
+  var $ = function (s, r) { return (r || doc).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var get = function (o, p) { return p.split(".").reduce(function (a, k) { return a == null ? a : a[k]; }, o); };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (/[?&]static/.test(location.search)) { reduce = true; root.classList.add("no-anim"); } // ?static : page figée (captures)
+  if (/[?&]nointro/.test(location.search)) root.classList.add("no-anim"); // ?nointro : sans animations, mais effets de scroll actifs (captures)
+
+  /* ---------- couleurs ---------- */
+  Object.keys(S.couleurs || {}).forEach(function (k) { if (S.couleurs[k]) root.style.setProperty("--" + k, S.couleurs[k]); });
+  if (S.nom) doc.title = S.nom + (S.ville ? " · " + S.ville : "");
+
+  /* ---------- liens ---------- */
+  var tel = String(S.telephone || "");
+  var L = {
+    tel: "tel:" + tel.replace(/[^\d+]/g, "").replace(/^0(?=\d{9}$)/, "+33"),
+    mail: "mailto:" + (S.email || ""),
+    maps: S.lienGoogleMaps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((S.nom || "") + ", " + (S.adresse || "")),
+    iti: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(S.adresse || ""),
+    ig: "https://www.instagram.com/" + String(S.instagram || "").replace(/^@/, "") + "/"
+  };
+  L.action = (S.action && S.action.lien) || L.tel;
+
+  /* ---------- horaires ---------- */
+  var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  var ORDRE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+  var toMin = function (t) { var m = String(t).trim().match(/^(\d{1,2})\s*(?:[h:]\s*(\d{2})?)?$/i); return m ? (+m[1]) * 60 + (+(m[2] || 0)) : null; };
+  var plages = function (str) {
+    if (!str || /ferm/i.test(str)) return [];
+    return String(str).split(/[,;]/).map(function (p) { return p.split(/[-–]/).map(toMin); })
+      .filter(function (p) { return p.length === 2 && p[0] != null && p[1] != null; });
+  };
+  var hm = function (m) { var h = Math.floor(m / 60) % 24, mm = m % 60; return h + "h" + (mm ? String(mm).padStart(2, "0") : ""); };
+  var HOR = S.horaires || {};
+  function statut() {
+    var now = new Date(), d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
+    var auj = plages(HOR[JOURS[d]]);
+    for (var i = 0; i < auj.length; i++) if (m >= auj[i][0] && m < auj[i][1]) return { ouvert: true, texte: "Ouvert · ferme à " + hm(auj[i][1]) };
+    for (var k = 0; k < 8; k++) {
+      var dd = (d + k) % 7, p = plages(HOR[JOURS[dd]]);
+      for (var j = 0; j < p.length; j++) {
+        if (k === 0 && p[j][0] <= m) continue;
+        var quand = k === 0 ? "" : k === 1 ? "demain " : JOURS[dd] + " ";
+        return { ouvert: false, texte: "Fermé · ouvre " + quand + "à " + hm(p[j][0]) };
+      }
+    }
+    return { ouvert: false, texte: "Fermé" };
+  }
+
+  /* ---------- nom sur deux lignes ---------- */
+  function lignes(nom) {
+    nom = String(nom || "");
+    if (nom.indexOf(" & ") > 0) { var a = nom.split(" & "); return [a[0], "& " + a.slice(1).join(" & ")]; }
+    var w = nom.split(" ");
+    if (w.length < 2) return [nom];
+    var best = 1, diff = 1e9;
+    for (var i = 1; i < w.length; i++) { var d = Math.abs(w.slice(0, i).join(" ").length - w.slice(i).join(" ").length); if (d < diff) { diff = d; best = i; } }
+    return [w.slice(0, best).join(" "), w.slice(best).join(" ")];
+  }
+
+  var H = { S: S, $: $, $$: $$, esc: esc, L: L, reduce: reduce, lignes: lignes, statut: statut, hm: hm, plages: plages };
+  window.STUDIO = H;
+
+  /* ---------- rendu propre au métier ---------- */
+  if (typeof window.PAGE === "function") window.PAGE(H);
+
+  /* ---------- liaisons simples ---------- */
+  $$("[data-t]").forEach(function (el) { var v = get(S, el.dataset.t); if (v != null) el.textContent = v; });
+  $$("[data-href]").forEach(function (el) {
+    var k = el.dataset.href; if (!L[k]) return;
+    el.href = L[k];
+    if (/^https?:/.test(L[k])) { el.target = "_blank"; el.rel = "noopener"; }
+  });
+  $$("[data-logo]").forEach(function (el) {
+    var lg = S.logo || {};
+    el.innerHTML = lg.image ? '<img src="' + esc(lg.image) + '" alt="' + esc(S.nom) + '">' : esc(lg.texte || S.nom);
+  });
+  $$("[data-ig]").forEach(function (el) { el.textContent = "@" + String(S.instagram || "").replace(/^@/, ""); });
+  $$("[data-nom-lignes]").forEach(function (el) {
+    var attrs = ' data-fit="' + (el.dataset.ratio || 1) + '"' + (el.dataset.max ? ' data-max="' + el.dataset.max + '"' : "");
+    el.innerHTML = lignes(S.nom).map(function (l) { return '<span class="ln"' + attrs + "><span>" + esc(l) + "</span></span>"; }).join("");
+  });
+  $$("[data-horaires]").forEach(function (el) {
+    var auj = JOURS[new Date().getDay()];
+    el.innerHTML = ORDRE.map(function (j) {
+      var p = plages(HOR[j]);
+      return '<li class="' + (j === auj ? "is-today" : "") + '"><span>' + j + "</span><span>" +
+        (p.length ? p.map(function (x) { return hm(x[0]) + " – " + hm(x[1]); }).join(" · ") : "Fermé") + "</span></li>";
+    }).join("");
+  });
+  var st = statut();
+  $$("[data-statut]").forEach(function (el) { el.textContent = st.texte; el.classList.toggle("is-open", st.ouvert); el.classList.add("statut"); });
+  $$("[data-marquee]").forEach(function (el) {
+    var items = (S.bandeau || []).map(function (t) { return "<span>" + esc(t) + "</span><i aria-hidden=\"true\">" + (el.dataset.marquee || "✦") + "</i>"; }).join("");
+    el.innerHTML = '<div class="mq-track"><div class="mq-run">' + items + '</div><div class="mq-run" aria-hidden="true">' + items + "</div></div>";
+  });
+  $$("[data-insta]").forEach(function (el) {
+    el.innerHTML = ((S.photos && S.photos.instagram) || []).map(function (src) {
+      return '<a href="' + esc(L.ig) + '" target="_blank" rel="noopener" class="ig-cell"><img src="' + esc(src) + '" alt="Publication Instagram de ' + esc(S.nom) + '" loading="lazy"></a>';
+    }).join("");
+  });
+  $$("[data-avis]").forEach(function (el) {
+    el.innerHTML = (S.avis || []).map(function (a, i) {
+      return '<figure class="avis rv" style="--d:' + (i * 0.08) + 's"><span class="avis-tag">Avis d’exemple</span><blockquote>« ' + esc(a.texte) +
+        ' »</blockquote><figcaption>' + esc(a.auteur) + "</figcaption></figure>";
+    }).join("");
+  });
+  $$("[data-words]").forEach(function (el) {
+    var hl = false;
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) {
+      var start = w.charAt(0) === "*", end = w.replace(/[.,;:!?»]+$/, "").slice(-1) === "*";
+      if (start) hl = true;
+      var cls = "w" + (hl ? " hl" : "");
+      if (end) hl = false;
+      return '<span class="' + cls + '">' + esc(w.replace(/\*/g, "")) + "</span>";
+    }).join(" ");
+  });
+
+  /* ---------- carrousel ---------- */
+  $$("[data-carousel]").forEach(function (car) {
+    var items = get(S, car.dataset.carousel) || [];
+    if (!items.length) return;
+    var media = $(".car-media", car), title = $(".car-title", car), text = $(".car-text", car),
+      price = $(".car-price", car), count = $(".car-count", car), ghost = $(".car-ghost", car), dots = $(".car-dots", car);
+    media.innerHTML = items.map(function (it, i) { return '<img src="' + esc(it.photo) + '" alt="' + esc(it.nom) + '" ' + (i ? 'loading="lazy"' : "") + ">"; }).join("");
+    var imgs = $$("img", media);
+    if (dots) dots.innerHTML = items.map(function (it, i) { return '<button type="button" aria-label="' + esc(it.nom) + '"></button>'; }).join("");
+    var cur = -1;
+    function set(i, dir) {
+      i = (i + items.length) % items.length;
+      if (i === cur) return;
+      var it = items[i];
+      imgs.forEach(function (im, k) { im.classList.remove("is-prev", "is-on", "from-left"); if (k === cur) im.classList.add("is-prev"); });
+      imgs[i].classList.toggle("from-left", dir < 0);
+      imgs[i].classList.add("is-on");
+      car.style.setProperty("--c-bg", it.couleur || "");
+      car.style.setProperty("--c-ink", it.encre || "");
+      car.classList.add("swap");
+      setTimeout(function () {
+        if (title) title.textContent = it.nom;
+        if (text) text.textContent = it.description || "";
+        if (price) price.textContent = it.prix || "";
+        if (ghost) ghost.textContent = it.nom;
+        if (count) count.textContent = String(i + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+        car.classList.remove("swap");
+      }, cur < 0 ? 0 : 260);
+      if (dots) $$("button", dots).forEach(function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+      cur = i;
+    }
+    set(0, 1);
+    $$(".car-prev", car).forEach(function (b) { b.addEventListener("click", function () { set(cur - 1, -1); }); });
+    $$(".car-next", car).forEach(function (b) { b.addEventListener("click", function () { set(cur + 1, 1); }); });
+    if (dots) $$("button", dots).forEach(function (b, k) { b.addEventListener("click", function () { set(k, k > cur ? 1 : -1); }); });
+    var x0 = null;
+    media.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    media.addEventListener("pointerup", function (e) { if (x0 == null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) set(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); });
+    car.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") set(cur + 1, 1); if (e.key === "ArrowLeft") set(cur - 1, -1); });
+  });
+
+  /* ---------- texte ajusté à la largeur ---------- */
+  function fit() {
+    $$("[data-fit]").forEach(function (el) {
+      var inner = el.firstElementChild; if (!inner) return;
+      el.style.fontSize = "100px";
+      var w = inner.getBoundingClientRect().width, target = el.clientWidth * (parseFloat(el.dataset.fit) || 1);
+      if (!w) return;
+      var max = parseFloat(el.dataset.max) || 1000;
+      el.style.fontSize = Math.min(max, (100 * target) / w) + "px";
+    });
+  }
+  fit();
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fit);
+  window.addEventListener("load", fit);
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { fit(); frame(); }, 120); });
+
+  /* ---------- chargement ---------- */
+  var loader = $("#loader");
+  if (loader) {
+    if (reduce) loader.remove();
+    else {
+      var c = $("[data-count]", loader), to = c ? +(c.dataset.count || 100) : 100, t0 = performance.now();
+      (function tick(t) { var p = Math.min(1, (t - t0) / 850); if (c) c.textContent = Math.round(p * to); if (p < 1) requestAnimationFrame(tick); })(t0);
+      setTimeout(function () { if (loader.parentNode) loader.remove(); }, 2200);
+    }
+  }
+
+  /* ---------- apparitions au scroll ---------- */
+  if (!reduce && "IntersectionObserver" in window) {
+    root.classList.add("anim");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    $$(".rv").forEach(function (el) { io.observe(el); });
+  } else $$(".rv").forEach(function (el) { el.classList.add("in"); });
+
+  /* ---------- effets liés au scroll ---------- */
+  var pars = $$("[data-par]"), words = $$("[data-words]"), curves = $$("[data-curve]"), grows = $$("[data-grow]");
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  if (reduce) { words.forEach(function (el) { $$(".w", el).forEach(function (w) { w.classList.add("on"); }); }); curves.forEach(function (el) { el.classList.add("is-static"); }); }
+  function frame() {
+    if (reduce) return;
+    var vh = window.innerHeight, vw = window.innerWidth;
+    pars.forEach(function (el) {
+      var box = el.closest("section,header,footer") || el.parentElement, r = box.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var c = r.top + r.height / 2 - vh / 2;
+      el.style.setProperty("--py", (c * -parseFloat(el.dataset.par)).toFixed(1) + "px");
+    });
+    words.forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      var p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.25), 0, 1);
+      var ws = el._w || (el._w = $$(".w", el)), n = Math.round(p * ws.length);
+      ws.forEach(function (w, i) { w.classList.toggle("on", i < n); });
+    });
+    curves.forEach(function (el) {
+      var track = el.firstElementChild, r = el.getBoundingClientRect(); if (!track || r.bottom < -50 || r.top > vh + 50) return;
+      var p = clamp((vh - r.top) / (vh + r.height), 0, 1), extra = Math.max(0, track.scrollWidth - el.clientWidth);
+      var tx = -extra * p;
+      track.style.transform = "translate3d(" + tx.toFixed(1) + "px,0,0)";
+      var left = r.left + tx;
+      Array.prototype.forEach.call(track.children, function (card) {
+        var cx = left + card.offsetLeft + card.offsetWidth / 2, d = clamp((cx - vw / 2) / (vw / 2), -1.4, 1.4);
+        card.style.transform = "rotateY(" + (-d * 24).toFixed(2) + "deg) scale(" + (1 + Math.abs(d) * 0.14).toFixed(3) + ")";
+      });
+    });
+    grows.forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
+      el.style.setProperty("--g", clamp(1 - (r.top - vh * 0.1) / (vh * 0.75), 0, 1).toFixed(3));
+    });
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }, { passive: true });
+  frame();
+  window.addEventListener("load", frame);
+
+  /* ---------- année ---------- */
+  $$("[data-annee]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
+
+</script>
+</body>
+</html>

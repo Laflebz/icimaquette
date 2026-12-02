@@ -1,0 +1,51 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Albert+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Thème classique — domaine viticole : papier ivoire, vert bouteille, or du Picpoul */
+:root{
+  --page:#FFFDF7; --clair:#F4EEDF; --carte:#FFFFFF; --ligne:rgba(20,50,45,.13);
+  --c:#1F5A54; --sur-c:#FFFFFF; --titre:var(--encre); --etoiles:#C9A227;
+  --f-titre:"Young Serif",Georgia,serif; --f-texte:"Albert Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:14px; --rayon-btn:999px; --rayon-photo:20px;
+}
+.topbar{background:var(--c)}
+html body .apropos-pic{border-radius:46% 46% 20px 20px / 30% 30% 20px 20px}
+.hero h1{letter-spacing:-.015em}
+/* étiquettes : pas de petites capitales espacées, une ligne en italique douce */
+html body .eyebrow{font-family:var(--f-titre);font-size:17px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--c)}
+html body .tag-maquette{font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none}
+html body .card .meta{font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;opacity:.7;color:var(--c)}
+html body .coord small,html body .ft h4{font-size:14px;letter-spacing:0;text-transform:none;font-weight:600}
+html body .avis-tag{font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none}
+html body .extras li span{color:var(--c)}
+/* horaires sur une ligne, même à 375 px */
+@media (max-width:420px){html body [data-horaires] li{font-size:14.5px;gap:.6rem}html body [data-horaires] li span:last-child{white-space:nowrap}}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Nos vins"], ["apropos", "Le domaine"], ["galerie", "Photos"], ["infos", "Caveau & accès"]],
+  heroPhoto: "img/hero.jpg",
+  heroBadge: "Dégustation offerte, sans rendez-vous",
+  atouts: [
+    { icone: "❧", titre: "Vendangé à la main", texte: "Fin août, à la fraîche, caisse par caisse : le raisin arrive intact au pressoir." },
+    { icone: "◎", titre: "On goûte avant d’acheter", texte: "Au caveau, la dégustation est offerte tous les jours, sans rendez-vous." },
+    { icone: "➜", titre: "Expédié partout en France", texte: "Dès 6 bouteilles, ou retrait au caveau sur simple appel." }
+  ],
+  apropos: { sur: "Le domaine", titre: "Trois générations sur les coteaux de Pinet", photo: "img/cote.jpg",
+    texte: "Vingt-deux hectares entre garrigue et étang de Thau, sur un plateau calcaire balayé par le vent marin. Nous y cultivons surtout le picpoul, ce cépage blanc qui donne au vin sa fraîcheur et sa pointe saline, et nous le vendons ici, au caveau, sans intermédiaire." },
+  produitsSur: "Nos vins", produitsTitre: "La carte du caveau",
+  produitsIntro: "Prix à la bouteille, départ domaine. Tous nos vins se goûtent au caveau avant d’être achetés.",
+  extrasTitre: "Et aussi au caveau",
+  galerieTitre: "Les vignes, le caveau, les amis",
+  dock: "Réserver"
+};
+/* Mentions du pied de page propres au domaine (photos Pexels, loi Évin) */
+document.addEventListener("DOMContentLoaded", function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".mention > span"), function (s) {
+    if (/^Photos/.test(s.textContent) && s.firstChild) s.firstChild.nodeValue = "Photos : Pexels · © ";
+    else if (/^Maquette/.test(s.textContent)) s.textContent += " L’abus d’alcool est dangereux pour la santé, à consommer avec modération.";
+  });
+});
+</script>

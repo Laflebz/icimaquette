@@ -1,0 +1,60 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Thème « Pop » — domaine viticole : bleu étang, jaune Picpoul, sable */
+:root{--beige:#F6EBD2;--p1:#0F6B75;--sur-p1:#FFFFFF;--p2:#E8673C;--sur-p2:#FFFFFF;--titre-p2:#FFF3DF;--noir:#1C2A22;--blanc:#FFFFFF;--f-titre:"Lilita One","Cooper Black",sans-serif;--f-logo:"Lilita One","Cooper Black",sans-serif;--f-texte:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:400;--w-logo:400;}
+html body .tag-maquette{font-size:12.5px;font-weight:800;letter-spacing:0;text-transform:none}
+html body .carte .duree{font-size:14px;font-weight:800;letter-spacing:0;text-transform:none;opacity:.75;color:var(--p1)}
+html body .avis-tag{font-size:12.5px;font-weight:800;letter-spacing:0;text-transform:none}
+html body .btn{letter-spacing:.02em}
+/* la troisième photo flottante ne doit pas mordre sur le texte d'intro */
+@media (min-width:900px){html body .hero .flotte.f3{bottom:auto;top:60%;right:2%;width:clamp(70px,8vw,116px)}}
+@media (min-width:700px) and (max-width:899px){html body .hero .flotte.f3{display:none}}
+/* horaires sur une ligne, même à 375 px */
+@media (max-width:420px){html body [data-horaires] li{font-size:14.5px;gap:.6rem}html body [data-horaires] li span:last-child{white-space:nowrap}}
+</style>
+<script>
+/* Textes propres au style « Pop » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Tchin !",
+  "menu": [
+    ["produits", "Nos vins"],
+    ["emporter", "Expédition"],
+    ["infos", "Caveau & accès"]
+  ],
+  "motGeant": "Picpoul",
+  "photoHero": "img/ciel.jpg",
+  "autocollants": ["Goûtez ici", "Vendangé main", "Vue sur l’étang", "Huîtres bienvenues"],
+  "flottants": ["img/grappe.jpg", "img/verre.jpg", "img/cote.jpg"],
+  "introG": "On goûte d’abord, on choisit ensuite : la dégustation est offerte au caveau, tous les jours.",
+  "introD": "Un domaine familial sur les coteaux de Pinet, à dix minutes de Bouzigues.",
+  "eventail": ["img/amies.jpg", "img/vendangeuse.jpg", "img/couple.jpg"],
+  "grosTitre": ["Le vin", "de l’étang"],
+  "photoRouge": "img/huitres.jpg",
+  "texteRouge": "Le picpoul et les huîtres de Bouzigues, c’est une histoire de voisins : même soleil, même vent, même sel.",
+  "produitsTag": "Au caveau",
+  "produitsTitre": "Nos vins à goûter",
+  "emporter": {
+    "etiquette": "Expédition",
+    "titre": "Livré chez vous",
+    "texte": "Dès 6 bouteilles, partout en France, en carton protégé. Ou retrait au caveau sur simple appel.",
+    "ville": "Pinet",
+    "photo": "img/service.jpg"
+  },
+  "final": {
+    "etiquette": "Un samedi ?",
+    "titre": "Venez marcher dans les vignes",
+    "texte": "Jeudi et samedi à 10 h : une heure et demie de balade face à l’étang, puis cinq vins à goûter. 15 € par personne, sur réservation.",
+    "photo": "img/tablee.jpg"
+  },
+  "dock": "Réserver"
+};
+/* Mentions du pied de page propres au domaine (photos Pexels, loi Évin) */
+document.addEventListener("DOMContentLoaded", function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".mention > span"), function (s) {
+    if (/^Photos/.test(s.textContent) && s.firstChild) s.firstChild.nodeValue = "Photos : Pexels · © ";
+    else if (/^Maquette/.test(s.textContent)) s.textContent += " L’abus d’alcool est dangereux pour la santé, à consommer avec modération.";
+  });
+});
+</script>
