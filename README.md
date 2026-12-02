@@ -9,6 +9,7 @@ Ouvrir `index.html` pour tout parcourir avec les aperçus.
 | Pizzeria | Bella Brasa, Sète | `pizzeria/` |
 | Institut de beauté | Institut Nacre, Balaruc-les-Bains | `beaute/` |
 | Boulangerie | Sel & Levain, Montpellier | `boulangerie/` |
+| Primeur & épicerie paysanne | Les Fanes, Montbazin | `primeur/` |
 
 Chaque dossier contient 4 pages, qui partagent les mêmes photos (`img/`) :
 
