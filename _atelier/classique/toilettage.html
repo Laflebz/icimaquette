@@ -1,0 +1,45 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;600;700;800&display=swap">
+<style>
+/* Thème classique — toilettage : blanc écume, bleu du salon, touches corail */
+:root{
+  --page:#FDFBF8; --clair:#EEF3F6; --carte:#FFFFFF; --ligne:rgba(21,50,74,.12);
+  --c:#2F6A9C; --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"Young Serif","Iowan Old Style",Georgia,serif; --f-texte:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:18px; --rayon-btn:999px; --rayon-photo:26px; --etoiles:#E0A526;
+}
+.topbar{background:var(--encre)}
+.hero h1{letter-spacing:-.015em}
+.apropos-pic{border-radius:999px 999px 26px 26px}
+.atout .ic{border-radius:50%;background:#FBE3DA;color:var(--accent)}
+/* pas de petites capitales espacées : libellés en minuscules, lisibles */
+html body .eyebrow{font-size:16px;letter-spacing:0;text-transform:none;font-weight:700}
+html body .tag-maquette{font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:600}
+html body .card .meta,html body .coord small,html body .avis-tag,html body .ft h4,html body .lt small{letter-spacing:0;text-transform:none}
+html body .card .meta{font-size:14px;opacity:.7}
+html body .coord small{font-size:14px}
+html body .avis-tag{font-size:12.5px}
+html body .ft h4{font-size:15px;font-weight:600}
+@media (max-width:520px){html body [data-horaires] li{font-size:14.5px;gap:.6rem}}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Prestations"], ["apropos", "Le salon"], ["galerie", "Photos"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/hero.jpg",
+  heroBadge: "Un seul chien à la fois, jamais en cage",
+  atouts: [
+    { icone: "♥", titre: "Sans cage, sans tranquillisant", texte: "Votre chien reste près de nous du bain au séchage, et on fait une pause s’il en a besoin." },
+    { icone: "✂", titre: "Coupe de race ou coupe pratique", texte: "Le standard de la race ou un poil court pour l’été : on en parle avant de commencer." },
+    { icone: "☎", titre: "On vous appelle quand il est prêt", texte: "Il n’attend pas au salon : vous venez le chercher dès qu’il est sec et brossé." }
+  ],
+  apropos: { sur: "Le salon", titre: "Un petit salon au calme, près de l’étang", photo: "img/essorage.jpg",
+    texte: "Une table, un bac, un séchoir qui ne hurle pas, et un seul chien à la fois. Chiots, vieux chiens, terriers à épiler ou caniches à couper : chacun a son rythme, et on le respecte." },
+  produitsSur: "Tarifs", produitsTitre: "Nos prestations",
+  produitsIntro: "Prix de départ pour un petit chien. Le prix exact dépend de la taille et de l’état du poil.",
+  extrasTitre: "Petits soins à la carte",
+  galerieTitre: "Au salon et autour",
+  dock: "Rendez-vous"
+};
+</script>
