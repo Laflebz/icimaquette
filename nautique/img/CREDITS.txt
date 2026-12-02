@@ -1,0 +1,18 @@
+Photos : Unsplash (licence Unsplash) et Pexels (licence Pexels), usage gratuit, commercial compris, sans attribution obligatoire.
+Retouches : recadrage, réduction, étalonnage commun ; logos de marques floutés sur wing.jpg, wing-saut.jpg et lagune.jpg.
+
+hero.jpg  https://unsplash.com/photos/UzlGXyw3s5E  (https://images.unsplash.com/photo-1647967076859-d37d0befead3) — Licence Unsplash
+lagune.jpg  https://unsplash.com/photos/3WsA4s8XAMI  (https://images.unsplash.com/photo-1688904851329-c41d0a57f536) — Licence Unsplash
+wing.jpg  https://unsplash.com/photos/0JGTvucfwxw  (https://images.unsplash.com/photo-1760506067710-c740a40c23ea) — Licence Unsplash
+wing-saut.jpg  https://unsplash.com/photos/wSLlaz-qCUw  (https://images.unsplash.com/photo-1726248420705-b1b59de2172e) — Licence Unsplash
+trois-ailes.jpg  https://unsplash.com/photos/B1Z5-EuWpkk  (https://images.unsplash.com/photo-1727462716446-7eafc7549731) — Licence Unsplash
+ailes-soleil.jpg  https://unsplash.com/photos/YcQXGYLGOAI  (https://images.unsplash.com/photo-1724296603743-ab2f0af20792) — Licence Unsplash
+crepuscule.jpg  https://unsplash.com/photos/YN6qGY_c0RQ  (https://images.unsplash.com/photo-1674408461731-2e94b976eeae) — Licence Unsplash
+paddle-enfant.jpg  https://unsplash.com/photos/tPD4MWJkOR0  (https://images.unsplash.com/photo-1628544602243-5ca05dc0b2fd) — Licence Unsplash
+kayak.jpg  https://unsplash.com/photos/cGXpKTSgT6U  (https://images.unsplash.com/photo-1720936899832-981b09b57a1d) — Licence Unsplash
+kayak-soir.jpg  https://www.pexels.com/photo/3230581/  (https://images.pexels.com/photos/3230581/pexels-photo-3230581.jpeg) — Licence Pexels
+paddle-duo.jpg  https://www.pexels.com/photo/165505/  (https://images.pexels.com/photos/165505/pexels-photo-165505.jpeg) — Licence Pexels
+paddle-soir.jpg  https://www.pexels.com/photo/38978452/  (https://images.pexels.com/photos/38978452/pexels-photo-38978452.jpeg) — Licence Pexels
+paddle-groupe.jpg  https://www.pexels.com/photo/13379950/  (https://images.pexels.com/photos/13379950/pexels-photo-13379950.jpeg) — Licence Pexels
+plage-soir.jpg  https://unsplash.com/photos/2xthNENKMng  (https://images.unsplash.com/photo-1604826720071-d8acb8e19795) — Licence Unsplash
+kayak-plage.jpg  https://unsplash.com/photos/UmSprd5AegM  (https://images.unsplash.com/photo-1614614098596-c6163d2bd9b4) — Licence Unsplash

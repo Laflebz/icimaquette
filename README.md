@@ -9,6 +9,7 @@ Ouvrir `index.html` pour tout parcourir avec les aperçus.
 | Pizzeria | Bella Brasa, Sète | `pizzeria/` |
 | Institut de beauté | Institut Nacre, Balaruc-les-Bains | `beaute/` |
 | Boulangerie | Sel & Levain, Montpellier | `boulangerie/` |
+| École de glisse (kite, wing, paddle, kayak) | Ailes & Écume, Marseillan | `nautique/` |
 
 Chaque dossier contient 4 pages, qui partagent les mêmes photos (`img/`) :
 
@@ -55,7 +56,7 @@ Pour les styles classique, chapitres et pop, un second objet `window.STYLE`, jus
 
 ## Crédits et mentions
 
-- Photos : [Unsplash](https://unsplash.com/license), libres d'utilisation. La liste des photos sources est dans chaque `img/CREDITS.txt`.
+- Photos : [Unsplash](https://unsplash.com/license), libres d'utilisation (et [Pexels](https://www.pexels.com/license/) pour une partie de `nautique/`). La liste des photos sources est dans chaque `img/CREDITS.txt`.
 - Polices : Google Fonts.
 - Commerces, adresses et numéros fictifs. Les numéros sont dans la tranche 04 65 71 xx xx, réservée par l'ARCEP aux œuvres de fiction.
 

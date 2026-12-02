@@ -1,0 +1,42 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+/* Thème classique — école de glisse : blanc d’écume, bleu lagune, touche orange */
+:root{
+  --page:#FCFBF8; --clair:#EDF5F3; --carte:#FFFFFF; --ligne:rgba(13,52,64,.12);
+  --c:#0E5F73; --sur-c:#FFFFFF; --titre:var(--encre); --etoiles:#E8582A;
+  --f-titre:"Young Serif",Georgia,serif; --f-texte:"Nunito Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:16px; --rayon-btn:999px; --rayon-photo:22px;
+}
+/* pas de petites capitales espacées : libellés en casse normale */
+html .eyebrow{font-size:16px;letter-spacing:0;text-transform:none;font-weight:800}
+html .tag-maquette,html .avis-tag{font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:700}
+html .card .meta{font-size:14px;letter-spacing:0;text-transform:none;font-weight:700;opacity:.7}
+html .coord small{font-size:14px;letter-spacing:0;text-transform:none;font-weight:700}
+html .ft h4{font-size:15px;letter-spacing:0;text-transform:none;font-weight:700}
+.apropos-pic{border-radius:22px 22px 140px 22px}
+.hero-pic .badge{background:var(--accent);color:#fff}
+.saison-note{margin-top:12px;font-size:15px;opacity:.75}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Cours"], ["apropos", "L’école"], ["galerie", "Photos"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/hero.jpg",
+  heroBadge: "Eau à hauteur de taille",
+  atouts: [
+    { icone: "≈", titre: "On a pied partout", texte: "Un mètre d’eau sur toute la zone de cours : l’endroit idéal pour débuter, à tout âge." },
+    { icone: "✓", titre: "Moniteurs diplômés d’État", texte: "Quatre élèves au plus par moniteur, guidés sur l’eau par casque radio." },
+    { icone: "☀", titre: "D’avril à octobre", texte: "Sept jours sur sept en saison. Si le vent n’est pas au rendez-vous, on décale sans frais." }
+  ],
+  apropos: { sur: "L’école", titre: "Une école de glisse au bord de l’étang", photo: "img/lagune.jpg",
+    texte: "Depuis notre base de Marseillan, on enseigne le kitesurf et le wingfoil dans une baie d’eau plate, à l’abri de la houle. Combinaisons à toutes les tailles, matériel adapté à chaque gabarit, et un café chaud en sortant de l’eau." },
+  produitsSur: "Cours et sorties", produitsTitre: "Nos cours",
+  produitsIntro: "Tout le matériel est fourni : aile, planche, harnais, combinaison et gilet.",
+  produitsNote: "Cours sur réservation, selon le vent : si l’étang est trop calme ou trop agité, on décale sans frais.",
+  extrasTitre: "Location à l’heure",
+  galerieTitre: "Sur l’eau, en saison",
+  dock: "Réserver"
+};
+</script>

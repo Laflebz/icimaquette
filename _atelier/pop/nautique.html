@@ -1,0 +1,77 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Thème « Pop » — école de glisse : sable, turquoise de lagune, jaune soleil */
+:root{--beige:#FFF0DA;--p1:#0A6F80;--sur-p1:#FFFFFF;--p2:#FF8A3D;--sur-p2:#2B1203;--titre-p2:#0B2A33;--noir:#0B2A33;--blanc:#FFFFFF;--f-titre:"Lilita One","Cooper Black",sans-serif;--f-logo:"Lilita One","Cooper Black",sans-serif;--f-texte:"Nunito","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:400;--w-logo:400;}
+/* pas de petites capitales espacées */
+html .tag-maquette,html .avis-tag{font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:700}
+html .carte .duree{font-size:15px;letter-spacing:0;text-transform:none;font-weight:800;opacity:.75}
+/* la bulle photo du bas ne recouvre plus le texte d’accroche */
+@media (min-width:700px){.flotte.f3{bottom:auto;top:57%;right:2.5%;width:clamp(70px,8vw,120px)}}
+/* sur mobile, l’autocollant du bloc couleur ne chevauche plus le titre */
+@media (max-width:699px){html .bloc-rouge .sticker.s1{top:27%;left:2%}}
+.saison-note{margin-top:12px;font-size:15px;opacity:.8}
+</style>
+<script>
+/* Textes propres au style « Pop » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Splash !",
+  "menu": [
+    [
+      "produits",
+      "Les cours"
+    ],
+    [
+      "emporter",
+      "Le spot"
+    ],
+    [
+      "infos",
+      "Horaires & accès"
+    ]
+  ],
+  "motGeant": "Glisse",
+  "photoHero": "img/lagune.jpg",
+  "autocollants": [
+    "On a pied !",
+    "En famille",
+    "Relax !",
+    "Casque radio"
+  ],
+  "flottants": [
+    "img/wing.jpg",
+    "img/paddle-duo.jpg",
+    "img/kayak.jpg"
+  ],
+  "introG": "Quatre élèves au plus par moniteur, un casque radio sur la tête, et un mètre d’eau sous les pieds.",
+  "introD": "Une école de glisse les pieds dans l’eau, à Marseillan, d’avril à octobre.",
+  "eventail": [
+    "img/paddle-enfant.jpg",
+    "img/wing-saut.jpg",
+    "img/kayak-plage.jpg"
+  ],
+  "grosTitre": [
+    "Ça glisse",
+    "tout seul"
+  ],
+  "photoRouge": "img/trois-ailes.jpg",
+  "texteRouge": "Une aile dans les mains, un mètre d’eau sous les pieds : le meilleur endroit pour tomber, et pour se relever.",
+  "produitsTag": "Les cours",
+  "produitsTitre": "Choisissez votre glisse",
+  "emporter": {
+    "etiquette": "Le spot",
+    "titre": "Rendez-vous sur l’étang",
+    "texte": "Notre base est au bord de l’eau : parking à deux pas, douche, vestiaire, et un café chaud en sortant de l’eau.",
+    "ville": "Marseillan",
+    "photo": "img/plage-soir.jpg"
+  },
+  "final": {
+    "etiquette": "Le soir",
+    "titre": "Le soir, on rame",
+    "texte": "Balade encadrée les mardis et vendredis à 19h, en juillet et en août : 30 € la sortie, planche comprise.",
+    "photo": "img/paddle-soir.jpg"
+  },
+  "dock": "Réserver"
+};
+</script>
