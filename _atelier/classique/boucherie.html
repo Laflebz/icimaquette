@@ -1,0 +1,42 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+/* Thème classique — boucherie : blanc crème, charbon, rouge de la devanture */
+:root{
+  --page:#FFFCF7; --clair:#F6EEE2; --carte:#FFFFFF; --ligne:rgba(35,28,24,.12);
+  --c:var(--accent); --sur-c:#FFFFFF; --titre:var(--encre); --etoiles:#C98A22;
+  --f-titre:"Young Serif",Georgia,serif; --f-texte:"Work Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:10px; --rayon-btn:6px; --rayon-photo:12px;
+}
+/* pas de petites capitales espacées : étiquettes en minuscules, en italique */
+html .eyebrow{text-transform:none;letter-spacing:0;font-size:16px;font-style:italic;font-weight:600}
+html .tag-maquette,html .avis-tag{text-transform:none;letter-spacing:0;font-size:12px}
+html .coord small,html .ft h4,html .card .meta{text-transform:none;letter-spacing:0;font-size:14px;font-style:italic}
+.topbar{background:var(--encre);border-bottom:5px solid transparent;border-image:repeating-linear-gradient(90deg,var(--accent) 0 22px,var(--page) 22px 44px) 5}
+html .hero h1{letter-spacing:0}
+html .hero-pic img{object-position:50% 30%}
+html .apropos-pic img{object-position:50% 25%}
+html .atout .ic{font-size:22px}
+html .extras li span{font-family:var(--f-titre);font-weight:400}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "L’étal"], ["apropos", "La maison"], ["galerie", "Photos"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/hero.jpg",
+  heroBadge: "Viande du pays, découpée sur place",
+  atouts: [
+    { icone: "✦", titre: "Des éleveurs qu’on connaît", texte: "Taureau de Camargue, agneau des Causses, porc fermier de l’Aveyron : on sait d’où vient chaque bête." },
+    { icone: "✂", titre: "Découpé à la demande", texte: "Épaisseur, poids, désossage : dites-nous ce que vous cuisinez, on prépare la pièce qu’il faut." },
+    { icone: "♨", titre: "Prêt pour vos grillades", texte: "Plateaux, brochettes et marinades maison, à commander la veille pour le lendemain." }
+  ],
+  apropos: { sur: "La maison", titre: "Une boucherie de village, à Villeveyrac", photo: "img/patron.jpg",
+    texte: "Les carcasses arrivent entières et sont découpées au billot, dans l’arrière-boutique. La saucisse, la terrine et le jambon cuit sont faits ici, chaque semaine. Et le dimanche matin, les poulets tournent à la rôtissoire devant la porte." },
+  produitsSur: "L’étal", produitsTitre: "Nos viandes et nos plats",
+  produitsIntro: "Prix indicatifs : ils suivent les arrivages et les saisons.",
+  extrasTitre: "Et au détail",
+  galerieTitre: "La boutique et l’atelier",
+  dock: "Commander"
+};
+</script>

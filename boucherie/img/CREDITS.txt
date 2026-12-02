@@ -1,0 +1,23 @@
+Photos : Pexels (licence Pexels, usage gratuit, attribution non requise) et Wikimedia Commons (licences CC BY-SA, voir ci-dessous).
+Toutes les photos ont été recadrées, redimensionnées et légèrement étalonnées (même grain chaud pour tout le lot).
+
+Pexels — https://www.pexels.com/license/
+hero.jpg         https://www.pexels.com/photo/a-man-holding-a-slab-of-meat-13279395/ — Licence Pexels
+cote.jpg         https://www.pexels.com/photo/raw-beef-on-table-11898916/ — Licence Pexels
+saucisse.jpg     https://www.pexels.com/photo/barbecue-and-sausage-on-grill-12739828/ — Licence Pexels
+grillades.jpg    https://www.pexels.com/photo/roasting-meat-and-sausages-on-barbecue-grid-4294500/ — Licence Pexels
+braise.jpg       https://www.pexels.com/photo/backyard-barbecue-barbecue-grill-barbecue-party-263133/ — Licence Pexels
+charcuterie.jpg  https://www.pexels.com/photo/sliced-meats-on-wooden-chopping-board-1927383/ — Licence Pexels
+daube.jpg        https://www.pexels.com/photo/cooked-food-on-white-ceramic-plate-3981486/ — Licence Pexels
+poulet.jpg       https://www.pexels.com/photo/roasted-chicken-13458086/ — Licence Pexels
+agneau.jpg       https://www.pexels.com/photo/grilled-meat-with-vegetables-5410460/ — Licence Pexels
+patron.jpg       https://www.pexels.com/photo/man-in-blue-kitchen-apron-holding-knife-and-chopping-board-with-sliced-meat-1154643/ — Licence Pexels (recadrée, logo du maillot flouté)
+mains.jpg        https://www.pexels.com/photo/close-up-of-raw-meat-being-cut-on-chopping-board-35435758/ — Licence Pexels
+decoupe.jpg      https://www.pexels.com/photo/a-person-wearing-brown-apron-slicing-meat-on-a-wooden-chopping-board-8792849/ — Licence Pexels
+buffet.jpg       https://www.pexels.com/photo/grilled-meat-laid-on-a-wood-slab-3276235/ — Licence Pexels
+
+Wikimedia Commons — œuvres modifiées (recadrage, redimensionnement, étalonnage), redistribuées sous la même licence
+village.jpg      « Villeveyrac, Hérault 03 », Christian Ferrer — CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+                 https://commons.wikimedia.org/wiki/File:Villeveyrac,_H%C3%A9rault_03.jpg
+manade.jpg       « Race Camargue DSCN5504 », Smatu — CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+                 https://commons.wikimedia.org/wiki/File:Race_Camargue_DSCN5504.jpg

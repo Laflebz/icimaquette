@@ -1,0 +1,77 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,600&display=swap">
+<style>
+/* Thème « Chapitres » — boucherie */
+:root{--sable:#EFE4D3;--sable-fonce:#E2D3BC;--vin:#231C18;--vif:#A8321F;--sur-vif:#FFFFFF;--vif-clair:#D89B3A;--sol:rgba(35,28,24,.2);--f-titre:"Oswald","Arial Narrow",sans-serif;--f-texte:"Source Sans 3","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:700}
+/* petites étiquettes : en minuscules, sans espacement */
+html .label{text-transform:none;letter-spacing:0;font-family:var(--f-texte);font-size:16px;font-weight:600;font-style:italic}
+html .tag-maquette,html .avis-tag{text-transform:none;letter-spacing:0;font-size:12px}
+html .ft-cols h4{text-transform:none;letter-spacing:0;font-family:var(--f-texte);font-style:italic;font-size:15px}
+html .infos h3{letter-spacing:.02em}
+html .produit img{object-position:50% 40%}
+html .hd nav{letter-spacing:.02em;font-size:15px}
+html .chap .bas h3{letter-spacing:.01em}
+</style>
+<script>
+/* Textes propres au style « Chapitres » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Au billot",
+  "menu": [
+    [
+      "chapitres",
+      "La maison"
+    ],
+    [
+      "selection",
+      "L’étal"
+    ],
+    [
+      "infos",
+      "Horaires & accès"
+    ]
+  ],
+  "accroche": [
+    "Du pré",
+    "à la braise"
+  ],
+  "photosAccueil": [
+    "img/cote.jpg",
+    "img/saucisse.jpg"
+  ],
+  "drapeau": "Voir l’étal",
+  "chapitres": [
+    {
+      "titre": "Choisies sur pied",
+      "sous": "Camargue, Causses, Aveyron",
+      "texte": "Taureau de manade, agneaux des Causses, porcs fermiers : on achète des bêtes qu’on est allé voir, chez des éleveurs qu’on connaît.",
+      "photo": "img/manade.jpg",
+      "fond": "#56603F",
+      "encre": "#F6F0E2",
+      "trait": "#D89B3A"
+    },
+    {
+      "titre": "Découpées au billot",
+      "sous": "Dans l’arrière-boutique",
+      "texte": "Les carcasses arrivent entières. Côtes, rôtis, saucisse et terrine : tout est préparé ici, à la main, et à la demande.",
+      "photo": "img/decoupe.jpg",
+      "fond": "#EFE4D3",
+      "encre": "#231C18",
+      "trait": "#A8321F"
+    },
+    {
+      "titre": "Le dimanche, ça tourne",
+      "sous": "Poulets rôtis dès 10 h",
+      "texte": "Poulets fermiers à la rôtissoire, pommes de terre dans le jus. Réservez-les le samedi, ils partent vite.",
+      "photo": "img/poulet.jpg",
+      "fond": "#A8321F",
+      "encre": "#FFF4EA",
+      "trait": "#FFF4EA"
+    }
+  ],
+  "selectionTitre": "L’étal",
+  "selectionIntro": "Prix indicatifs : ils suivent les arrivages. Plateaux et grosses pièces à commander la veille.",
+  "infosTitre": "Passez au comptoir",
+  "dock": "Commander"
+};
+</script>
