@@ -1,6 +1,6 @@
 # Maquettes Studio ICI
 
-36 maquettes de sites vitrines pour commerces locaux : **9 métiers × 4 styles**.
+40 maquettes de sites vitrines pour commerces locaux : **10 métiers × 4 styles**.
 Ouvrir `index.html` pour tout parcourir avec les aperçus.
 
 | Métier | Commerce fictif | Dossier |
@@ -13,6 +13,7 @@ Ouvrir `index.html` pour tout parcourir avec les aperçus.
 | Tiellerie | Pointu & Poulpe, Sète | `tiellerie/` |
 | Domaine viticole | Garrigue & Marin, Pinet | `domaine/` |
 | Barbier | Lame & Mousse, Frontignan | `barbier/` |
+| Salle de sport & coaching | Garrigue Club, Gigean | `sport/` |
 | École de glisse (kite, wing, paddle, kayak) | Ailes & Écume, Marseillan | `nautique/` |
 
 Chaque dossier contient 4 pages, qui partagent les mêmes photos (`img/`) :
@@ -49,7 +50,7 @@ Pour les styles classique, chapitres et pop, un second objet `window.STYLE`, jus
 
 **A. Retouche rapide pour un client** : modifier directement le fichier `.html` voulu (l'objet `SITE` en haut). Dans ce cas, ne pas relancer le script de l'atelier, sinon les fichiers seraient régénérés à partir des sources.
 
-**B. Changer le design pour tous les clients** : modifier les sources dans `_atelier/`, puis régénérer les 36 pages :
+**B. Changer le design pour tous les clients** : modifier les sources dans `_atelier/`, puis régénérer les 40 pages :
 
     python3 _atelier/build.py
 
@@ -60,7 +61,7 @@ Pour les styles classique, chapitres et pop, un second objet `window.STYLE`, jus
 
 ## Crédits et mentions
 
-- Photos : [Unsplash](https://unsplash.com/license) et [Pexels](https://www.pexels.com/license/), libres d'utilisation. Les quatre premiers métiers utilisent Unsplash ; photos Pexels pour : poissonnerie, tiellerie, domaine viticole et barbier ; Unsplash et Pexels mélangés pour l'école de glisse. La liste des photos sources est dans chaque `img/CREDITS.txt`.
+- Photos : [Unsplash](https://unsplash.com/license) et [Pexels](https://www.pexels.com/license/), libres d'utilisation. Les quatre premiers métiers utilisent Unsplash ; photos Pexels pour : poissonnerie, tiellerie, domaine viticole, barbier et salle de sport ; Unsplash et Pexels mélangés pour l'école de glisse. La liste des photos sources est dans chaque `img/CREDITS.txt`.
 - Polices : Google Fonts.
 - Commerces, adresses et numéros fictifs. Les numéros sont dans la tranche 04 65 71 xx xx, réservée par l'ARCEP aux œuvres de fiction.
 

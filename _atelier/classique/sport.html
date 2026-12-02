@@ -1,0 +1,47 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap">
+<style>
+/* Thème classique — coaching : blanc calcaire, vert de garrigue, touche terre cuite */
+:root{
+  --page:#FBFAF6; --clair:#EFECE3; --carte:#FFFFFF; --ligne:rgba(28,38,32,.12);
+  --c:#2E5B45; --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"Red Hat Display","Avenir Next",system-ui,sans-serif; --f-texte:"Red Hat Text","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:14px; --rayon-btn:10px; --rayon-photo:18px; --etoiles:#D9512B;
+}
+h1,h2,h3,.logo{font-weight:800;letter-spacing:-.015em}
+.hero h1{letter-spacing:-.025em}
+.atout .ic{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);font-family:var(--f-titre)}
+.hero-pic .badge{background:var(--c);color:#fff}
+.apropos-pic{border-radius:var(--rayon-photo) 90px var(--rayon-photo) var(--rayon-photo)}
+.extras li span{color:var(--accent)}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Formules"], ["apropos", "Le club"], ["galerie", "En images"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/pause.jpg",
+  heroBadge: "Séance d’essai offerte · 8 personnes max",
+  atouts: [
+    { icone: "8", titre: "Huit personnes au plus", texte: "Le coach corrige chaque mouvement. Personne ne se perd au fond de la salle." },
+    { icone: "✚", titre: "Adapté à votre corps", texte: "Dos fragile, genou opéré, reprise après une grossesse : on ajuste les exercices et les charges." },
+    { icone: "◷", titre: "Des horaires qui tiennent", texte: "Cours dès 6h45, à midi et jusqu’à 19h30, pour passer avant ou après le travail." }
+  ],
+  apropos: { sur: "Le club", titre: "Un club de quartier, au pied de la Gardiole", photo: "img/halteres.jpg",
+    texte: "Le Garrigue Club, c’est une salle à taille humaine à l’entrée de Gigean : un plateau de musculation, une salle de cours lumineuse et une cour pour s’entraîner dehors. On y croise des lycéens, des parents pressés et des retraités qui ne lâchent rien." },
+  produitsSur: "Nos formules", produitsTitre: "Cours, coaching et accès libre",
+  produitsIntro: "Tarifs sans engagement, sauf mention contraire. La séance d’essai est offerte.",
+  extrasTitre: "Cartes et tarifs réduits",
+  galerieTitre: "Le club en images",
+  dock: "Séance d’essai"
+};
+/* Les photos de ce métier viennent de Pexels : on corrige la mention du pied de page */
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mention span").forEach(function (s) {
+    var t = s.firstChild;
+    if (t && t.nodeType === 3 && /Unsplash/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels");
+  });
+  /* guillemets des avis : espaces insécables, pour ne jamais laisser « » » seul en fin de ligne */
+  document.querySelectorAll(".avis blockquote").forEach(function (q) { q.textContent = q.textContent.replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»"); });
+});
+</script>

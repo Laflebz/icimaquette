@@ -1,0 +1,79 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;700;800&family=Albert+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Thème « Chapitres » — coaching */
+:root{--sable:#ECE5D8;--sable-fonce:#DFD5C3;--vin:#1C2620;--vif:#D9512B;--sur-vif:#FFFFFF;--vif-clair:#F0C36A;--sol:rgba(28,38,32,.18);--f-titre:"Saira Extra Condensed","Arial Narrow",sans-serif;--f-texte:"Albert Sans","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:800}
+</style>
+<script>
+/* Textes propres au style « Chapitres » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Prêts ?",
+  "menu": [
+    [
+      "chapitres",
+      "Le club"
+    ],
+    [
+      "selection",
+      "Formules"
+    ],
+    [
+      "infos",
+      "Horaires & accès"
+    ]
+  ],
+  "accroche": [
+    "Le sport",
+    "à taille",
+    "humaine"
+  ],
+  "photosAccueil": [
+    "img/halteres.jpg",
+    "img/boxe.jpg"
+  ],
+  "drapeau": "Voir les formules",
+  "chapitres": [
+    {
+      "titre": "Huit, pas plus",
+      "sous": "Cours en petit groupe",
+      "texte": "Un coach, huit places, et des corrections à chaque répétition. C’est la règle depuis le premier jour.",
+      "photo": "img/groupe.jpg",
+      "fond": "#2C3A31",
+      "encre": "#ECE5D8",
+      "trait": "#F0C36A"
+    },
+    {
+      "titre": "À votre mesure",
+      "sous": "Coaching et mobilité",
+      "texte": "Un dos qui coince, une reprise après 60 ans, un premier trail : on part de vous, pas d’un programme tout fait.",
+      "photo": "img/mobilite.jpg",
+      "fond": "#ECE5D8",
+      "encre": "#1C2620",
+      "trait": "#D9512B"
+    },
+    {
+      "titre": "Et dehors",
+      "sous": "La cour et la Gardiole",
+      "texte": "Barres et haltères au soleil dans la cour, sortie trail le samedi à 8h : la garrigue commence au bout de la rue.",
+      "photo": "img/trail.jpg",
+      "fond": "#D9512B",
+      "encre": "#FFF4EC",
+      "trait": "#FFF4EC"
+    }
+  ],
+  "selectionTitre": "Les formules",
+  "selectionIntro": "Sans engagement, sauf mention contraire. La première séance est offerte.",
+  "infosTitre": "Passez au club",
+  "dock": "Séance d’essai"
+};
+/* Les photos de ce métier viennent de Pexels : on corrige la mention du pied de page */
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mention span").forEach(function (s) {
+    var t = s.firstChild;
+    if (t && t.nodeType === 3 && /Unsplash/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels");
+  });
+  /* guillemets des avis : espaces insécables, pour ne jamais laisser « » » seul en fin de ligne */
+  document.querySelectorAll(".avis blockquote").forEach(function (q) { q.textContent = q.textContent.replace(/« /g, "«\u00a0").replace(/ »/g, "\u00a0»"); });
+});
+</script>

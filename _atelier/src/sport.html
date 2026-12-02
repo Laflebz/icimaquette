@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garrigue Club</title>
+<meta name="robots" content="noindex">
+<script>
+/* =====================================================================
+   RÉGLAGES DU COMMERCE — tout ce qui change d'un client à l'autre est ici.
+   Modifie les textes entre guillemets, enregistre, recharge la page.
+   ===================================================================== */
+window.SITE = {
+  nom: "Garrigue Club",
+  metier: "Coaching & musculation",
+  ville: "Gigean",
+  slogan: "Des cours à huit maximum, une salle de musculation et un coach qui vous suit, au pied de la Gardiole.",
+  logo: { texte: "Garrigue Club", image: "" },          // image : "img/logo.png" pour un logo en image
+
+  couleurs: {
+    fond: "#EEE8DC",    // calcaire (fond principal)
+    encre: "#1C2620",   // vert-noir de garrigue (texte)
+    accent: "#D9512B",  // terre cuite (boutons)
+    thym: "#A9B58F",    // vert thym
+    creme: "#FBF7F0"    // fonds clairs
+  },
+
+  adresse: "14 avenue de la Gardiole, 34770 Gigean",
+  telephone: "04 65 71 26 38",
+  email: "bonjour@garrigue-club.fr",
+  instagram: "garrigue.club",
+  lienGoogleMaps: "",                                        // vide = lien créé à partir de l'adresse
+
+  // Format : "9h-12h30, 15h-19h" ou "fermé"
+  horaires: {
+    lundi: "6h30-13h30, 16h30-21h",
+    mardi: "6h30-13h30, 16h30-21h",
+    mercredi: "6h30-13h30, 16h30-21h",
+    jeudi: "6h30-13h30, 16h30-21h",
+    vendredi: "6h30-13h30, 16h30-21h",
+    samedi: "7h30-12h30",
+    dimanche: "fermé"
+  },
+
+  action: { texte: "Réserver ma séance d’essai", lien: "" }, // lien vide = appel. Ou lien de réservation en ligne
+  infoRdv: "Séance d’essai offerte, sur réservation. Sans engagement, sans frais d’inscription.",
+
+  bandeau: ["Cours à 8 maximum", "Coaching individuel", "Musculation", "Mobilité & dos", "Cardio-boxe", "Trail le samedi", "Séance d’essai offerte"],
+  manifeste: "Ici, pas de cours à trente. *Huit personnes au plus,* un coach qui connaît votre prénom, et des séances qui s’adaptent *à votre dos, à vos genoux* et à votre emploi du temps.",
+
+  // 3 à 6 formules. couleur = fond de la section quand la formule est affichée
+  produits: [
+    { nom: "Séance d’essai", duree: "1 h", prix: "offerte", description: "Vingt minutes de bilan, puis un vrai cours en petit groupe. Vous voyez si ça vous plaît, sans rien signer.", photo: "img/coach.jpg", couleur: "#D9512B", encre: "#FFF6EE" },
+    { nom: "Petit groupe illimité", duree: "45 min · 8 max", prix: "79 € / mois", description: "Tous les cours du planning, force, cardio ou mobilité, avec un coach pour huit personnes au plus.", photo: "img/groupe.jpg", couleur: "#A9B58F", encre: "#1C2620" },
+    { nom: "Coaching individuel", duree: "1 h", prix: "50 € la séance", description: "Un programme écrit pour vous : reprise après une blessure, objectif course, prise de force.", photo: "img/squat.jpg", couleur: "#F0C36A", encre: "#2B1F0B" },
+    { nom: "Musculation libre", duree: "sans engagement", prix: "39 € / mois", description: "Racks, barres, haltères jusqu’à 40 kg et la cour au soleil. Programme de départ offert.", photo: "img/souleve.jpg", couleur: "#2C3A31", encre: "#EEE8DC" },
+    { nom: "Mobilité & dos", duree: "45 min", prix: "12 € le cours", description: "Le cours doux du matin : souplesse, gainage, équilibre. Beaucoup y viennent après 60 ans, et y restent.", photo: "img/seniors.jpg", couleur: "#E7D9C2", encre: "#1C2620" },
+    { nom: "Sortie trail Gardiole", duree: "samedi 8h", prix: "8 €", description: "Une heure et demie dans la garrigue, au rythme du groupe. Offerte aux abonnés.", photo: "img/trail.jpg", couleur: "#B9C7B4", encre: "#1C2620" }
+  ],
+
+  // Autres tarifs, affichés sous les formules
+  extras: [
+    { nom: "Carte 10 cours en petit groupe (valable 4 mois)", prix: "120 €" },
+    { nom: "Petit groupe illimité, engagement 12 mois", prix: "69 € / mois" },
+    { nom: "Carnet de 10 coachings individuels", prix: "450 €" },
+    { nom: "Étudiants et moins de 25 ans", prix: "−20 %" },
+    { nom: "Frais d’inscription", prix: "0 €" }
+  ],
+
+  // Le planning de la semaine : heure, cours, durée (8 personnes maximum par cours)
+  planning: {
+    lundi: [
+      { heure: "6h45", cours: "Petit groupe · force", duree: "45 min" },
+      { heure: "9h15", cours: "Mobilité & dos", duree: "45 min" },
+      { heure: "12h15", cours: "Express du midi", duree: "30 min" },
+      { heure: "18h", cours: "Petit groupe · force", duree: "45 min" },
+      { heure: "19h15", cours: "Cardio-boxe", duree: "45 min" }
+    ],
+    mardi: [
+      { heure: "7h", cours: "Petit groupe · cardio", duree: "45 min" },
+      { heure: "10h", cours: "Mobilité & dos", duree: "45 min" },
+      { heure: "12h15", cours: "Express du midi", duree: "30 min" },
+      { heure: "18h30", cours: "Petit groupe · force", duree: "45 min" },
+      { heure: "19h30", cours: "Petit groupe · cardio", duree: "45 min" }
+    ],
+    mercredi: [
+      { heure: "6h45", cours: "Petit groupe · force", duree: "45 min" },
+      { heure: "12h15", cours: "Express du midi", duree: "30 min" },
+      { heure: "17h", cours: "Ados 14-17 ans", duree: "1 h" },
+      { heure: "18h30", cours: "Cardio-boxe", duree: "45 min" },
+      { heure: "19h30", cours: "Petit groupe · force", duree: "45 min" }
+    ],
+    jeudi: [
+      { heure: "7h", cours: "Petit groupe · cardio", duree: "45 min" },
+      { heure: "10h", cours: "Mobilité & dos", duree: "45 min" },
+      { heure: "12h15", cours: "Express du midi", duree: "30 min" },
+      { heure: "18h", cours: "Petit groupe · force", duree: "45 min" },
+      { heure: "19h15", cours: "Petit groupe · cardio", duree: "45 min" }
+    ],
+    vendredi: [
+      { heure: "6h45", cours: "Petit groupe · force", duree: "45 min" },
+      { heure: "9h15", cours: "Mobilité & dos", duree: "45 min" },
+      { heure: "12h15", cours: "Express du midi", duree: "30 min" },
+      { heure: "18h", cours: "Cardio-boxe", duree: "45 min" }
+    ],
+    samedi: [
+      { heure: "8h", cours: "Sortie trail Gardiole", duree: "1 h 30" },
+      { heure: "10h", cours: "Petit groupe · force", duree: "45 min" },
+      { heure: "11h", cours: "Mobilité & dos", duree: "45 min" }
+    ],
+    dimanche: []
+  },
+
+  // La séance d'essai, en 3 étapes
+  essai: [
+    { titre: "On fait le point", texte: "Vingt minutes pour parler de vos objectifs, de vos douleurs éventuelles, et tester quelques mouvements simples." },
+    { titre: "Vous suivez un cours", texte: "Un vrai cours en petit groupe, avec des charges adaptées à vous. Personne ne vous regarde de travers." },
+    { titre: "On vous propose une suite", texte: "La formule qui colle à votre rythme, ou rien du tout si ce n’est pas pour vous. Sans relance." }
+  ],
+
+  photos: {
+    hero: "img/hero.jpg",
+    galerie: ["img/cardio.jpg", "img/coach.jpg", "img/curl.jpg", "img/tirage.jpg", "img/boxe.jpg", "img/mobilite.jpg", "img/pause.jpg"],
+    grande: "img/trail.jpg",
+    instagram: ["img/halteres.jpg", "img/souleve.jpg", "img/tope.jpg", "img/boxe.jpg", "img/etirement.jpg", "img/duo.jpg"]
+  },
+
+  // EXEMPLES fictifs, affichés avec la mention « Avis d'exemple ».
+  // À remplacer par de vrais avis Google du commerce, avec son accord.
+  avis: [
+    { texte: "Je n’avais pas touché une barre depuis le lycée. Huit mois plus tard, je soulève mon poids et mon dos ne grince plus.", auteur: "Sandrine, Gigean" },
+    { texte: "Le cours mobilité du mardi, c’est mon rendez-vous. À 68 ans, je monte à la Gardiole sans m’arrêter.", auteur: "Bernard, Montbazin" },
+    { texte: "Petits groupes, vrais conseils, et des horaires tôt le matin qui tiennent avec le boulot.", auteur: "Mehdi, Poussan" }
+  ]
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/*BASE*/
+/* ===== Coaching : calcaire, vert de garrigue, terre cuite — capitales étroites et planning au tableau ===== */
+:root{
+  --fond:#EEE8DC; --encre:#1C2620; --accent:#D9512B; --thym:#A9B58F; --creme:#FBF7F0; --nuit:#141B16; --soleil:#F0C36A;
+  --f-titre:"Archivo","Arial Narrow",sans-serif;
+  --f-texte:"Onest","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --biais:polygon(9% 0,100% 0,91% 100%,0 100%);
+}
+.cap{font-family:var(--f-titre);font-stretch:68%;font-weight:850;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+.sur{display:inline-flex;align-items:center;gap:.6em;font-weight:600;font-size:15px}
+.sur::before{content:"";width:22px;height:3px;background:var(--accent);border-radius:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 1.5em;border-radius:8px;background:var(--accent);color:#fff;
+  font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--accent);transition:transform .3s var(--ease),background .3s,color .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -12px var(--accent)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{box-shadow:none;background:color-mix(in srgb,currentColor 10%,transparent)}
+.btn.clair{background:var(--creme);border-color:var(--creme);color:var(--encre)}
+
+/* chargement : compte à rebours */
+#loader{background:var(--nuit);color:var(--creme)}
+#loader .ld-word{font-family:var(--f-titre);font-stretch:62%;font-weight:900;font-size:clamp(90px,22vw,260px);line-height:1;display:flex;gap:.18em}
+#loader .ld-word span{display:inline-block;opacity:.12;animation:decompte .3s var(--ease) both}
+#loader .ld-word span:nth-child(1){animation-delay:.05s}#loader .ld-word span:nth-child(2){animation-delay:.35s}#loader .ld-word span:nth-child(3){animation-delay:.65s;color:var(--accent)}
+@keyframes decompte{to{opacity:1;transform:scale(1.04)}}
+#loader .ld-count{font-weight:600;letter-spacing:.08em;color:var(--thym)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:12px;color:var(--creme);
+  padding:calc(12px + env(safe-area-inset-top,0px)) var(--gutR) 12px var(--gutL);transition:background .35s,color .35s,box-shadow .35s}
+.nav.solid{background:var(--fond);color:var(--encre);box-shadow:0 1px 0 rgba(28,38,32,.12)}
+.nav-logo{font-family:var(--f-titre);font-stretch:68%;font-weight:850;text-transform:uppercase;font-size:27px;text-decoration:none;white-space:nowrap;line-height:1;letter-spacing:.01em}
+.nav-logo img{height:38px;width:auto}
+.nav-links{display:none;margin-left:auto;gap:1.7rem;font-weight:600;font-size:15px}
+.nav-links a{text-decoration:none;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.tag-maquette{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.35em .8em;border:1.5px dashed currentColor;border-radius:6px;white-space:nowrap;opacity:.8}
+.nav .btn{display:none;min-height:44px;font-size:15px;padding:0 1.1em}
+@media (min-width:1000px){.nav-links{display:flex}.tag-maquette{margin-left:0}.nav .btn{display:inline-flex}}
+
+/* accueil */
+.hero{background:var(--nuit);color:var(--creme);overflow:hidden;padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:44px}
+.hero::before{content:"";position:absolute;inset:auto -10% -30% 30%;height:70%;background:radial-gradient(closest-side,rgba(217,81,43,.28),transparent);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.hero .sur{color:var(--thym)}
+.wordmark{display:grid;gap:.02em}
+.wordmark .ln{display:block;overflow:hidden;white-space:nowrap;padding-top:.06em}
+.wordmark .ln>span{display:inline-block;animation:monte 1s var(--ease) both}
+.wordmark .ln:nth-child(1)>span{animation-delay:1.1s}
+.wordmark .ln:nth-child(2){color:transparent;-webkit-text-stroke:2px var(--accent);text-align:right}
+.wordmark .ln:nth-child(2)>span{animation-delay:1.22s}
+@keyframes monte{from{transform:translateY(102%)}}
+.hero-photo{position:relative;aspect-ratio:4/5;max-height:72vh}
+.hero-photo .cadre{position:absolute;inset:0;clip-path:var(--biais);overflow:hidden;animation:ouvre 1.2s var(--ease-io) 1.15s both}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;scale:1.1;translate:0 var(--py,0)}
+@keyframes ouvre{from{clip-path:polygon(50% 0,50% 0,50% 100%,50% 100%)}}
+.prochain{position:absolute;left:0;bottom:7%;z-index:2;background:var(--creme);color:var(--encre);border-radius:12px;padding:14px 18px;display:grid;gap:2px;min-width:0;max-width:78%;
+  box-shadow:0 24px 40px -18px rgba(0,0,0,.7);rotate:-2deg;animation:carte .9s cubic-bezier(.3,1.5,.5,1) 1.8s both}
+.prochain small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;gap:.5em;align-items:center}
+.prochain small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:clignote 1.2s infinite}
+@keyframes clignote{50%{opacity:.25}}
+.prochain b{font-family:var(--f-titre);font-stretch:68%;font-weight:850;text-transform:uppercase;font-size:clamp(28px,3.2vw,40px);line-height:.95}
+.prochain span{font-weight:600;font-size:15px}
+@keyframes carte{from{opacity:0;transform:translateY(30px) rotate(6deg)}}
+.hero-txt{display:grid;gap:22px;align-content:end;min-width:0}
+.lead{font-size:clamp(18px,1.9vw,21px);max-width:34ch;line-height:1.45;color:color-mix(in srgb,var(--creme) 88%,transparent)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero .statut{font-weight:600;font-size:15px}
+@media (min-width:900px){
+  .hero{min-height:min(100svh,920px);display:flex;align-items:center;padding-bottom:60px}
+  .hero-grid{grid-template-columns:1.25fr .75fr;column-gap:4vw;align-items:end;width:100%}
+  .hero-photo{grid-row:1/span 2;grid-column:2;max-height:none;height:100%;min-height:520px;aspect-ratio:auto}
+  .wordmark{grid-column:1}
+  .prochain{left:-18%}
+}
+
+/* bandeau */
+.band{background:var(--accent);color:var(--creme);font-family:var(--f-titre);font-stretch:68%;font-weight:850;text-transform:uppercase;font-size:clamp(28px,3.8vw,46px);padding-block:14px;line-height:1}
+.band i{font-style:normal;color:var(--nuit);font-size:.55em}
+
+/* planning */
+.planning{padding-block:clamp(70px,10vw,130px)}
+.pl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 30px;margin-bottom:34px}
+.pl-head h2{font-size:clamp(54px,9vw,130px)}
+.pl-head h2 em{font-style:normal;color:var(--accent)}
+.pl-head p{max-width:34ch;font-weight:500}
+.tableau{background:var(--nuit);color:var(--creme);border-radius:22px;padding:clamp(14px,2.4vw,28px);box-shadow:0 30px 60px -36px rgba(20,27,22,.8)}
+.jours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.jours button{min-height:54px;border:0;border-radius:10px;background:rgba(251,247,240,.06);color:var(--creme);display:grid;place-items:center;gap:0;padding:6px 2px;transition:background .3s,color .3s}
+.jours button b{font-family:var(--f-titre);font-stretch:68%;font-weight:850;text-transform:uppercase;font-size:22px;line-height:1}
+.jours button small{font-size:11px;opacity:.65;line-height:1.2}
+.jours button:hover{background:rgba(251,247,240,.14)}
+.jours button[aria-selected="true"]{background:var(--accent);color:#fff}
+.jours button[aria-selected="true"] small{opacity:.9}
+.jours button.vide b{opacity:.45}
+.cours{display:grid;gap:6px;min-height:200px;align-content:start}
+.ligne{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 14px;border-radius:12px;background:rgba(251,247,240,.04);transition:background .3s,opacity .3s}
+.ligne .h{font-family:var(--f-titre);font-stretch:68%;font-weight:850;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.ligne .c{font-weight:600;font-size:17px;line-height:1.25;min-width:0}
+.ligne .c small{display:block;font-weight:500;font-size:13.5px;opacity:.65}
+.ligne .etat{font-size:12.5px;font-weight:700;padding:.35em .7em;border-radius:999px;border:1.5px solid rgba(251,247,240,.25);white-space:nowrap}
+.ligne.passe{opacity:.42}
+.ligne.passe .etat::before{content:"✓ "}
+.ligne.en-cours .etat{border-color:var(--thym);color:var(--thym)}
+.ligne.en-cours .etat::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--thym);margin-right:.45em;vertical-align:1px;animation:clignote 1.2s infinite}
+.ligne.suivant{background:var(--creme);color:var(--encre)}
+.ligne.suivant .etat{background:var(--accent);border-color:var(--accent);color:#fff}
+.ligne.suivant .h{color:var(--accent)}
+.repos{display:grid;gap:8px;place-items:center;text-align:center;padding:40px 10px}
+.repos b{font-family:var(--f-titre);font-stretch:68%;font-weight:850;text-transform:uppercase;font-size:clamp(34px,5vw,56px);line-height:.95;color:var(--thym)}
+.pl-note{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;padding:8px 4px 2px;font-size:15px;color:color-mix(in srgb,var(--creme) 78%,transparent)}
+@media (max-width:520px){.jours{gap:4px}.jours small{display:none}.jours button{min-height:46px}.jours button b{font-size:17px}.ligne{grid-template-columns:58px minmax(0,1fr);padding:12px}.ligne .h{font-size:26px}.ligne .etat{grid-column:2;justify-self:start}}
+
+/* manifeste */
+.manif{padding-block:clamp(70px,12vw,160px);background:var(--fond)}
+.manif p{font-family:var(--f-titre);font-stretch:75%;font-weight:800;font-size:clamp(34px,5.6vw,82px);line-height:1.02;max-width:22ch;text-transform:uppercase}
+.manif .w{color:color-mix(in srgb,var(--encre) 16%,var(--fond));transition:color .35s}
+.manif .w.on{color:var(--encre)}
+.manif .w.hl.on{color:var(--accent)}
+
+/* formules : carrousel */
+.formules{background:var(--c-bg,var(--thym));color:var(--c-ink,var(--encre));overflow:hidden;padding-block:clamp(70px,10vw,120px);outline:none}
+.car-ghost{position:absolute;left:0;right:0;bottom:-.12em;text-align:center;font-family:var(--f-titre);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(90px,17vw,260px);
+  line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:2px currentColor;opacity:.3;pointer-events:none}
+.fo-grid{position:relative;display:grid;gap:26px}
+.fo-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.car-count{font-family:var(--f-titre);font-stretch:68%;font-weight:850;font-size:24px;font-variant-numeric:tabular-nums}
+.fo-stage{position:relative;width:min(84vw,440px);justify-self:center}
+.car-media{aspect-ratio:4/5;clip-path:var(--biais);overflow:hidden}
+.round{position:absolute;top:50%;width:54px;height:54px;border-radius:50%;border:0;background:var(--nuit);color:var(--creme);font-size:22px;display:grid;place-items:center;
+  transition:transform .3s var(--ease),background .3s;translate:0 -50%;z-index:2}
+.round:hover{transform:scale(1.08);background:var(--accent)}
+.car-prev{left:-6px}.car-next{right:-6px}
+.fo-info{display:grid;gap:14px;justify-items:start}
+.car-title{font-family:var(--f-titre);font-stretch:68%;font-weight:850;text-transform:uppercase;font-size:clamp(46px,6.4vw,92px);line-height:.88}
+.car-text{max-width:34ch;font-size:18px;font-weight:500}
+.car-price{font-family:var(--f-titre);font-stretch:75%;font-weight:800;font-size:30px;padding:.12em .6em;border:2.5px solid currentColor;border-radius:8px;text-transform:uppercase}
+.car-dots{display:flex;gap:8px;flex-wrap:wrap}
+.car-dots button{width:12px;height:12px;border-radius:3px;border:2px solid currentColor;background:transparent;padding:0;transition:width .3s var(--ease)}
+.car-dots button[aria-current="true"]{background:currentColor;width:30px}
+.formules .btn{background:var(--c-ink,var(--encre));border-color:var(--c-ink,var(--encre));color:var(--c-bg,var(--creme))}
+@media (min-width:900px){
+  .fo-grid{grid-template-columns:1fr 1.05fr;align-items:center;column-gap:6vw}
+  .fo-head{grid-column:1/-1}
+  .fo-stage{width:min(100%,460px)}
+}
+
+/* tarifs + essai */
+.tarifs{background:var(--creme);padding-block:clamp(64px,9vw,120px)}
+.tarifs-grid{display:grid;gap:36px}
+.tarifs h2{font-size:clamp(48px,7vw,100px)}
+.tarifs h2 em{font-style:normal;color:var(--accent)}
+.tarifs ul li{display:flex;align-items:baseline;gap:12px;padding-block:15px;border-bottom:1.5px solid color-mix(in srgb,var(--encre) 14%,transparent);font-size:17.5px}
+.tarifs ul li b{font-weight:600;min-width:0}
+.tarifs ul li i{flex:1;min-width:16px;border-bottom:2px dotted color-mix(in srgb,var(--encre) 28%,transparent);translate:0 -4px}
+.tarifs ul li span{font-family:var(--f-titre);font-stretch:75%;font-weight:800;font-size:23px;white-space:nowrap}
+.tarifs ul.autres li{font-size:16px;padding-block:11px}
+.tarifs ul.autres li span{font-size:19px;color:var(--accent)}
+.tarifs h3{font-family:var(--f-titre);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:24px;margin:34px 0 4px}
+.note{margin-top:18px;font-size:15px;font-weight:600;display:flex;gap:.6em;align-items:center}
+.note::before{content:"";width:10px;height:10px;flex:none;background:var(--accent);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+@media (min-width:900px){.tarifs-grid{grid-template-columns:.85fr 1.15fr}.tarifs .colle{position:sticky;top:110px;align-self:start}}
+
+.essai{background:var(--fond);padding-block:clamp(64px,9vw,120px)}
+.essai h2{font-size:clamp(48px,7vw,100px);max-width:12ch}
+.etapes{display:grid;gap:14px;margin:40px 0 0;padding:0;list-style:none;counter-reset:e}
+.etape{position:relative;background:var(--creme);border-radius:16px;padding:26px 24px 28px;counter-increment:e;display:grid;gap:8px;align-content:start;border:2px solid var(--encre)}
+.etape::before{content:"0" counter(e);font-family:var(--f-titre);font-stretch:62%;font-weight:900;font-size:64px;line-height:.85;color:var(--accent)}
+.etape h3{font-family:var(--f-titre);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:26px;line-height:1}
+.etape p{font-size:16px}
+.essai .after{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:34px;font-weight:600}
+@media (min-width:860px){.etapes{grid-template-columns:repeat(3,1fr)}.etape:nth-child(2){translate:0 28px}.etape:nth-child(3){translate:0 56px}.essai .after{margin-top:90px}}
+
+/* galerie courbe */
+.club{background:var(--nuit);color:var(--creme);padding-block:clamp(70px,10vw,130px);overflow:hidden}
+.club h2{font-size:clamp(54px,9vw,140px);text-align:center}
+.club h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--thym)}
+.club .sub{text-align:center;margin:16px auto 0;max-width:42ch;color:color-mix(in srgb,var(--creme) 78%,transparent)}
+.strip{margin-top:clamp(36px,5vw,64px);padding-block:30px}
+.strip>div{gap:clamp(12px,2vw,22px);padding-inline:6vw}
+.strip figure{width:clamp(200px,24vw,330px);aspect-ratio:4/5;border-radius:14px;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* grande image */
+.dehors{padding-block:clamp(40px,6vw,80px);background:var(--fond)}
+.grow-media{position:relative;height:clamp(440px,82vh,820px);overflow:hidden}
+.grow-media img{width:100%;height:100%;object-fit:cover;scale:calc(1.18 - var(--g) * .18)}
+.grow-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,27,22,.25),transparent 35%,rgba(20,27,22,.82))}
+.dehors-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;color:var(--creme);padding-block:clamp(26px,5vw,60px)}
+.dehors-txt .wrap{padding-left:calc(var(--gutL) + (1 - var(--g)) * 12%)}
+.dehors-txt h2{font-size:clamp(52px,9.5vw,150px)}
+.dehors-txt h2 span{color:var(--soleil)}
+.dehors-txt p{margin-top:12px;font-size:18px;max-width:40ch}
+
+/* infos */
+.infos{padding-block:clamp(64px,9vw,120px);background:var(--fond)}
+.infos-grid{display:grid;gap:20px}
+.card{background:var(--creme);border-radius:20px;padding:clamp(22px,3.5vw,40px);border:2px solid var(--encre)}
+.card h2{font-size:clamp(42px,5vw,66px);margin-bottom:14px}
+.card .statut{font-weight:700;margin-bottom:10px}
+[data-horaires] li{border-bottom:1.5px solid color-mix(in srgb,var(--encre) 12%,transparent);font-weight:500}
+[data-horaires] li.is-today{font-weight:700;color:var(--accent)}
+@media (max-width:440px){[data-horaires] li{font-size:14.5px;gap:.5rem}}
+.contact-lines{display:grid;gap:4px;font-size:18px;font-weight:500;margin-bottom:22px}
+.contact-lines .big{font-family:var(--f-titre);font-stretch:68%;font-weight:850;font-size:clamp(40px,4.6vw,58px);line-height:1;user-select:all}
+.contact-btns{display:flex;flex-wrap:wrap;gap:10px}
+.mapcard{display:flex;align-items:end;margin-top:22px;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:16/8;text-decoration:none;color:var(--encre);border:2px solid var(--encre);
+  background:radial-gradient(ellipse 40% 60% at 85% 20%,rgba(169,181,143,.55),transparent 70%),
+    repeating-linear-gradient(28deg,transparent 0 46px,rgba(28,38,32,.08) 46px 49px),repeating-linear-gradient(-62deg,transparent 0 66px,rgba(28,38,32,.08) 66px 69px),#EAE3D4}
+.mapcard .pin{position:absolute;left:52%;top:30%;background:var(--accent);color:#fff;font-family:var(--f-titre);font-stretch:68%;font-weight:850;font-size:20px;padding:.25em .6em;border-radius:6px;text-transform:uppercase;rotate:-3deg}
+.mapcard .pin::after{content:"";position:absolute;left:50%;bottom:-8px;border:8px solid transparent;border-top-color:var(--accent);border-bottom:0;translate:-50% 0}
+.mapcard .lbl{margin:12px;background:var(--creme);border:2px solid var(--encre);padding:.4em 1em;border-radius:8px;font-weight:700;font-size:14px}
+.card .note{margin-top:16px}
+@media (min-width:900px){.infos-grid{grid-template-columns:1fr 1fr}}
+
+/* avis */
+.avis-sec{background:var(--thym);padding-block:clamp(64px,9vw,120px)}
+.avis-sec h2{font-size:clamp(48px,7vw,100px)}
+.avis-note{margin-top:10px;font-size:14px;font-weight:600}
+.avis-grid{display:grid;gap:16px;margin-top:36px}
+.avis{background:var(--creme);border-radius:16px;padding:26px;display:grid;gap:12px;align-content:start;border:2px solid var(--encre)}
+.avis:nth-child(odd){rotate:-1deg}.avis:nth-child(even){rotate:1.2deg}
+.avis-tag{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3em .7em;border:1.5px dashed var(--encre);border-radius:6px}
+.avis blockquote{font-size:19px;font-weight:600;line-height:1.4}
+.avis figcaption{font-family:var(--f-titre);font-stretch:68%;font-weight:850;text-transform:uppercase;font-size:21px;color:var(--accent)}
+@media (min-width:800px){.avis-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* instagram */
+.insta{padding-block:clamp(64px,9vw,120px);background:var(--fond)}
+.insta-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:30px}
+.insta h2{font-size:clamp(40px,7vw,96px);overflow-wrap:anywhere}
+[data-insta]{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ig-cell{aspect-ratio:1;overflow:hidden;border-radius:12px}
+.ig-cell img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ig-cell:hover img{transform:scale(1.08)}
+@media (min-width:900px){[data-insta]{grid-template-columns:repeat(6,1fr)}}
+
+/* pied */
+.foot{background:var(--nuit);color:var(--creme);padding-top:clamp(50px,7vw,90px);padding-bottom:30px;overflow:hidden}
+.foot-word .ln{display:block;white-space:nowrap;line-height:.86}
+.foot-word .ln>span{display:inline-block}
+.foot-word .ln:nth-child(2){color:var(--accent);text-align:right}
+.foot-cols{display:grid;gap:22px;margin-top:40px;font-size:16px;font-weight:500}
+.foot-cols a{text-decoration:none}
+.foot-cols h3{font-size:14px;font-weight:700;color:var(--thym);margin-bottom:6px}
+.mention{margin-top:40px;padding-top:20px;border-top:1px solid rgba(251,247,240,.2);font-size:13px;opacity:.75;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (min-width:800px){.foot-cols{grid-template-columns:repeat(3,1fr)}}
+
+/* dock */
+.dock{background:var(--nuit)}
+.dock a{border-radius:8px;background:var(--creme);color:var(--encre)}
+.dock a.main{background:var(--accent);color:#fff;flex:1.5}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-word"><span>3</span><span>2</span><span>1</span></div>
+  <div class="ld-count"><span data-count>0</span> %</div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top" data-logo></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#planning">Planning</a><a href="#formules">Formules</a><a href="#essai">Séance d’essai</a><a href="#infos">Horaires & accès</a>
+  </nav>
+  <span class="tag-maquette" title="Site de démonstration réalisé par Studio ICI">Maquette</span>
+  <a class="btn" data-href="action" data-t="action.texte"></a>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <h1 class="wordmark cap" id="wordmark"></h1>
+      <div class="hero-photo">
+        <div class="cadre"><img id="heroImg" alt="Un cours en petit groupe au Garrigue Club" data-par=".06"></div>
+        <div class="prochain" id="prochain"></div>
+      </div>
+      <div class="hero-txt">
+        <p class="sur"><span data-t="metier"></span> · <span data-t="ville"></span></p>
+        <p class="lead" data-t="slogan"></p>
+        <div class="hero-cta">
+          <a class="btn" data-href="action" data-t="action.texte"></a>
+          <a class="btn line" href="#planning">Voir le planning</a>
+        </div>
+        <span data-statut></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" data-marquee="◆"></div>
+
+  <section class="planning" id="planning">
+    <div class="wrap">
+      <div class="pl-head">
+        <h2 class="cap rv">Le planning <em>de la semaine</em></h2>
+        <p class="rv">Huit personnes au plus par cours. On réserve par téléphone ou à l’accueil, la veille au plus tard.</p>
+      </div>
+      <div class="tableau rv">
+        <div class="jours" role="tablist" aria-label="Jour de la semaine" id="jours"></div>
+        <div class="cours" id="cours" role="tabpanel" aria-live="polite"></div>
+        <div class="pl-note"><span>Première fois ? La séance d’essai se cale sur n’importe quel cours.</span><a class="btn clair" data-href="action">Réserver</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manif">
+    <div class="wrap"><p data-t="manifeste" data-words></p></div>
+  </section>
+
+  <section class="formules" id="formules" data-carousel="produits" tabindex="-1" aria-label="Nos formules">
+    <div class="car-ghost" aria-hidden="true"></div>
+    <div class="wrap fo-grid">
+      <div class="fo-head"><p class="sur">Les formules</p><span class="car-count"></span></div>
+      <div class="fo-stage">
+        <div class="car-media"></div>
+        <button class="round car-prev" type="button" aria-label="Formule précédente">←</button>
+        <button class="round car-next" type="button" aria-label="Formule suivante">→</button>
+      </div>
+      <div class="fo-info" aria-live="polite">
+        <h2 class="car-title"></h2>
+        <p class="car-text"></p>
+        <p class="car-price"></p>
+        <div class="car-dots"></div>
+        <a class="btn" data-href="action">Essayer d’abord</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tarifs">
+    <div class="wrap tarifs-grid">
+      <div class="colle rv">
+        <p class="sur">Les prix, sans astérisque</p>
+        <h2 class="cap" style="margin-top:14px">Tout ce qu’on propose, <em>et combien.</em></h2>
+      </div>
+      <div class="rv" style="--d:.1s">
+        <ul id="tarifs"></ul>
+        <h3>Et aussi</h3>
+        <ul class="autres" id="autres"></ul>
+        <p class="note" data-t="infoRdv"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="essai" id="essai">
+    <div class="wrap">
+      <p class="sur rv">Votre première fois</p>
+      <h2 class="cap rv" style="margin-top:14px">La séance d’essai, en trois temps</h2>
+      <ol class="etapes" id="etapes"></ol>
+      <div class="after rv"><a class="btn" data-href="action" data-t="action.texte"></a><span>Ou passez nous voir, on vous fait visiter.</span></div>
+    </div>
+  </section>
+
+  <section class="club" id="club">
+    <div class="wrap">
+      <h2 class="cap rv">La salle, <em>la cour</em></h2>
+      <p class="sub rv">Un plateau de 300 m² entre brique et bois, des racks, des haltères, et une cour au soleil pour s’entraîner dehors neuf mois sur douze.</p>
+    </div>
+    <div class="strip" data-curve><div id="strip"></div></div>
+  </section>
+
+  <section class="dehors" data-grow>
+    <div class="grow-media">
+      <img id="grande" alt="Sortie trail sur un sentier calcaire" loading="lazy">
+      <div class="dehors-txt"><div class="wrap">
+        <h2 class="cap">Samedi, 8h :<br><span>on monte.</span></h2>
+        <p>Une heure et demie de trail dans la Gardiole, au rythme du groupe, départ du club.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="infos" id="infos">
+    <div class="wrap infos-grid">
+      <div class="card rv">
+        <h2 class="cap">Horaires</h2>
+        <p data-statut></p>
+        <ul data-horaires></ul>
+      </div>
+      <div class="card rv" style="--d:.1s">
+        <h2 class="cap">Venir & appeler</h2>
+        <div class="contact-lines">
+          <span data-t="adresse"></span>
+          <span class="big" data-t="telephone"></span>
+          <span data-t="email"></span>
+        </div>
+        <div class="contact-btns">
+          <a class="btn" data-href="tel">Appeler</a>
+          <a class="btn line" data-href="iti">Itinéraire</a>
+          <a class="btn line" data-href="mail">Écrire</a>
+        </div>
+        <p class="note">Parking devant le club, vestiaires et douches sur place.</p>
+        <a class="mapcard" data-href="maps" aria-label="Ouvrir le plan dans Google Maps"><span class="pin">Le club</span><span class="lbl">Ouvrir dans Google Maps ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis-sec">
+    <div class="wrap">
+      <h2 class="cap rv">Ce qu’on en dit</h2>
+      <p class="avis-note rv">Exemples d’avis pour la maquette : ils seront remplacés par les vrais avis Google du commerce.</p>
+      <div class="avis-grid" data-avis></div>
+    </div>
+  </section>
+
+  <section class="insta">
+    <div class="wrap">
+      <div class="insta-head">
+        <div><p class="sur">Sur Instagram</p><h2 class="cap" data-ig style="margin-top:12px"></h2></div>
+        <a class="btn" data-href="ig">Suivre</a>
+      </div>
+      <div data-insta></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-word cap" id="footWord"></div>
+    <div class="foot-cols">
+      <div><h3>Adresse</h3><a data-href="maps" data-t="adresse"></a></div>
+      <div><h3>Contact</h3><a data-href="tel" data-t="telephone"></a><br><a data-href="mail" data-t="email"></a></div>
+      <div><h3>Aujourd’hui</h3><span data-statut></span></div>
+    </div>
+    <div class="mention">
+      <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
+      <span>Photos : Pexels · © <span data-annee></span></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Actions rapides">
+  <a data-href="tel">Appeler</a>
+  <a data-href="iti">Itinéraire</a>
+  <a class="main" data-href="action">Séance d’essai</a>
+</nav>
+
+<script>
+/* Rendu propre au club de coaching */
+window.PAGE = function (H) {
+  var S = H.S, esc = H.esc;
+  var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+  var ORDRE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+
+  /* nom en deux lignes : la première remplit la largeur, la seconde en contour */
+  var L = H.lignes(S.nom), mot = L.map(function (l, i) {
+    return '<span class="ln" data-fit="' + (i ? (L[0].length > 6 ? ".42" : ".6") : "1") + '"><span>' + esc(l) + "</span></span>";
+  }).join("");
+  H.$("#wordmark").innerHTML = mot;
+  H.$("#footWord").innerHTML = mot;
+
+  H.$("#heroImg").src = S.photos.hero;
+  H.$("#grande").src = S.photos.grande;
+  H.$("#strip").innerHTML = (S.photos.galerie || []).map(function (src) {
+    return '<figure><img src="' + esc(src) + '" alt="Au ' + esc(S.nom) + '" loading="lazy"></figure>';
+  }).join("");
+  H.$("#tarifs").innerHTML = (S.produits || []).map(function (p) {
+    return "<li><b>" + esc(p.nom) + "</b><i></i><span>" + esc(p.prix) + "</span></li>";
+  }).join("");
+  H.$("#autres").innerHTML = (S.extras || []).map(function (p) {
+    return "<li><b>" + esc(p.nom) + "</b><i></i><span>" + esc(p.prix) + "</span></li>";
+  }).join("");
+  H.$("#etapes").innerHTML = (S.essai || []).map(function (s, i) {
+    return '<li class="etape rv" style="--d:' + i * 0.1 + 's"><h3>' + esc(s.titre) + "</h3><p>" + esc(s.texte) + "</p></li>";
+  }).join("");
+
+  /* planning */
+  var P = S.planning || {};
+  var toMin = function (t) { var m = String(t).match(/(\d{1,2})\s*[h:]\s*(\d{2})?/); return m ? +m[1] * 60 + +(m[2] || 0) : 0; };
+  var now = new Date(), auj = JOURS[now.getDay()], nm = now.getHours() * 60 + now.getMinutes();
+  var duree = function (d) { var h = String(d).match(/(\d+)\s*h\s*(\d+)?/), mn = String(d).match(/(\d+)\s*min/); return h ? +h[1] * 60 + +(h[2] || 0) : mn ? +mn[1] : 45; };
+  function dans(m) { var d = m - nm; return d < 60 ? "dans " + d + " min" : "dans " + Math.floor(d / 60) + " h" + (d % 60 ? " " + String(d % 60).padStart(2, "0") : ""); }
+  function afficher(jour) {
+    var liste = P[jour] || [], estAuj = jour === auj, suivant = -1;
+    if (estAuj) for (var i = 0; i < liste.length; i++) if (toMin(liste[i].heure) > nm) { suivant = i; break; }
+    H.$$("#jours button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.j === jour)); b.tabIndex = b.dataset.j === jour ? 0 : -1; });
+    if (!liste.length) {
+      var j = ORDRE.indexOf(jour), proch = "";
+      for (var k = 1; k < 8; k++) { var jj = ORDRE[(j + k) % 7]; if ((P[jj] || []).length) { proch = jj + " " + P[jj][0].heure; break; } }
+      H.$("#cours").innerHTML = '<div class="repos"><b>' + (jour === "dimanche" ? "Le dimanche, on récupère." : "Pas de cours ce jour-là.") + "</b><span>Prochain cours : " + esc(proch) + ".</span></div>";
+      return;
+    }
+    H.$("#cours").innerHTML = liste.map(function (c, i) {
+      var debut = toMin(c.heure), fin = debut + duree(c.duree);
+      var passe = estAuj && fin <= nm, enCours = estAuj && debut <= nm && nm < fin;
+      var cls = passe ? "passe" : enCours ? "en-cours" : i === suivant ? "suivant" : "";
+      var etat = passe ? "Terminé" : enCours ? "En cours" : i === suivant ? "Prochain · " + dans(debut) : "8 max";
+      return '<div class="ligne ' + cls + '"><span class="h">' + esc(c.heure) + '</span><span class="c">' + esc(c.cours) + "<small>" + esc(c.duree || "") + '</small></span><span class="etat">' + etat + "</span></div>";
+    }).join("");
+  }
+  var jours = H.$("#jours");
+  jours.innerHTML = ORDRE.map(function (j) {
+    return '<button type="button" role="tab" data-j="' + j + '" class="' + ((P[j] || []).length ? "" : "vide") + '" aria-label="' + j + '"><b>' + j.slice(0, 3) + "</b><small>" + ((P[j] || []).length ? P[j].length + " cours" : "repos") + "</small></button>";
+  }).join("");
+  H.$$("button", jours).forEach(function (b) { b.addEventListener("click", function () { afficher(b.dataset.j); }); });
+  jours.addEventListener("keydown", function (e) {
+    var cur = ORDRE.indexOf((H.$('#jours [aria-selected="true"]') || {}).dataset.j), d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    var n = ORDRE[(cur + d + 7) % 7]; afficher(n); H.$('#jours [data-j="' + n + '"]').focus();
+  });
+  afficher(auj);
+
+  /* carte « prochain cours » dans l'accueil */
+  var carte = H.$("#prochain"), trouve = null;
+  for (var k = 0; k < 8 && !trouve; k++) {
+    var jj = JOURS[(now.getDay() + k) % 7], li = P[jj] || [];
+    for (var n = 0; n < li.length; n++) if (k > 0 || toMin(li[n].heure) > nm) { trouve = { k: k, j: jj, c: li[n] }; break; }
+  }
+  if (trouve) {
+    var quand = trouve.k === 0 ? "Aujourd’hui" : trouve.k === 1 ? "Demain" : trouve.j.charAt(0).toUpperCase() + trouve.j.slice(1);
+    carte.innerHTML = "<small>Prochain cours</small><b>" + esc(quand) + " · " + esc(trouve.c.heure) + "</b><span>" + esc(trouve.c.cours) + "</span>";
+  } else carte.hidden = true;
+
+  /* nav qui devient pleine après l'accueil */
+  var nav = H.$("#nav"), hero = H.$(".hero");
+  function navState() { nav.classList.toggle("solid", hero.getBoundingClientRect().bottom < 70); }
+  window.addEventListener("scroll", navState, { passive: true }); navState();
+
+  /* guillemets des avis : espaces insécables, pour ne jamais laisser « » » seul en fin de ligne */
+  document.addEventListener("DOMContentLoaded", function () {
+    H.$$(".avis blockquote").forEach(function (q) { q.textContent = q.textContent.replace(/« /g, "« ").replace(/ »/g, " »"); });
+  });
+};
+</script>
+<script>
+/*MOTEUR*/
+</script>
+</body>
+</html>
