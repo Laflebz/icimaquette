@@ -1,0 +1,30 @@
+Photos : Pexels (licence Pexels, usage gratuit, attribution non requise) et Wikimedia Commons (licences indiquées ligne par ligne).
+Toutes les photos ont été recadrées, redimensionnées et légèrement réétalonnées (teinte un peu plus chaude) pour former une série homogène.
+Sur valise.jpg et garage.jpg, un nom de marque a été effacé.
+
+Pexels — https://www.pexels.com/license/ :
+hero.jpg  https://www.pexels.com/photo/6870331/ — Licence Pexels
+freins.jpg  https://www.pexels.com/photo/6870299/ — Licence Pexels
+disque.jpg  https://www.pexels.com/photo/6870307/ — Licence Pexels
+pneus.jpg  https://www.pexels.com/photo/6870311/ — Licence Pexels
+vidange.jpg  https://www.pexels.com/photo/6870297/ — Licence Pexels
+diagnostic.jpg  https://www.pexels.com/photo/6870313/ — Licence Pexels
+controle.jpg  https://www.pexels.com/photo/6870303/ — Licence Pexels
+volant.jpg  https://www.pexels.com/photo/6870305/ — Licence Pexels
+cles.jpg  https://www.pexels.com/photo/6870329/ — Licence Pexels
+valise.jpg  https://www.pexels.com/photo/6870326/ — Licence Pexels
+roue.jpg  https://www.pexels.com/photo/8986147/ — Licence Pexels
+pont.jpg  https://www.pexels.com/photo/8986145/ — Licence Pexels
+garage.jpg  https://www.pexels.com/photo/8986130/ — Licence Pexels
+outils.jpg  https://www.pexels.com/photo/8986044/ — Licence Pexels
+clim.jpg  https://www.pexels.com/photo/3855474/ — Licence Pexels
+compresseur.jpg  https://www.pexels.com/photo/3855478/ — Licence Pexels
+atelier.jpg  https://www.pexels.com/photo/3855479/ — Licence Pexels
+huile.jpg  https://www.pexels.com/photo/7600916/ — Licence Pexels
+
+Wikimedia Commons :
+village.jpg  « Balaruc-le-Vieux, Hérault 07 » par Christian Ferrer — CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  https://commons.wikimedia.org/wiki/File:Balaruc-le-Vieux,_H%C3%A9rault_07.jpg
+  (image recadrée et réétalonnée ; la version modifiée est sous la même licence CC BY-SA 4.0)
+route.jpg  « This Bridge To See When Going Out Of Balaruc Le Vieux… » par Mick D Kirkov — CC0 (domaine public)
+  https://commons.wikimedia.org/wiki/File:This_Bridge_To_See_When_Going_Out_Of_Balaruc_Le_Vieux_Is_Maybe_Also_A_Part_Of_Canal_Du_Midi_(162380211).jpeg
