@@ -1,0 +1,47 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+/* Thème classique — tiellerie : papier crème, bleu canal, rouge sauce, filet de coque */
+:root{
+  --page:#FFFBF4; --clair:#F7ECDD; --carte:#FFFFFF; --ligne:rgba(20,40,74,.13);
+  --c:var(--accent); --sur-c:#FFFFFF; --titre:var(--encre); --etoiles:#E9A53B;
+  --f-titre:"Lora",Georgia,serif; --f-texte:"Nunito Sans","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:12px; --rayon-btn:10px; --rayon-photo:16px;
+}
+html body :is(h1,h2,h3){font-weight:600}
+.topbar{background:var(--encre)}
+.hd{border-bottom:4px solid transparent;border-image:linear-gradient(90deg,var(--accent) 0 33.3%,var(--doux) 33.3% 66.6%,var(--mer) 66.6%) 1}
+html body .hero h1{font-weight:700}
+/* étiquettes en minuscules, sans capitales espacées */
+html body .eyebrow{text-transform:none;letter-spacing:0;font-size:16px;font-weight:700;font-family:var(--f-titre);font-style:italic}
+html body .tag-maquette,html body .avis-tag{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700;font-style:italic}
+html body .coord small,html body .ft h4,html body .card .meta,html body .lt small{text-transform:none;letter-spacing:0;font-size:14px;font-weight:700}
+html body .atout .ic{font-family:var(--f-titre);font-size:22px;line-height:1}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Nos spécialités"], ["apropos", "La maison"], ["galerie", "En images"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/pointus.jpg",
+  heroBadge: "Tielles du jour dès 8 h 30",
+  atouts: [
+    { icone: "1", titre: "Faites ici, chaque matin", texte: "La pâte lève la nuit, le poulpe mijote trois heures, chaque tielle est fermée à la main avant l’ouverture." },
+    { icone: "2", titre: "Commande la veille", texte: "Un appel avant 18 h et votre commande vous attend le lendemain, à l’heure qui vous arrange." },
+    { icone: "3", titre: "Pour vos réceptions", texte: "Plateaux apéro, tielles familiales, buffets : livrés de Frontignan à Marseillan." }
+  ],
+  apropos: { sur: "La maison", titre: "Une tiellerie de quartier, à deux rues du canal", photo: "img/cuisiniere.jpg",
+    texte: "La tielle est arrivée à Sète avec les familles de pêcheurs venues de Gaète. Nous la faisons comme on nous l’a apprise : une pâte souple à l’huile d’olive, un poulpe de Méditerranée cuit longtemps dans la tomate, une pointe de piment. Le dimanche, la macaronade prend le relais." },
+  produitsSur: "Au comptoir", produitsTitre: "Nos spécialités",
+  produitsIntro: "Tout est préparé dans notre atelier, à emporter ou sur commande.",
+  extrasTitre: "Sur commande",
+  galerieTitre: "Du port à l’atelier",
+  dock: "Commander"
+};
+/* Mention des photos : celles de ce commerce viennent de Pexels */
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mention span").forEach(function (s) {
+    var t = s.firstChild; if (t && t.nodeType === 3 && /Unsplash/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels");
+  });
+});
+</script>

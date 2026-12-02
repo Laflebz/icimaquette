@@ -1,0 +1,91 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Mulish:ital,wght@0,400;0,600;0,700;1,500&display=swap">
+<style>
+/* Thème « Chapitres » — tiellerie : capitales de quai, bleu nuit, rouge sauce, safran */
+:root{--sable:#F1E5D2;--sable-fonce:#E6D4B9;--vin:#13284A;--vif:#C9432A;--sur-vif:#FFFFFF;--vif-clair:#F2B441;--sol:rgba(19,40,74,.18);--f-titre:"League Gothic","Arial Narrow",sans-serif;--f-texte:"Mulish","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:400}
+/* League Gothic est très étroite : on grossit les petits textes en capitales */
+html body .hero h1{font-size:clamp(68px,12vw,196px)}
+html body .btn,html body .hd nav,html body .dock a{letter-spacing:.03em;font-size:19px}
+html body .hd .btn{font-size:18px}
+html body .drapeau{letter-spacing:.03em;font-size:17px}
+html body .hd .logo{font-size:30px}
+html body .prod h3{font-size:clamp(24px,2.6vw,34px)}
+html body .prod .px{font-size:24px}
+html body .avis figcaption{font-size:20px;letter-spacing:.03em}
+html body .ft-cols h4{font-size:14px}
+/* étiquettes en minuscules, sans capitales espacées */
+html body .label{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-size:15px;font-weight:700;font-style:italic}
+html body .tag-maquette,html body .avis-tag,html body .prod .chips span{text-transform:none;letter-spacing:0;font-size:12.5px;font-style:italic}
+html body .ft-cols h4,html body .chap .num{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-size:14px;font-weight:700}
+html body .infos h3{letter-spacing:.02em;font-size:22px}
+html body .chap .bas h3{font-size:26px;letter-spacing:.02em}
+</style>
+<script>
+/* Textes propres au style « Chapitres » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "À la pâte",
+  "menu": [
+    [
+      "chapitres",
+      "L’atelier"
+    ],
+    [
+      "selection",
+      "Les spécialités"
+    ],
+    [
+      "infos",
+      "Horaires & accès"
+    ]
+  ],
+  "accroche": [
+    "La tielle",
+    "de Sète, à la main"
+  ],
+  "photosAccueil": [
+    "img/coupe.jpg",
+    "img/panier.jpg"
+  ],
+  "drapeau": "Voir les spécialités",
+  "chapitres": [
+    {
+      "titre": "Trois heures de mijotage",
+      "sous": "Le poulpe d’abord",
+      "texte": "Du poulpe de Méditerranée, cuit doucement dans la tomate, l’ail et le piment doux jusqu’à devenir fondant.",
+      "photo": "img/poulpe.jpg",
+      "fond": "#13284A",
+      "encre": "#F1E5D2",
+      "trait": "#F2B441"
+    },
+    {
+      "titre": "Fermée à la main",
+      "sous": "Une pâte qui lève la nuit",
+      "texte": "Farine, huile d’olive, un peu de vin blanc. On abaisse, on garnit, on pince le bord, tielle après tielle.",
+      "photo": "img/rouleau.jpg",
+      "fond": "#F1E5D2",
+      "encre": "#13284A",
+      "trait": "#C9432A"
+    },
+    {
+      "titre": "Pour toute la tablée",
+      "sous": "Apéros, mariages, baptêmes",
+      "texte": "Mini-tielles, moules farcies, macaronade : on prépare, on livre tiède autour de l’étang, vous recevez.",
+      "photo": "img/apero.jpg",
+      "fond": "#C9432A",
+      "encre": "#FFF6EA",
+      "trait": "#FFF6EA"
+    }
+  ],
+  "selectionTitre": "Au comptoir",
+  "selectionIntro": "Tout sort de notre atelier le matin même. Pour les grandes quantités, appelez la veille.",
+  "infosTitre": "Passez au comptoir",
+  "dock": "Commander"
+};
+/* Mention des photos : celles de ce commerce viennent de Pexels */
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".mention span").forEach(function (s) {
+    var t = s.firstChild; if (t && t.nodeType === 3 && /Unsplash/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace("Unsplash", "Pexels");
+  });
+});
+</script>
