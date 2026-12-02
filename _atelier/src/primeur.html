@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les Fanes</title>
+<meta name="robots" content="noindex">
+<script>
+/* =====================================================================
+   RÉGLAGES DU COMMERCE — tout ce qui change d'un client à l'autre est ici.
+   Modifie les textes entre guillemets, enregistre, recharge la page.
+   ===================================================================== */
+window.SITE = {
+  nom: "Les Fanes",
+  metier: "Primeur & épicerie paysanne",
+  ville: "Montbazin",
+  slogan: "Fruits et légumes des fermes d’à côté, huile, miel et paniers de la semaine, au cœur du village.",
+  logo: { texte: "Les Fanes", image: "" },          // image : "img/logo.png" pour un logo en image
+
+  couleurs: {
+    fond: "#F3EBDA",    // papier kraft clair
+    encre: "#1E3320",   // vert fane foncé
+    accent: "#C9482A",  // tomate, terre cuite (boutons)
+    doux: "#A9C27A",    // vert tendre
+    creme: "#FFF9EE"    // fonds clairs
+  },
+
+  adresse: "14 avenue de Gigean, 34560 Montbazin",
+  telephone: "04 65 71 35 18",
+  email: "bonjour@lesfanes-montbazin.fr",
+  instagram: "lesfanes.montbazin",
+  lienGoogleMaps: "",                                        // vide = lien créé à partir de l'adresse
+
+  // Format : "8h-12h30, 16h-19h30" ou "fermé"
+  horaires: {
+    lundi: "fermé",
+    mardi: "8h-12h30, 16h-19h30",
+    mercredi: "8h-12h30, 16h-19h30",
+    jeudi: "8h-12h30, 16h-19h30",
+    vendredi: "8h-12h30, 16h-19h30",
+    samedi: "7h30-13h, 16h-19h30",
+    dimanche: "8h-12h30"
+  },
+
+  action: { texte: "Réserver mon panier", lien: "" },       // lien vide = appel téléphonique
+  infoPanier: "Paniers à réserver avant le mercredi 19 h, à retirer le vendredi après-midi ou le samedi matin.",
+  livraison: "Livraison du panier à Montbazin, Gigean et Cournonsec le vendredi soir : 3 €.",
+
+  bandeau: ["Fruits & légumes de saison", "Paniers de la semaine", "Huile d’olive", "Olives lucques", "Miel de garrigue", "Pélardons", "Producteurs à moins de 15 km"],
+  manifeste: "Presque tout ce qui est sur l’étal pousse à *moins de quinze kilomètres.* On achète aux maraîchers *le mardi et le vendredi,* et vous ne trouverez pas de tomates chez nous en janvier.",
+
+  // 3 à 6 produits. couleur = fond de la section quand le produit est affiché
+  produits: [
+    { nom: "Le panier de la semaine", description: "Composé le jeudi avec l’arrivage : légumes, fruits, une herbe fraîche. Trois tailles, à réserver.", prix: "dès 15 €", photo: "img/panier.jpg", couleur: "#A9C27A", encre: "#1E3320" },
+    { nom: "Tomates & poivrons", description: "De plein champ, cueillis mûrs à Poussan, de juin à octobre. Cœur-de-bœuf, cerises, noires de Crimée.", prix: "3,90 € / kg", photo: "img/tomates.jpg", couleur: "#E2674A", encre: "#2A0E07" },
+    { nom: "Pêches & nectarines", description: "Des vergers de la plaine de Fabrègues, cueillies à maturité, de juin à août.", prix: "4,20 € / kg", photo: "img/peches.jpg", couleur: "#F4A86E", encre: "#3A1606" },
+    { nom: "Olives lucques", description: "La verte en croissant du Languedoc, charnue et douce. Récolte de septembre, à Villeveyrac.", prix: "19 € / kg", photo: "img/olives.jpg", couleur: "#BFCB66", encre: "#1F2A0A" },
+    { nom: "Huile d’olive", description: "Pressée à froid en novembre, olives des olivettes voisines. En bouteille ou en bidon.", prix: "21 € le litre", photo: "img/huile.jpg", couleur: "#E7C35E", encre: "#2E2205" },
+    { nom: "Miel de garrigue", description: "Thym, romarin et fleurs du massif de la Gardiole, extrait à froid par le rucher d’à côté.", prix: "11 € les 500 g", photo: "img/miel.jpg", couleur: "#F2BE3A", encre: "#3A2400" }
+  ],
+
+  // Épicerie paysanne (liste de prix courte)
+  extras: [
+    { nom: "Pélardon du causse d’Aumelas", prix: "3,20 €" },
+    { nom: "Œufs plein air, la boîte de 6", prix: "2,60 €" },
+    { nom: "Tapenade de lucques, 180 g", prix: "6,50 €" },
+    { nom: "Pois chiches et lentilles en vrac", prix: "4,80 € / kg" },
+    { nom: "Jus de raisin du Picpoul, 1 l", prix: "4,50 €" }
+  ],
+
+  // Les trois paniers de la semaine
+  paniers: [
+    { nom: "Le petit", pour: "1 à 2 personnes", prix: "15 €", contenu: "4 à 5 légumes, 2 fruits, une herbe fraîche." },
+    { nom: "Le familial", pour: "3 à 4 personnes", prix: "24 €", contenu: "6 à 7 légumes, 3 fruits, une salade, une herbe." },
+    { nom: "Le gourmand", pour: "à partager", prix: "32 €", contenu: "Le familial, plus une douzaine d’œufs et un pot de miel ou un pélardon." }
+  ],
+
+  // Producteurs : distance en km et direction depuis la boutique (0 = nord, 90 = est)
+  producteurs: [
+    { nom: "Maraîchage de plein champ", lieu: "Poussan", km: 4, direction: 215, texte: "Poireaux, courges, tomates et salades, cueillis la veille au soir." },
+    { nom: "Ruchers de la Gardiole", lieu: "Massif de la Gardiole", km: 6, direction: 140, texte: "Miel de garrigue, de romarin et de châtaignier." },
+    { nom: "Olivettes de Villeveyrac", lieu: "Villeveyrac", km: 8, direction: 258, texte: "Lucques, picholines et huile pressée à froid." },
+    { nom: "Vergers de la plaine", lieu: "Fabrègues", km: 8, direction: 60, texte: "Abricots, pêches, pommes et poires cueillis mûrs." },
+    { nom: "Maraîchage bio", lieu: "Loupian", km: 10, direction: 222, texte: "Asperges au printemps, melons et pastèques l’été." },
+    { nom: "Chèvrerie du causse", lieu: "Aumelas", km: 12, direction: 325, texte: "Pélardons frais ou affinés, livrés le vendredi." }
+  ],
+
+  // Ce qui est de saison, mois par mois (affiché automatiquement pour le mois en cours)
+  saison: [
+    { legumes: ["Poireaux", "Choux", "Carottes", "Céleri-rave", "Blettes", "Épinards", "Navets", "Courges"], fruits: ["Clémentines", "Oranges", "Pommes", "Poires", "Kiwis"] },
+    { legumes: ["Poireaux", "Choux", "Carottes", "Panais", "Épinards", "Radis noir", "Betteraves"], fruits: ["Oranges", "Citrons", "Pommes", "Poires", "Kiwis"] },
+    { legumes: ["Poireaux", "Épinards", "Blettes", "Radis", "Carottes", "Choux-fleurs", "Premières asperges"], fruits: ["Pommes", "Poires", "Kiwis", "Oranges"] },
+    { legumes: ["Asperges", "Radis", "Petits pois", "Fèves", "Artichauts", "Épinards", "Salades"], fruits: ["Fraises", "Pommes", "Kiwis"] },
+    { legumes: ["Asperges", "Fèves", "Petits pois", "Artichauts", "Courgettes", "Oignons nouveaux", "Salades"], fruits: ["Fraises", "Cerises", "Nèfles"] },
+    { legumes: ["Courgettes", "Tomates", "Concombres", "Haricots verts", "Fenouil", "Ail nouveau"], fruits: ["Cerises", "Abricots", "Fraises", "Pêches", "Melons"] },
+    { legumes: ["Tomates", "Aubergines", "Poivrons", "Courgettes", "Haricots verts", "Concombres"], fruits: ["Abricots", "Pêches", "Nectarines", "Melons", "Pastèques", "Prunes"] },
+    { legumes: ["Tomates", "Aubergines", "Poivrons", "Courgettes", "Haricots", "Concombres"], fruits: ["Pêches", "Melons", "Figues", "Raisin", "Prunes", "Pastèques"] },
+    { legumes: ["Tomates", "Poivrons", "Aubergines", "Courges", "Blettes", "Haricots"], fruits: ["Raisin", "Figues", "Pommes", "Poires", "Melons"] },
+    { legumes: ["Courges", "Potimarrons", "Blettes", "Fenouil", "Choux", "Épinards", "Poireaux"], fruits: ["Raisin", "Pommes", "Poires", "Coings", "Kakis", "Châtaignes"] },
+    { legumes: ["Courges", "Poireaux", "Choux", "Carottes", "Céleri-rave", "Épinards", "Navets"], fruits: ["Pommes", "Poires", "Kakis", "Châtaignes", "Kiwis", "Clémentines"] },
+    { legumes: ["Poireaux", "Choux", "Carottes", "Courges", "Céleri-rave", "Panais", "Blettes"], fruits: ["Clémentines", "Oranges", "Pommes", "Poires", "Kiwis", "Kakis"] }
+  ],
+
+  photos: {
+    hero: [
+      { src: "img/carottes.jpg", legende: "Carottes en botte" },
+      { src: "img/cagette.jpg", legende: "Poireaux & blettes" },
+      { src: "img/couffin.jpg", legende: "Le couffin du samedi" }
+    ],
+    paniers: ["img/remplir.jpg", "img/cueillette.jpg"],
+    producteurs: "img/producteur.jpg",
+    galerie: ["img/marchande.jpg", "img/choix.jpg", "img/etal.jpg", "img/recolte.jpg", "img/abricots.jpg", "img/radis.jpg", "img/cliente.jpg"],
+    grande: "img/village.jpg",
+    instagram: ["img/figues.jpg", "img/tomates-anciennes.jpg", "img/radis.jpg", "img/abricots.jpg", "img/cliente.jpg", "img/rameau.jpg"]
+  },
+
+  // Crédit photo affiché en pied de page
+  creditPhotos: "Photos : Pexels et Wikimedia Commons (CC BY, CC BY-SA), détail dans img/CREDITS.txt",
+
+  // EXEMPLES fictifs, affichés avec la mention « Avis d'exemple ».
+  // À remplacer par de vrais avis Google du commerce, avec son accord.
+  avis: [
+    { texte: "Le panier familial nous fait la semaine à quatre. Et les enfants mangent enfin des blettes.", auteur: "Sophie, Montbazin" },
+    { texte: "Des tomates qui ont du goût, des lucques bien croquantes et le nom du producteur écrit sur l’ardoise.", auteur: "Gérard, Gigean" },
+    { texte: "Je passe le samedi matin pour les figues et le miel de garrigue. Je repars toujours avec une recette.", auteur: "Nadia, Cournonsec" }
+  ]
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/*BASE*/
+/* ===== Primeur : papier kraft, ardoises à la craie, cagettes et vert fane ===== */
+:root{
+  --fond:#F3EBDA; --encre:#1E3320; --accent:#C9482A; --doux:#A9C27A; --creme:#FFF9EE; --citron:#F2BE3A; --ardoise:#27302A; --bois:#D9B27C;
+  --f-titre:"Young Serif","Iowan Old Style",Georgia,serif;
+  --f-texte:"Hanken Grotesk","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-craie:"Caveat","Bradley Hand","Segoe Print",cursive;
+}
+.kicker{font-family:var(--f-craie);font-size:clamp(24px,2.6vw,30px);line-height:1.1;font-weight:700;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 1.5em;border-radius:14px;background:var(--accent);color:#fff;
+  font-weight:700;text-decoration:none;border:2px solid var(--accent);box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 60%,#000);transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 60%,#000)}
+.btn.ghost{background:transparent;color:var(--encre);border-color:currentColor;box-shadow:none}
+.btn.light{background:var(--creme);color:var(--encre);border-color:var(--creme);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.ardoise-txt{font-family:var(--f-craie);font-weight:700}
+
+/* chargement */
+#loader{background:var(--encre);color:var(--fond)}
+#loader .ld-word{font-family:var(--f-craie);font-weight:700;font-size:clamp(46px,9vw,110px);line-height:1}
+#loader .ld-count{font-size:15px;font-weight:600}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:1rem;
+  padding:calc(12px + env(safe-area-inset-top,0px)) var(--gutR) 12px var(--gutL)}
+.nav::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--fond) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:-1;
+  border-bottom:1px solid color-mix(in srgb,var(--encre) 10%,transparent)}
+.nav-logo{font-family:var(--f-titre);font-size:24px;text-decoration:none;white-space:nowrap;line-height:1;display:inline-flex;align-items:center;gap:.35em}
+.nav-logo::before{content:"";width:18px;height:22px;flex:none;background:var(--doux);border-radius:60% 0 60% 0;rotate:-20deg}
+.nav-logo img{height:38px;width:auto}
+.nav-links{display:none;gap:1.6rem;margin-left:auto;font-weight:600}
+.nav-links a{text-decoration:none;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.tag-maquette{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.35em .8em;border:1.5px dashed currentColor;border-radius:999px;opacity:.7;white-space:nowrap}
+.nav .btn{display:none;min-height:42px;box-shadow:none}
+@media (min-width:900px){.nav-links{display:flex}.tag-maquette{margin-left:0}.nav .btn{display:inline-flex}}
+
+/* hero */
+.hero{padding-top:calc(92px + env(safe-area-inset-top,0px));padding-bottom:clamp(40px,6vw,80px);background:var(--fond);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background:radial-gradient(circle at 85% 10%,color-mix(in srgb,var(--citron) 35%,transparent),transparent 40%),radial-gradient(circle at 0% 90%,color-mix(in srgb,var(--doux) 45%,transparent),transparent 45%)}
+.hero .wrap{position:relative}
+.wordmark{font-family:var(--f-titre);line-height:.86;letter-spacing:-.03em;color:var(--encre);margin-top:6px}
+.wordmark>span{display:inline-block;white-space:nowrap}
+.wordmark .lt{display:inline-block;animation:pousse 1s var(--ease) both;animation-delay:calc(1.05s + var(--i) * .06s)}
+@keyframes pousse{from{transform:translateY(70%) scaleY(.6);opacity:0}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;margin-top:clamp(18px,3vw,34px)}
+.hero-txt{display:grid;gap:18px;align-content:start}
+.lead{font-size:clamp(18px,1.9vw,22px);max-width:32ch;line-height:1.45}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .statut{font-weight:600}
+/* photos avec étiquettes ardoise */
+.cageots{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto;gap:12px}
+.cg{position:relative;margin:0;min-width:0;animation:monte 1s var(--ease) both;animation-delay:calc(1.3s + var(--i,0) * .12s);translate:0 var(--py,0)}
+.cg .ph{overflow:hidden;border-radius:18px;box-shadow:0 22px 40px -22px rgba(30,51,32,.6);height:100%}
+.cg img{width:100%;height:100%;object-fit:cover}
+.cg:nth-child(1){grid-row:span 2;--i:0}
+.cg:nth-child(1) .ph{position:absolute;inset:0}
+.cg:nth-child(2){--i:1}.cg:nth-child(2) .ph{aspect-ratio:4/3.3}
+.cg:nth-child(3){--i:2}.cg:nth-child(3) .ph{aspect-ratio:4/4.4}
+.etiq{position:absolute;left:10px;bottom:-12px;max-width:calc(100% - 14px);background:var(--ardoise);color:#F7F3E8;font-family:var(--f-craie);font-weight:700;font-size:20px;line-height:1.05;
+  padding:.3em .7em .35em;border-radius:6px;rotate:-3deg;box-shadow:0 8px 16px -8px rgba(0,0,0,.5);border:3px solid var(--bois)}
+.cg:nth-child(2) .etiq{rotate:2.5deg;left:auto;right:8px}
+@keyframes monte{from{opacity:0;transform:translateY(50px)}}
+/* ardoise du mois */
+.ardoise{background:var(--ardoise);color:#F2EEE3;border-radius:16px;padding:22px 22px 24px;border:8px solid var(--bois);box-shadow:inset 0 0 40px rgba(0,0,0,.45),0 20px 40px -24px rgba(0,0,0,.6);
+  rotate:-1deg;align-self:start;animation:monte 1s var(--ease) 1.6s both;position:relative}
+.ardoise::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;opacity:.08;background:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 7px)}
+.ardoise h2{font-family:var(--f-craie);font-weight:700;font-size:32px;line-height:1;color:var(--citron)}
+.ardoise .sous{font-family:var(--f-craie);font-size:20px;opacity:.8;margin-top:2px}
+.ardoise ul{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;font-family:var(--f-craie);font-size:23px;line-height:1.25}
+.ardoise li::before{content:"– ";opacity:.6}
+.ardoise a{display:inline-block;margin-top:12px;font-weight:600;font-size:15px;color:var(--doux)}
+@media (max-width:699px){.etiq{font-size:17px;left:6px;bottom:-10px}.cg:nth-child(2) .etiq{right:4px}}
+@media (min-width:700px){.cageots{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.ardoise{max-width:460px}}
+@media (min-width:1000px){
+  .hero{min-height:min(100svh,940px)}
+  .hero-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;align-items:start;column-gap:clamp(40px,5vw,80px);row-gap:34px}
+  .hero-txt{padding-top:8px}
+  .cageots{grid-column:2;grid-row:1/3;margin-top:-10px}
+  .ardoise{grid-column:1;grid-row:2;max-width:400px}
+}
+
+/* bandeau */
+.band{background:var(--accent);color:#fff;font-family:var(--f-titre);font-size:clamp(22px,3vw,34px);padding-block:14px}
+.band i{color:var(--citron);font-style:normal}
+
+/* saison */
+.saison{background:var(--encre);color:var(--creme);padding-block:clamp(70px,10vw,130px);overflow:hidden}
+.saison-head{display:grid;gap:14px}
+.saison h2{font-family:var(--f-titre);font-size:clamp(40px,6.4vw,92px);line-height:.95;letter-spacing:-.02em}
+.saison h2 em{font-style:normal;color:var(--citron)}
+.saison-head p{max-width:46ch;opacity:.85;font-size:18px}
+.mois{display:flex;gap:6px;margin-top:30px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mois::-webkit-scrollbar{display:none}
+.mois button{flex:none;min-width:54px;min-height:46px;padding:0 .8em;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--creme) 30%,transparent);background:transparent;font-weight:600;font-size:15px;text-transform:capitalize;
+  transition:background .25s,color .25s,border-color .25s}
+.mois button:hover{border-color:var(--creme)}
+.mois button[aria-pressed="true"]{background:var(--citron);border-color:var(--citron);color:var(--encre)}
+.mois button.auj::after{content:"•";margin-left:.3em;color:var(--accent)}
+.etals{display:grid;gap:28px;margin-top:30px}
+.etals h3{font-family:var(--f-craie);font-weight:700;font-size:32px;color:var(--doux);margin-bottom:12px}
+.etiquettes{display:flex;flex-wrap:wrap;gap:10px}
+.etiquettes li{background:var(--creme);color:var(--encre);font-family:var(--f-craie);font-weight:700;font-size:24px;line-height:1;padding:.32em .7em .38em 1.4em;border-radius:6px 14px 14px 6px;position:relative;
+  rotate:var(--r,0deg);animation:tombe .6s var(--ease) both;animation-delay:calc(var(--k) * .04s)}
+.etiquettes li::before{content:"";position:absolute;left:.5em;top:50%;width:.36em;height:.36em;margin-top:-.18em;border-radius:50%;background:var(--encre);box-shadow:0 0 0 2px var(--bois)}
+.etals .fruits li{background:var(--citron)}
+@keyframes tombe{from{opacity:0;transform:translateY(-14px) rotate(-6deg)}}
+.saison .note{margin-top:30px;font-size:15px;opacity:.7}
+@media (min-width:900px){.saison-head{grid-template-columns:1.2fr .8fr;align-items:end}.etals{grid-template-columns:1.3fr 1fr;gap:50px}}
+
+/* manifeste */
+.manif{padding-block:clamp(80px,13vw,160px)}
+.manif p{font-family:var(--f-titre);font-size:clamp(30px,5vw,70px);line-height:1.1;letter-spacing:-.01em;max-width:19ch}
+.manif .w{color:color-mix(in srgb,var(--encre) 20%,var(--fond));transition:color .35s}
+.manif .w.on{color:var(--encre)}
+.manif .w.hl.on{color:var(--accent)}
+.manif .sign{display:flex;align-items:center;gap:12px;margin-top:34px;font-family:var(--f-craie);font-size:28px;font-weight:700}
+.manif .sign::before{content:"";width:42px;height:3px;background:currentColor;border-radius:3px}
+
+/* carrousel l'étal */
+.etal{background:var(--c-bg,var(--doux));color:var(--c-ink,var(--encre));overflow:hidden;padding-block:clamp(70px,10vw,120px);outline:none}
+.car-ghost{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--f-titre);font-size:clamp(80px,16vw,250px);
+  line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.2;pointer-events:none}
+.swap .car-ghost{transform:translateY(-46%)}
+.e-grid{position:relative;display:grid;gap:30px}
+.e-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.e-head .kicker{color:inherit}
+.car-count{font-variant-numeric:tabular-nums;font-weight:700}
+.e-stage{position:relative;width:min(80vw,420px);justify-self:center}
+.car-media{aspect-ratio:4/5;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.45);border:10px solid var(--creme);rotate:-2deg}
+.car-media img{border-radius:10px}
+.round{position:absolute;top:50%;width:54px;height:54px;border-radius:50%;border:2px solid currentColor;background:var(--creme);color:var(--encre);font-size:22px;display:grid;place-items:center;
+  transition:transform .3s var(--ease)}
+.round:hover{transform:scale(1.08)}
+.car-prev{left:-20px}.car-next{right:-20px}
+.e-info{display:grid;gap:14px;justify-items:start}
+.car-title{font-family:var(--f-titre);font-size:clamp(38px,5.6vw,76px);line-height:.98;letter-spacing:-.01em}
+.car-text{max-width:36ch;font-size:18px}
+.car-price{font-family:var(--f-craie);font-weight:700;font-size:30px;line-height:1;padding:.25em .8em .3em;background:var(--ardoise);color:#F7F3E8;border:4px solid var(--bois);border-radius:8px;rotate:-2deg}
+.car-dots{display:flex;gap:8px}
+.car-dots button{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;background:transparent;padding:0}
+.car-dots button[aria-current="true"]{background:currentColor;width:30px;border-radius:999px}
+.etal .btn{background:var(--c-ink,var(--encre));border-color:var(--c-ink,var(--encre));color:var(--c-bg,var(--creme));box-shadow:none}
+@media (min-width:900px){
+  .e-grid{grid-template-columns:1fr 1.05fr;align-items:center;column-gap:6vw}
+  .e-head{grid-column:1/-1}
+  .e-stage{width:min(100%,440px)}
+}
+
+/* épicerie */
+.epicerie{background:var(--creme);padding-block:clamp(64px,9vw,110px)}
+.epi-grid{display:grid;gap:34px}
+.epicerie h2{font-family:var(--f-titre);font-size:clamp(34px,4.6vw,60px);line-height:1}
+.epicerie .intro{margin-top:14px;max-width:36ch;font-size:18px}
+.epicerie ul li{display:flex;align-items:baseline;gap:12px;padding-block:15px;border-bottom:1.5px solid color-mix(in srgb,var(--encre) 16%,transparent);font-size:18px}
+.epicerie ul li b{font-weight:600}
+.epicerie ul li i{flex:1;border-bottom:2px dotted color-mix(in srgb,var(--encre) 30%,transparent);translate:0 -4px;min-width:16px}
+.epicerie ul li span{font-family:var(--f-craie);font-weight:700;font-size:26px;line-height:1;white-space:nowrap;color:var(--accent)}
+@media (min-width:900px){.epi-grid{grid-template-columns:.8fr 1.2fr}}
+
+/* paniers */
+.paniers{background:var(--fond);padding-block:clamp(70px,10vw,130px);overflow:hidden}
+.pa-head{display:grid;gap:14px;max-width:760px}
+.paniers h2{font-family:var(--f-titre);font-size:clamp(40px,6.4vw,92px);line-height:.95;letter-spacing:-.02em}
+.paniers h2 em{font-style:normal;color:var(--accent)}
+.pa-head p{font-size:18px;max-width:46ch}
+.pa-grid{display:grid;gap:18px;margin-top:40px}
+.panier{position:relative;background:var(--creme);border-radius:22px;padding:26px 24px 24px;display:grid;gap:10px;align-content:start;border:2px solid color-mix(in srgb,var(--encre) 12%,transparent);
+  transition:transform .4s var(--ease),box-shadow .4s}
+.panier:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 24px 40px -26px rgba(30,51,32,.6)}
+.panier h3{font-family:var(--f-titre);font-size:30px;line-height:1}
+.panier .pour{font-family:var(--f-craie);font-weight:700;font-size:24px;line-height:1;color:var(--accent)}
+.panier .px{position:absolute;right:18px;top:-16px;background:var(--ardoise);color:#F7F3E8;font-family:var(--f-craie);font-weight:700;font-size:30px;line-height:1;padding:.2em .6em .28em;border-radius:8px;border:4px solid var(--bois);rotate:4deg}
+.panier p{font-size:16.5px}
+.panier.mis{background:var(--encre);color:var(--creme);border-color:var(--encre)}
+.panier.mis .pour{color:var(--citron)}
+.pa-bas{display:grid;gap:22px;margin-top:40px;align-items:center}
+.etapes{display:grid;gap:12px;counter-reset:e}
+.etapes li{display:flex;gap:14px;align-items:flex-start;counter-increment:e;font-size:17px}
+.etapes li::before{content:counter(e);flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--doux);color:var(--encre);font-family:var(--f-titre);font-size:18px}
+.etapes b{display:block}
+.pa-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pa-photos figure{aspect-ratio:4/3;border-radius:18px;overflow:hidden}
+.pa-photos figure:nth-child(2){translate:0 22px}
+.pa-photos img{width:100%;height:100%;object-fit:cover}
+.pa-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pa-cta small{font-size:15px;opacity:.8;max-width:34ch}
+@media (min-width:800px){.pa-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.pa-bas{grid-template-columns:1fr 1fr;gap:60px}}
+
+/* producteurs */
+.prod-sec{background:var(--creme);padding-block:clamp(70px,10vw,130px)}
+.pr-grid{display:grid;gap:36px}
+.prod-sec h2{font-family:var(--f-titre);font-size:clamp(38px,5.6vw,80px);line-height:.98;letter-spacing:-.02em}
+.prod-sec h2 em{font-style:normal;color:var(--accent)}
+.prod-sec .intro{margin-top:14px;max-width:40ch;font-size:18px}
+.radar{position:relative;width:min(100%,520px);justify-self:center}
+.radar svg{display:block;width:100%;height:auto;overflow:visible}
+.radar .anneau{fill:none;stroke:color-mix(in srgb,var(--encre) 22%,transparent);stroke-width:1.2;stroke-dasharray:3 5}
+.radar .fond{fill:color-mix(in srgb,var(--doux) 22%,var(--creme))}
+.radar .km{font:600 12px var(--f-texte);fill:color-mix(in srgb,var(--encre) 60%,transparent)}
+.radar .trait{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease);transition-delay:var(--d)}
+.radar .pt circle{fill:var(--encre);stroke:var(--creme);stroke-width:3}
+.radar .pt text{font:700 13px var(--f-texte);fill:var(--creme);text-anchor:middle;dominant-baseline:central}
+.radar .pt{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1);transition-delay:var(--d)}
+.radar.in .pt,.no-anim .radar .pt{opacity:1;transform:none}
+.radar.in .trait,.no-anim .radar .trait{stroke-dashoffset:0}
+.radar .centre circle{fill:var(--accent)}
+.radar .centre text{font:400 18px var(--f-titre);fill:var(--encre);text-anchor:middle;stroke:color-mix(in srgb,var(--doux) 22%,var(--creme));stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+.radar .nord{font:700 22px var(--f-craie);fill:var(--encre);text-anchor:middle}
+.liste-prod{display:grid;gap:4px;margin-top:26px}
+.liste-prod li{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding-block:12px;border-bottom:1.5px solid color-mix(in srgb,var(--encre) 12%,transparent)}
+.liste-prod .n{grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--encre);color:var(--creme);display:grid;place-items:center;font-weight:700;font-size:14px}
+.liste-prod b{font-weight:700}
+.liste-prod b small{font-family:var(--f-craie);font-size:21px;color:var(--accent);margin-left:.35em;font-weight:700;white-space:nowrap}
+.liste-prod p{font-size:15.5px;opacity:.85}
+.liste-prod li.actif .n{background:var(--accent)}
+@media (min-width:1000px){.pr-grid{grid-template-columns:1fr 1fr;align-items:center;gap:70px}}
+
+/* galerie courbe */
+.coulisses{background:var(--encre);color:var(--creme);padding-block:clamp(70px,10vw,130px);overflow:hidden}
+.coulisses h2{font-family:var(--f-titre);font-size:clamp(40px,7vw,100px);line-height:.95;text-align:center;letter-spacing:-.02em}
+.coulisses h2 em{font-style:normal;color:var(--citron)}
+.coulisses .sub{text-align:center;margin:14px auto 0;max-width:40ch;opacity:.82}
+.strip{margin-top:clamp(40px,6vw,80px);padding-block:30px}
+.strip>div{gap:clamp(12px,2vw,24px);padding-inline:6vw}
+.strip figure{width:clamp(200px,26vw,360px);aspect-ratio:4/5;border-radius:20px;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* grande image */
+.village{padding-block:clamp(40px,6vw,80px);background:var(--fond)}
+.grow-media{position:relative;height:clamp(440px,80vh,800px);overflow:hidden}
+.grow-media img{width:100%;height:100%;object-fit:cover;object-position:58% 50%;scale:calc(1.16 - var(--g) * .16)}
+.grow-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(18,32,20,.78))}
+.village-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#fff;padding-block:clamp(26px,5vw,60px);padding-inline:calc((1 - var(--g)) * 14%)}
+.village-txt h2{font-family:var(--f-titre);font-size:clamp(44px,8.4vw,128px);line-height:.92;letter-spacing:-.02em}
+.village-txt p{margin-top:12px;font-size:18px}
+
+/* infos */
+.infos{padding-block:clamp(64px,9vw,120px);background:var(--fond)}
+.infos-grid{display:grid;gap:22px}
+.card{background:var(--creme);border-radius:24px;padding:clamp(22px,3.5vw,40px);border:2px solid color-mix(in srgb,var(--encre) 10%,transparent)}
+.infos h2{font-family:var(--f-titre);font-size:clamp(32px,4.2vw,54px);line-height:1;margin-bottom:16px}
+.infos .statut{font-weight:700;margin-bottom:12px}
+[data-horaires] li{border-bottom:1px solid color-mix(in srgb,var(--encre) 14%,transparent)}
+[data-horaires] li.is-today{font-weight:700;color:var(--accent)}
+.contact-lines{display:grid;gap:4px;font-size:18px;margin-bottom:22px}
+.contact-lines .big{font-family:var(--f-titre);font-size:clamp(28px,3.4vw,40px);user-select:all}
+.contact-btns{display:flex;flex-wrap:wrap;gap:10px}
+.infos .note{margin-top:18px;font-size:15px;display:flex;gap:.6em;align-items:flex-start}
+.infos .note::before{content:"";flex:none;width:12px;height:15px;margin-top:4px;background:var(--doux);border-radius:60% 0 60% 0;rotate:-20deg}
+.mapcard{display:block;margin-top:22px;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:16/9;text-decoration:none;color:var(--encre);
+  background:radial-gradient(circle at 18% 88%,#b9d2df 0 16%,transparent 17%),
+    repeating-linear-gradient(32deg,transparent 0 38px,rgba(30,51,32,.08) 38px 40px),
+    repeating-linear-gradient(-58deg,transparent 0 58px,rgba(30,51,32,.08) 58px 61px),#EEEBD8}
+.mapcard .pin{position:absolute;left:56%;top:40%;width:46px;height:46px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--accent);box-shadow:0 10px 20px rgba(0,0,0,.25);animation:bob 1.8s ease-in-out infinite}
+.mapcard .pin::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--creme)}
+@keyframes bob{50%{translate:0 -8px}}
+.mapcard span.lbl{position:absolute;left:14px;bottom:14px;background:var(--creme);padding:.5em 1em;border-radius:999px;font-weight:600;font-size:15px}
+@media (min-width:900px){.infos-grid{grid-template-columns:1fr 1fr}}
+
+/* avis */
+.avis-sec{padding-block:clamp(64px,9vw,120px);background:var(--doux)}
+.avis-sec h2{font-family:var(--f-titre);font-size:clamp(36px,5vw,64px);line-height:1}
+.avis-note{font-size:14px;margin-top:8px;opacity:.85}
+.avis-grid{display:grid;gap:18px;margin-top:36px}
+.avis{background:var(--creme);border-radius:22px;padding:28px;display:grid;gap:14px;align-content:start}
+.avis:nth-child(odd){rotate:-1deg}.avis:nth-child(even){rotate:1.2deg}
+.avis-tag{justify-self:start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3em .7em;border:1.5px dashed var(--encre);border-radius:999px;opacity:.75}
+.avis blockquote{font-family:var(--f-titre);font-size:21px;line-height:1.3}
+.avis figcaption{font-family:var(--f-craie);font-weight:700;font-size:24px;line-height:1;color:var(--accent)}
+@media (min-width:800px){.avis-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* instagram */
+.insta{padding-block:clamp(64px,9vw,120px);background:var(--creme)}
+.insta-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:30px}
+.insta h2{font-family:var(--f-titre);font-size:clamp(30px,5.4vw,72px);line-height:1;overflow-wrap:anywhere}
+[data-insta]{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ig-cell{aspect-ratio:1;overflow:hidden;border-radius:14px}
+.ig-cell img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ig-cell:hover img{transform:scale(1.08) rotate(1.5deg)}
+@media (min-width:900px){[data-insta]{grid-template-columns:repeat(6,1fr)}}
+
+/* pied */
+.foot{background:var(--encre);color:var(--creme);padding-top:clamp(50px,7vw,90px);padding-bottom:30px;overflow:hidden}
+.foot-word{font-family:var(--f-titre);line-height:.9;letter-spacing:-.03em;color:var(--doux)}
+.foot-word>span{display:inline-block;white-space:nowrap}
+.foot-cols{display:grid;gap:22px;margin-top:40px;font-size:16px}
+.foot-cols a{text-decoration:none}
+.foot-cols h3{font-family:var(--f-craie);font-size:24px;font-weight:700;line-height:1;color:var(--citron);margin-bottom:8px}
+.mention{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,249,238,.2);font-size:13px;opacity:.75;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media (min-width:800px){.foot-cols{grid-template-columns:repeat(3,1fr)}}
+
+/* dock */
+.dock{background:color-mix(in srgb,var(--creme) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid color-mix(in srgb,var(--encre) 12%,transparent)}
+.dock a{border-radius:14px;border:2px solid var(--encre)}
+.dock a.main{background:var(--accent);border-color:var(--accent);color:#fff;flex:1.4}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="ld-word">On remplit les cagettes…</div>
+  <div class="ld-count"><span data-count>0</span> %</div>
+</div>
+
+<header class="nav">
+  <a class="nav-logo" href="#top" data-logo></a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#saison">De saison</a><a href="#paniers">Les paniers</a><a href="#producteurs">Producteurs</a><a href="#infos">Horaires</a>
+  </nav>
+  <span class="tag-maquette" title="Site de démonstration réalisé par Studio ICI">Maquette</span>
+  <a class="btn" data-href="action" data-t="action.texte"></a>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="kicker"><span data-t="metier"></span> · <span data-t="ville"></span></p>
+      <h1 class="wordmark" data-fit=".99"><span id="nomLettres"></span></h1>
+      <div class="hero-grid">
+        <div class="hero-txt">
+          <p class="lead" data-t="slogan"></p>
+          <div class="hero-cta">
+            <a class="btn" data-href="action" data-t="action.texte"></a>
+            <a class="btn ghost" data-href="iti">Itinéraire</a>
+          </div>
+          <span data-statut></span>
+        </div>
+        <div class="cageots" id="cageots"></div>
+        <aside class="ardoise" aria-labelledby="ardTitre">
+          <h2 id="ardTitre">À l’étal ce mois-ci</h2>
+          <p class="sous" id="ardMois"></p>
+          <ul id="ardListe"></ul>
+          <a href="#saison">Tout le calendrier ↓</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" data-marquee="✱"></div>
+
+  <section class="saison" id="saison">
+    <div class="wrap">
+      <div class="saison-head">
+        <h2 class="rv">De saison <em id="saisonMois"></em></h2>
+        <p class="rv" style="--d:.1s">Ce qui arrive des fermes autour de Montbazin, mois par mois. Choisissez un mois pour voir ce qu’on aura sur l’étal.</p>
+      </div>
+      <div class="mois" id="mois" aria-label="Choisir un mois"></div>
+      <div class="etals">
+        <div><h3>Légumes</h3><ul class="etiquettes" id="lstLeg"></ul></div>
+        <div><h3>Fruits</h3><ul class="etiquettes fruits" id="lstFruit"></ul></div>
+      </div>
+      <p class="note">Selon la météo et les récoltes, la liste bouge d’une semaine à l’autre : l’ardoise du jour fait foi.</p>
+    </div>
+  </section>
+
+  <section class="manif">
+    <div class="wrap">
+      <p data-t="manifeste" data-words></p>
+      <p class="sign rv" data-t="nom"></p>
+    </div>
+  </section>
+
+  <section class="etal" id="etal" data-carousel="produits" tabindex="-1" aria-label="Sur l’étal">
+    <div class="car-ghost" aria-hidden="true"></div>
+    <div class="wrap e-grid">
+      <div class="e-head"><p class="kicker">Sur l’étal</p><span class="car-count"></span></div>
+      <div class="e-stage">
+        <div class="car-media"></div>
+        <button class="round car-prev" type="button" aria-label="Produit précédent">←</button>
+        <button class="round car-next" type="button" aria-label="Produit suivant">→</button>
+      </div>
+      <div class="e-info" aria-live="polite">
+        <h2 class="car-title"></h2>
+        <p class="car-text"></p>
+        <p class="car-price"></p>
+        <div class="car-dots"></div>
+        <a class="btn" data-href="tel">Le mettre de côté</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="epicerie">
+    <div class="wrap epi-grid">
+      <div class="rv">
+        <p class="kicker">L’épicerie paysanne</p>
+        <h2>Le reste du panier, aussi d’ici.</h2>
+        <p class="intro">Fromages de chèvre, œufs, bocaux et vrac : de quoi faire un repas entier sans passer ailleurs.</p>
+      </div>
+      <div class="rv" style="--d:.1s"><ul id="epiListe"></ul></div>
+    </div>
+  </section>
+
+  <section class="paniers" id="paniers">
+    <div class="wrap">
+      <div class="pa-head">
+        <p class="kicker rv">Chaque semaine</p>
+        <h2 class="rv">Le panier, <em>composé pour vous.</em></h2>
+        <p class="rv" style="--d:.1s">Vous choisissez la taille, on choisit le meilleur de l’arrivage. Pas d’abonnement : on réserve quand on veut.</p>
+      </div>
+      <div class="pa-grid" id="paGrid"></div>
+      <div class="pa-bas">
+        <div style="display:grid;gap:26px">
+          <ol class="etapes rv">
+            <li><span><b>Réservez avant mercredi 19 h</b>Par téléphone ou en passant à la boutique.</span></li>
+            <li><span><b>On le compose le jeudi</b>Avec ce qui est arrivé des fermes le matin même.</span></li>
+            <li><span><b>Vous le récupérez</b>Vendredi de 16 h à 19 h 30, ou samedi matin.</span></li>
+          </ol>
+          <div class="pa-cta rv"><a class="btn" data-href="action" data-t="action.texte"></a><small data-t="livraison"></small></div>
+        </div>
+        <div class="pa-photos rv" id="paPhotos"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="prod-sec" id="producteurs">
+    <div class="wrap pr-grid">
+      <div>
+        <p class="kicker rv">Nos producteurs</p>
+        <h2 class="rv">Tout pousse <em>à portée de vélo.</em></h2>
+        <p class="intro rv">On connaît chaque ferme, on y va, et leur nom est écrit sur l’ardoise à côté du prix.</p>
+        <ol class="liste-prod" id="listeProd"></ol>
+      </div>
+      <div class="radar" id="radar"></div>
+    </div>
+  </section>
+
+  <section class="coulisses">
+    <div class="wrap">
+      <h2 class="rv">Derrière <em>le comptoir</em></h2>
+      <p class="sub rv">Cagettes déballées à sept heures, ardoises réécrites chaque matin, et le temps de discuter recette.</p>
+    </div>
+    <div class="strip" data-curve><div id="strip"></div></div>
+  </section>
+
+  <section class="village" data-grow>
+    <div class="grow-media">
+      <img id="grande" alt="Le village de Montbazin, son clocher et ses toits" loading="lazy">
+      <div class="village-txt"><div class="wrap">
+        <h2>Au cœur du village.</h2>
+        <p data-t="adresse"></p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="infos" id="infos">
+    <div class="wrap infos-grid">
+      <div class="card rv">
+        <h2>Horaires</h2>
+        <p data-statut></p>
+        <ul data-horaires></ul>
+      </div>
+      <div class="card rv" style="--d:.1s">
+        <h2>Passer & réserver</h2>
+        <div class="contact-lines">
+          <span data-t="adresse"></span>
+          <span class="big" data-t="telephone"></span>
+          <span data-t="email"></span>
+        </div>
+        <div class="contact-btns">
+          <a class="btn" data-href="tel">Appeler</a>
+          <a class="btn ghost" data-href="iti">Itinéraire</a>
+          <a class="btn ghost" data-href="mail">Écrire</a>
+        </div>
+        <p class="note" data-t="infoPanier"></p>
+        <a class="mapcard" data-href="maps" aria-label="Ouvrir le plan dans Google Maps"><span class="pin"></span><span class="lbl">Ouvrir dans Google Maps ↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="avis-sec">
+    <div class="wrap">
+      <h2 class="rv">Ce qu’on en dit</h2>
+      <p class="avis-note rv">Exemples d’avis pour la maquette : ils seront remplacés par les vrais avis Google du commerce.</p>
+      <div class="avis-grid" data-avis></div>
+    </div>
+  </section>
+
+  <section class="insta">
+    <div class="wrap">
+      <div class="insta-head">
+        <div><p class="kicker">Sur Instagram</p><h2 data-ig></h2></div>
+        <a class="btn" data-href="ig">Suivre</a>
+      </div>
+      <div data-insta></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-word" data-fit><span data-t="nom"></span></div>
+    <div class="foot-cols">
+      <div><h3>Adresse</h3><a data-href="maps" data-t="adresse"></a></div>
+      <div><h3>Contact</h3><a data-href="tel" data-t="telephone"></a><br><a data-href="mail" data-t="email"></a></div>
+      <div><h3>Aujourd’hui</h3><span data-statut></span></div>
+    </div>
+    <div class="mention">
+      <span>Maquette de démonstration réalisée par Studio ICI. Ce n’est pas le site officiel d’un commerce.</span>
+      <span><span data-t="creditPhotos"></span> · © <span data-annee></span></span>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Actions rapides">
+  <a data-href="tel">Appeler</a>
+  <a data-href="iti">Itinéraire</a>
+  <a class="main" data-href="action">Mon panier</a>
+</nav>
+
+<script>
+/* Rendu propre au primeur */
+window.PAGE = function (H) {
+  var S = H.S, esc = H.esc, $ = H.$;
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  var auj = new Date().getMonth();
+
+  /* nom lettre par lettre */
+  $("#nomLettres").innerHTML = Array.from(S.nom || "").map(function (c, i) {
+    return c === " " ? " " : '<span class="lt" style="--i:' + i + '">' + esc(c) + "</span>";
+  }).join("");
+
+  /* photos de l'accueil, avec leur étiquette */
+  $("#cageots").innerHTML = ((S.photos && S.photos.hero) || []).slice(0, 3).map(function (p, i) {
+    return '<figure class="cg" data-par="' + [0.05, -0.06, 0.08][i] + '"><div class="ph"><img src="' + esc(p.src) + '" alt="' + esc(p.legende) + '"' + (i ? ' loading="lazy"' : "") + "></div>" +
+      '<figcaption class="etiq">' + esc(p.legende) + "</figcaption></figure>";
+  }).join("");
+
+  /* ardoise et calendrier de saison */
+  var SA = S.saison || [];
+  function melange(m) { var s = SA[m] || { legumes: [], fruits: [] }, out = [], a = s.legumes.slice(0, 4), b = s.fruits.slice(0, 4); for (var i = 0; i < 4; i++) { if (a[i]) out.push(a[i]); if (b[i]) out.push(b[i]); } return out.slice(0, 8); }
+  $("#ardMois").textContent = "en " + MOIS[auj];
+  $("#ardListe").innerHTML = melange(auj).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+  function etiq(l) { return l.map(function (x, k) { return '<li style="--k:' + k + ";--r:" + ((k * 37) % 7 - 3) * 0.7 + 'deg">' + esc(x) + "</li>"; }).join(""); }
+  function montre(m) {
+    var s = SA[m] || { legumes: [], fruits: [] };
+    $("#saisonMois").textContent = "en " + MOIS[m];
+    $("#lstLeg").innerHTML = etiq(s.legumes);
+    $("#lstFruit").innerHTML = etiq(s.fruits);
+    H.$$("#mois button").forEach(function (b, k) { b.setAttribute("aria-pressed", k === m ? "true" : "false"); });
+  }
+  var COURT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  $("#mois").innerHTML = MOIS.map(function (m, k) {
+    return '<button type="button" class="' + (k === auj ? "auj" : "") + '" aria-label="' + m + '">' + COURT[k] + "</button>";
+  }).join("");
+  H.$$("#mois button").forEach(function (b, k) { b.addEventListener("click", function () { montre(k); }); });
+  montre(auj);
+  var cur = $("#mois .auj"); if (cur) cur.parentNode.scrollLeft = Math.max(0, cur.offsetLeft - 60);
+
+  /* épicerie */
+  $("#epiListe").innerHTML = (S.extras || []).map(function (p) { return "<li><b>" + esc(p.nom) + "</b><i></i><span>" + esc(p.prix) + "</span></li>"; }).join("");
+
+  /* paniers */
+  $("#paGrid").innerHTML = (S.paniers || []).map(function (p, i) {
+    return '<article class="panier rv' + (i === 1 ? " mis" : "") + '" style="--d:' + i * 0.08 + 's"><span class="px">' + esc(p.prix) + "</span><h3>" + esc(p.nom) + '</h3><span class="pour">' + esc(p.pour) + "</span><p>" + esc(p.contenu) + "</p></article>";
+  }).join("");
+  $("#paPhotos").innerHTML = ((S.photos && S.photos.paniers) || []).map(function (src) { return '<figure><img src="' + esc(src) + '" alt="Préparation d’un panier de légumes" loading="lazy"></figure>'; }).join("");
+
+  /* producteurs : liste + carte en anneaux */
+  var P = S.producteurs || [], R = 15, C = 210, K = 170 / R;
+  $("#listeProd").innerHTML = P.map(function (p, i) {
+    return '<li data-i="' + i + '"><span class="n">' + (i + 1) + "</span><b>" + esc(p.nom) + "<small>" + esc(p.km) + " km</small></b><p>" + esc(p.lieu) + " · " + esc(p.texte) + "</p></li>";
+  }).join("");
+  var svg = '<svg viewBox="0 0 420 420" role="img" aria-label="Carte des producteurs autour de Montbazin"><circle class="fond" cx="' + C + '" cy="' + C + '" r="' + (R * K) + '"/>';
+  [5, 10, 15].forEach(function (r) { svg += '<circle class="anneau" cx="' + C + '" cy="' + C + '" r="' + r * K + '"/><text class="km" x="' + (C + 4) + '" y="' + (C - r * K - 5) + '">' + r + " km</text>"; });
+  svg += '<text class="nord" x="' + C + '" y="' + (C - R * K - 24) + '">N</text>';
+  P.forEach(function (p, i) {
+    var a = (p.direction || 0) * Math.PI / 180, x = C + p.km * K * Math.sin(a), y = C - p.km * K * Math.cos(a);
+    svg += '<line class="trait" pathLength="1" x1="' + C + '" y1="' + C + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" style="--d:' + (0.2 + i * 0.12) + 's"/>';
+    svg += '<g class="pt" data-i="' + i + '" style="--d:' + (0.5 + i * 0.12) + 's"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="15"/><text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '">' + (i + 1) + "</text></g>";
+  });
+  svg += '<g class="centre"><circle cx="' + C + '" cy="' + C + '" r="9"/><text x="' + C + '" y="' + (C - 18) + '">' + esc(S.nom) + "</text></g></svg>";
+  var radar = $("#radar"); radar.innerHTML = svg;
+  if ("IntersectionObserver" in window && !H.reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { radar.classList.add("in"); io.disconnect(); } }); }, { threshold: 0.3 });
+    io.observe(radar);
+  } else radar.classList.add("in");
+  function actif(i) { H.$$("#listeProd li").forEach(function (li) { li.classList.toggle("actif", li.dataset.i == i); }); }
+  H.$$("#listeProd li, #radar .pt").forEach(function (el) {
+    el.addEventListener("mouseenter", function () { actif(el.dataset.i); });
+    el.addEventListener("mouseleave", function () { actif(-1); });
+  });
+
+  /* galerie, grande image */
+  $("#strip").innerHTML = ((S.photos && S.photos.galerie) || []).map(function (src) {
+    return '<figure><img src="' + esc(src) + '" alt="Chez ' + esc(S.nom) + '" loading="lazy"></figure>';
+  }).join("");
+  $("#grande").src = S.photos.grande;
+};
+</script>
+<script>
+/*MOTEUR*/
+</script>
+</body>
+</html>
