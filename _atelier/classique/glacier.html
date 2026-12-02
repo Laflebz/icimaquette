@@ -1,0 +1,35 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700;800&display=swap">
+<style>
+/* Thème classique — glacier : crème vanille, bleu marine, sorbet pêche */
+:root{
+  --page:#FFFCF6; --clair:#FBF0DD; --carte:#FFFFFF; --ligne:rgba(17,54,92,.13);
+  --c:#C84A2C; --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"Gelasio",Georgia,serif; --f-texte:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --rayon:18px; --rayon-btn:999px; --rayon-photo:28px; --etoiles:#E0A526;
+}
+h1,h2,h3{font-weight:600}
+.hero h1{letter-spacing:-.015em}
+.apropos-pic{border-radius:28px 28px 220px 28px}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Les parfums"], ["apropos", "La maison"], ["galerie", "En images"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/service.jpg",
+  heroBadge: "Turbiné ce matin, sur place",
+  atouts: [
+    { icone: "❄", titre: "Fait le matin même", texte: "Glaces et sorbets turbinés chaque matin dans l’arrière-boutique, en petites quantités." },
+    { icone: "◐", titre: "Des fruits de saison", texte: "Abricots, pêches de vigne et melons du marché ; le muscat vient d’un domaine voisin." },
+    { icone: "➜", titre: "À deux pas du sable", texte: "Cinquante mètres jusqu’à la plage. Ouvert d’avril à fin septembre, tous les jours en juillet et août." }
+  ],
+  apropos: { sur: "La maison", titre: "Un glacier de plage, fait à la main", photo: "img/cornet.jpg",
+    texte: "Ici, pas de bac industriel ni de poudre à reconstituer. Le lait entier, la crème et les fruits arrivent le matin, la turbine tourne avant l’ouverture, et les cornets sortent du gaufrier encore tièdes. On vous fait goûter avant de choisir, et on vous conseille un sorbet si vous ne prenez pas de lait." },
+  produitsSur: "Nos parfums", produitsTitre: "Glaces, sorbets et coupes",
+  produitsIntro: "Prix au comptoir. Les parfums suivent le marché : la vitrine du jour fait foi.",
+  extrasTitre: "Au comptoir",
+  galerieTitre: "Le comptoir et la plage",
+  dock: "Réserver"
+};
+</script>
