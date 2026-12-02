@@ -1,0 +1,121 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+/* Thème « Chapitres » — yoga : sable de la Corniche, nuit marine, orange bouée */
+:root{--sable:#ECE4D6;--sable-fonce:#DED3C0;--vin:#14343A;--vif:#C4512B;--sur-vif:#FFFFFF;--vif-clair:#F0B66B;--sol:rgba(20,52,58,.16);--f-titre:"Barlow Condensed","Arial Narrow",sans-serif;--f-texte:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:700}
+/* petites étiquettes : plus grandes, sans espacement forcé */
+:root .label{font-size:17px;letter-spacing:.02em;text-transform:none;font-family:var(--f-texte);font-weight:600}
+:root .hd nav{font-size:18px;letter-spacing:.02em}
+:root .btn{letter-spacing:.02em;font-size:18px}
+:root .drapeau{font-size:17px;letter-spacing:.02em}
+:root .chap .num{letter-spacing:.04em;font-size:17px}
+:root .infos h3{font-size:22px;letter-spacing:.02em}
+:root .ft-cols h4{font-size:17px;letter-spacing:.02em}
+:root .prod .chips span{text-transform:none;letter-spacing:0;font-size:13px}
+:root .tag-maquette,:root .avis-tag{text-transform:none;letter-spacing:0;font-size:12px}
+:root .avis figcaption{letter-spacing:.02em;font-size:18px}
+:root .chap figure{border-radius:50%;overflow:hidden}
+/* planning (section ajoutée par ce thème) */
+.plch{background:var(--sable-fonce);padding-block:clamp(70px,9vw,120px)}
+.plch h2{font-size:clamp(48px,7vw,100px)}
+.plch .intro{max-width:44ch;margin-top:12px}
+.plch-liste{margin-top:34px;border-top:1.5px solid var(--vin)}
+.plch-jour{display:grid;gap:10px;padding-block:16px;border-bottom:1.5px solid var(--vin)}
+.plch-jour h3{font-family:var(--f-titre);text-transform:uppercase;font-size:32px;line-height:1;font-weight:700}
+.plch-jour.auj h3{color:var(--vif)}
+.plch-jour.auj h3::after{content:" · aujourd’hui";font-size:.6em}
+.plch-jour ul{display:flex;flex-wrap:wrap;gap:8px}
+.plch-jour li{display:inline-flex;gap:.5em;align-items:baseline;padding:.45em .9em;background:var(--sable);border:1.5px solid var(--vin);font-size:16px}
+.plch-jour li b{font-family:var(--f-titre);font-size:21px;font-weight:700}
+.plch-jour li small{opacity:.7}
+.plch .note{margin-top:22px;font-weight:600;max-width:60ch}
+@media (max-width:799px){
+  .plch-jour ul{display:grid;gap:0}
+  .plch-jour li{display:grid;grid-template-columns:3.4em 1fr auto;gap:10px;background:none;border:0;border-top:1px dashed color-mix(in srgb,var(--vin) 30%,transparent);padding:.4em 0}
+}
+@media (min-width:800px){.plch-jour{grid-template-columns:220px 1fr;align-items:center}}
+</style>
+<script>
+/* Textes propres au style « Chapitres » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Respirez",
+  "menu": [
+    [
+      "planning",
+      "Planning"
+    ],
+    [
+      "chapitres",
+      "Le studio"
+    ],
+    [
+      "selection",
+      "Les cours"
+    ],
+    [
+      "infos",
+      "Accès"
+    ]
+  ],
+  "accroche": [
+    "Un souffle",
+    "à la fois"
+  ],
+  "photosAccueil": [
+    "img/arbre.jpg",
+    "img/plage-duo.jpg"
+  ],
+  "drapeau": "Voir les cours",
+  "chapitres": [
+    {
+      "titre": "Douze tapis, pas plus",
+      "sous": "Des cours en petit groupe",
+      "texte": "Le professeur voit chacun, corrige une épaule, glisse une brique sous une main. Personne ne se perd au fond de la salle.",
+      "photo": "img/prof.jpg",
+      "fond": "#14343A",
+      "encre": "#ECE4D6",
+      "trait": "#F0B66B"
+    },
+    {
+      "titre": "À tout âge",
+      "sous": "Yoga doux, pilates, vinyasa",
+      "texte": "On reprend à 65 ans après un mal de dos, on transpire à 30 ans avant le bureau : le planning a un cours pour chacun.",
+      "photo": "img/douceur.jpg",
+      "fond": "#ECE4D6",
+      "encre": "#14343A",
+      "trait": "#C4512B"
+    },
+    {
+      "titre": "Face à la mer",
+      "sous": "Le dimanche à 8h, de juin à septembre",
+      "texte": "L’été, on emporte les tapis sur la plage de la Corniche. Le sable est frais, la mer est plate, la ville dort encore.",
+      "photo": "img/plage-aube.jpg",
+      "fond": "#C4512B",
+      "encre": "#FFF3EA",
+      "trait": "#FFF3EA"
+    }
+  ],
+  "selectionTitre": "Les cours",
+  "selectionIntro": "Prix à l’unité. Carte 10 cours à 145 €, illimité à 79 € par mois, cours d’essai à 10 €.",
+  "infosTitre": "Passez au studio",
+  "dock": "Réserver"
+};
+/* Planning de la semaine : section ajoutée après les cours */
+document.addEventListener("DOMContentLoaded", function () {
+  var S = window.SITE || {}, P = S.planning, ancre = document.getElementById("selection");
+  if (!P || !ancre) return;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var ORDRE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+  var auj = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"][new Date().getDay()];
+  var sec = document.createElement("section");
+  sec.className = "plch"; sec.id = "planning";
+  sec.innerHTML = '<div class="wrap"><h2 class="caps">La semaine</h2><p class="intro">Douze places par cours de yoga, dix en pilates. Réservez par téléphone ou à l’accueil.</p>' +
+    '<div class="plch-liste">' + ORDRE.filter(function (j) { return (P[j] || []).length; }).map(function (j) {
+      return '<div class="plch-jour' + (j === auj ? " auj" : "") + '"><h3>' + j + "</h3><ul>" + P[j].map(function (c) {
+        return "<li><b>" + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span><small>" + esc(c[2]) + "</small></li>";
+      }).join("") + "</ul></div>";
+    }).join("") + "</div>" + (S.planningNote ? '<p class="note">' + esc(S.planningNote) + "</p>" : "") + "</div>";
+  ancre.parentNode.insertBefore(sec, ancre.nextSibling);
+});
+</script>
