@@ -1,0 +1,83 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Thème « Pop » — garage */
+:root{--beige:#F4ECDF;--p1:#E8552B;--sur-p1:#FFFFFF;--p2:#2B7BB0;--sur-p2:#FFFFFF;--titre-p2:#FFFFFF;--noir:#14262E;--blanc:#FFFFFF;--f-titre:"Bowlby One","Impact",sans-serif;--f-logo:"Lilita One","Cooper Black",sans-serif;--f-texte:"Nunito","Segoe UI",system-ui,sans-serif;--w-titre:400;--w-logo:400;--jaune:#FFC233}
+/* le thème passe avant le CSS du gabarit : sélecteurs plus précis.
+   Sur fond bleu nuit, le bleu ne ressort pas : titres et téléphone en jaune. */
+#infos h2.titre,#infos .coord .tel,#infos [data-horaires] li.is-today{color:var(--jaune)}
+/* la 3e pastille flottante cache la fin du texte d'accroche à droite : on la retire */
+.hero .flotte.f3{display:none}
+/* Bowlby One est plus large que les autres polices pop : tailles réduites sur mobile */
+nav.dock a{font-size:14px;letter-spacing:0}
+@media (max-width:699px){
+  .bloc-rouge h2.titre{font-size:clamp(40px,12.4vw,62px)}
+  .final h2.titre{font-size:clamp(40px,12.4vw,56px)}
+  .cartes .carte h3{font-size:clamp(14px,4.1vw,17px);hyphens:auto}
+  #infos .coord .tel{font-size:clamp(24px,7.6vw,34px);white-space:nowrap}
+  .insta .insta-head h2.titre{font-size:clamp(22px,7vw,32px)}
+}
+</style>
+<script>
+/* Textes propres au style « Pop » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Vroum",
+  "menu": [
+    [
+      "produits",
+      "Les tarifs"
+    ],
+    [
+      "emporter",
+      "Voiture prêtée"
+    ],
+    [
+      "infos",
+      "Horaires & accès"
+    ]
+  ],
+  "motGeant": "Vroum",
+  "photoHero": "img/roue.jpg",
+  "autocollants": [
+    "Toutes marques",
+    "Devis gratuit",
+    "Clim au frais",
+    "Sans surprise"
+  ],
+  "flottants": [
+    "img/freins.jpg",
+    "img/clim.jpg",
+    "img/pneus.jpg"
+  ],
+  "introG": "Vidange, freins, pneus, clim : on s’occupe de tout, et on vous dit le prix avant.",
+  "introD": "Le garage indépendant à l’entrée de Balaruc-le-Vieux, toutes marques.",
+  "eventail": [
+    "img/cles.jpg",
+    "img/huile.jpg",
+    "img/valise.jpg"
+  ],
+  "grosTitre": [
+    "Roulez",
+    "tranquille"
+  ],
+  "photoRouge": "img/hero.jpg",
+  "texteRouge": "Des freins qui répondent, une clim qui souffle frais, des pneus prêts pour l’été : on vérifie tout ce qui compte.",
+  "produitsTag": "Les tarifs",
+  "produitsTitre": "Prix clairs, zéro blabla",
+  "emporter": {
+    "etiquette": "Voiture prêtée",
+    "titre": "Vous roulez quand même",
+    "texte": "Le temps des réparations, on vous prête un véhicule de courtoisie, sur réservation. Pour filer à Sète, à Montpellier ou à la plage.",
+    "ville": "Offerte !",
+    "photo": "img/route.jpg"
+  },
+  "final": {
+    "etiquette": "Avant les vacances",
+    "titre": "Paré pour l’été",
+    "texte": "Pneus, freins, niveaux et clim : on contrôle tout en une demi-heure. Appelez pour réserver un créneau.",
+    "photo": "img/volant.jpg"
+  },
+  "dock": "Réserver"
+};
+</script>

@@ -1,0 +1,39 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:wght@400;600;700;800&display=swap">
+<style>
+/* Thème classique — garage : blanc cassé, bleu atelier, orange pour l'action */
+:root{
+  --page:#FBFAF7; --clair:#EDF2F3; --carte:#FFFFFF; --ligne:rgba(20,38,46,.13);
+  --c:#1F5A70; --sur-c:#FFFFFF; --titre:var(--encre);
+  --f-titre:"Zilla Slab",Rockwell,Georgia,serif; --f-texte:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --rayon:12px; --rayon-btn:10px; --rayon-photo:16px;
+}
+/* le thème est inséré avant le CSS du gabarit : sélecteurs un cran plus précis pour passer devant */
+body h1,body h2,body h3{font-weight:600}
+.hero .hero-txt h1{font-size:clamp(44px,6.4vw,82px);line-height:1.02;font-weight:700}
+.hd .btn,.hero .btns .btn:first-child,.after .btn,.apropos-txt .btn,nav.dock a.main{background:var(--accent);border-color:var(--accent)}
+.hd .btn:hover,.hero .btns .btn:first-child:hover,.after .btn:hover,.apropos-txt .btn:hover{box-shadow:0 10px 22px -12px var(--accent)}
+.hero .hero-pic .badge{background:var(--jaune);color:var(--encre)}
+.cards .card .px,#extras li span{color:var(--accent)}
+</style>
+<script>
+/* Textes propres à la version classique */
+window.STYLE = {
+  menu: [["produits", "Prestations"], ["apropos", "Le garage"], ["galerie", "L’atelier"], ["infos", "Horaires & accès"]],
+  heroPhoto: "img/pont.jpg",
+  heroBadge: "Devis gratuit · toutes marques",
+  atouts: [
+    { icone: "€", titre: "Le prix avant les travaux", texte: "Un devis détaillé, gratuit, et rien n’est fait sans votre accord." },
+    { icone: "✓", titre: "Toutes marques", texte: "Entretien selon le carnet constructeur : votre garantie est préservée." },
+    { icone: "⇄", titre: "Véhicule de courtoisie", texte: "Une voiture prêtée pendant les réparations, sur réservation." }
+  ],
+  apropos: { sur: "Le garage", titre: "Un garage indépendant, à l’entrée de Balaruc-le-Vieux", photo: "img/cles.jpg",
+    texte: "Vidange, freins, pneus, climatisation, pré-contrôle technique : on entretient et on répare toutes les marques, des citadines aux utilitaires. On prend le temps d’expliquer ce qui est urgent, et ce qui peut attendre." },
+  produitsSur: "Nos prestations", produitsTitre: "Entretien et réparations",
+  produitsIntro: "Prix TTC indicatifs, pièces et main-d’œuvre comprises. Le montant exact vous est donné avant l’intervention.",
+  extrasTitre: "Et aussi",
+  galerieTitre: "L’atelier",
+  dock: "Rendez-vous"
+};
+</script>
