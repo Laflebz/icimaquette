@@ -1,0 +1,83 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Rethink+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Thème « Chapitres » — toilettage : bleu étang, sable, corail */
+:root{--sable:#EEE6DA;--sable-fonce:#E0D5C4;--vin:#15324A;--vif:#C9502F;--sur-vif:#FFFFFF;--vif-clair:#F2A58C;--sol:rgba(21,50,74,.16);--f-titre:"Big Shoulders Display","Arial Narrow",sans-serif;--f-texte:"Rethink Sans","Avenir Next","Segoe UI",system-ui,sans-serif;--w-titre:800}
+/* capitales étroites pour les titres seulement : les petits libellés restent en minuscules */
+html body .label{font-family:var(--f-texte);text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;border-radius:999px}
+html body .tag-maquette{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600}
+html body .prod .chips span{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;border-radius:999px}
+html body .avis-tag{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600}
+html body .chap .num{letter-spacing:.02em;font-size:18px;font-weight:700}
+html body .hd nav{letter-spacing:.02em;font-size:18px}
+html body .infos h3,html body .ft-cols h4{letter-spacing:.02em;font-size:20px}
+html body .chap .bas h3{letter-spacing:.02em;font-size:22px}
+html body .btn,html body .drapeau,html body .dock a{letter-spacing:.03em}
+html body .btn{font-size:18px}
+html body .drapeau{font-size:16px}
+html body .ft .statut:not(.is-open)::before{background:var(--vin)}
+@media (max-width:520px){html body [data-horaires] li{font-size:14.5px;gap:.6rem}}
+</style>
+<script>
+/* Textes propres au style « Chapitres » (les infos du commerce sont dans SITE, plus haut) */
+window.STYLE = {
+  "chargement": "Ça mousse",
+  "menu": [
+    [
+      "selection",
+      "Prestations"
+    ],
+    [
+      "chapitres",
+      "Le salon"
+    ],
+    [
+      "infos",
+      "Horaires & accès"
+    ]
+  ],
+  "accroche": [
+    "Tout propre,",
+    "tout fier"
+  ],
+  "photosAccueil": [
+    "img/table.jpg",
+    "img/serviette.jpg"
+  ],
+  "drapeau": "Voir les prestations",
+  "chapitres": [
+    {
+      "titre": "Jamais en cage",
+      "sous": "Un seul chien à la fois",
+      "texte": "Il reste près de nous du bain au séchage. S’il a besoin d’une pause, on la prend, sans tranquillisant.",
+      "photo": "img/essorage.jpg",
+      "fond": "#15324A",
+      "encre": "#EEE6DA",
+      "trait": "#F2A58C"
+    },
+    {
+      "titre": "L’épilation à la main",
+      "sous": "Pour les terriers à poil dur",
+      "texte": "Fox, westie, cairn, schnauzer : le poil mort s’enlève à la main, comme le veut la race. Il repousse dru et bien coloré.",
+      "photo": "img/terrier.jpg",
+      "fond": "#EEE6DA",
+      "encre": "#15324A",
+      "trait": "#C9502F"
+    },
+    {
+      "titre": "Au bord de l’étang",
+      "sous": "Balaruc-les-Bains",
+      "texte": "Le salon est à deux minutes de la promenade : de quoi sécher les dernières mèches au soleil.",
+      "photo": "img/etang.jpg",
+      "fond": "#3C7DB4",
+      "encre": "#FBF8F3",
+      "trait": "#15324A"
+    }
+  ],
+  "selectionTitre": "Les prestations",
+  "selectionIntro": "Prix de départ pour un petit chien. Le prix exact se donne au téléphone, selon la taille et le poil.",
+  "infosTitre": "Prendre rendez-vous",
+  "dock": "Rendez-vous"
+};
+</script>
